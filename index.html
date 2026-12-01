@@ -946,7 +946,7 @@ $('#todayLabel').textContent = today.toLocaleDateString('pt-BR', { weekday: 'lon
 /* ---------- KPIs ---------- */
 function renderKPIs() {
   const m = today.getMonth(), y = today.getFullYear();
-  const inMonth = t => { const d = new Date(t.data + 'T00:00'); return d.getMonth() === m && d.getFullYear() === y; };
+  const inMonth = t => { const d = new Date(dataEfetiva(t) + 'T00:00'); return d.getMonth() === m && d.getFullYear() === y; };
   const sum = arr => arr.reduce((s, t) => s + t.valor, 0);
 
   const saldo = state.accounts.reduce((s, a) => s + accBalance(a.id), 0);
@@ -1611,12 +1611,20 @@ function originBadge(t) {
 }
 const txIcon = t => ({ receita: 'arrow-down-left', despesa: 'arrow-up-right', cartao: 'credit-card', aporte: 'piggy-bank', transferencia: 'arrow-left-right', fatura: 'receipt' })[t.tipo];
 const txColor = t => ({ receita: 'text-magre-green', aporte: 'text-magre-orange2', transferencia: 'text-magre-blue', fatura: 'text-magre-light' })[t.tipo] || 'text-magre-red';
+// Parcela N de uma compra conta no mês da compra + (N − 1). A data original da compra continua guardada em t.data.
+function dataEfetiva(t) {
+  if (!(t.parcN > 1) || !(t.parc > 1)) return t.data;
+  const [y, m, d] = t.data.split('-').map(Number);
+  const alvo = new Date(y, m - 1 + (t.parc - 1), 1);
+  const dia = Math.min(d, new Date(alvo.getFullYear(), alvo.getMonth() + 1, 0).getDate());
+  return iso(new Date(alvo.getFullYear(), alvo.getMonth(), dia));
+}
 const txDesc = t => escapeHtml(t.desc) + (t.parcN > 1 ? ` <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-magre-orange/15 text-magre-orange2 align-middle">${t.parc}/${t.parcN}</span>` : '');
 const txAmount = t => state.hidden ? '••••' : (t.tipo === 'receita' ? '+ ' : t.tipo === 'transferencia' ? '' : '− ') + brl(t.valor);
 
 const TYPE_FILTERS = [['all', 'Todas'], ['receita', 'Receitas'], ['despesa', 'Despesas'], ['cartao', 'Cartões'], ['fatura', 'Pag. de faturas'], ['transferencia', 'Transferências'], ['aporte', 'Aportes']];
 function filteredTx() {
-  let list = [...state.tx].sort((a, b) => b.data.localeCompare(a.data) || (a.grupo && a.grupo === b.grupo ? a.parc - b.parc : b.id.localeCompare(a.id)));
+  let list = [...state.tx].sort((a, b) => dataEfetiva(b).localeCompare(dataEfetiva(a)) || (a.grupo && a.grupo === b.grupo ? a.parc - b.parc : b.id.localeCompare(a.id)));
   const f = activeFilter;
   if (TYPE_FILTERS.some(([k]) => k === f) && f !== 'all') list = list.filter(t => t.tipo === f);
   else if (accById(f)) list = list.filter(t => t.origem === f || t.destino === f || t.acc === f);
@@ -1626,8 +1634,8 @@ function filteredTx() {
   }
   if (activeForma !== 'all') list = list.filter(t => activeForma === 'Crédito' ? t.tipo === 'cartao' : t.forma === activeForma);
   if (activeCat !== 'all') list = list.filter(t => t.cat === activeCat);
-  if (dIni) list = list.filter(t => t.data >= dIni);
-  if (dFim) list = list.filter(t => t.data <= dFim);
+  if (dIni) list = list.filter(t => dataEfetiva(t) >= dIni);
+  if (dFim) list = list.filter(t => dataEfetiva(t) <= dFim);
   return list;
 }
 
@@ -1675,48 +1683,103 @@ $('#dFim').addEventListener('change', e => { dFim = e.target.value; if (dIni && 
 $('#txClearFilters').addEventListener('click', () => { activeForma = 'all'; activeCat = 'all'; activeFatura = 'all'; dIni = ''; dFim = ''; setFilter('all'); });
 $('#faturaFilter').addEventListener('change', e => { activeFatura = e.target.value; renderFilters(); renderTx(); icons(); });
 
+const abertos = new Set();   // compras parceladas abertas no extrato
+// Junta as parcelas de uma compra numa linha. A linha mostra a parcela "da vez":
+// a mais recente que já chegou (mês ≤ hoje); se todas são futuras, a primeira.
+function linhasExtrato(list) {
+  const hoje = iso(today), vistos = new Set(), linhas = [];
+  for (const t of list) {
+    if (!t.grupo) { linhas.push({ t }); continue; }
+    if (vistos.has(t.grupo)) continue;
+    vistos.add(t.grupo);
+    const doFiltro = list.filter(x => x.grupo === t.grupo);
+    const passadas = doFiltro.filter(x => dataEfetiva(x) <= hoje).sort((a, b) => b.parc - a.parc);
+    const rep = passadas[0] || doFiltro.sort((a, b) => a.parc - b.parc)[0];
+    const todas = state.tx.filter(x => x.grupo === t.grupo).sort((a, b) => a.parc - b.parc);
+    linhas.push({ t: rep, todas });
+  }
+  return linhas.sort((a, b) => dataEfetiva(b.t).localeCompare(dataEfetiva(a.t)));
+}
+const btnAcoes = (t, mobile) => `
+  <button data-edit="${t.id}" class="w-8 h-8 rounded-lg text-magre-muted hover:text-magre-orange ${mobile ? '' : 'hover:bg-white/5'} flex items-center justify-center" title="Editar"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+  <button data-del="${t.id}" class="w-8 h-8 rounded-lg text-magre-muted hover:text-magre-red ${mobile ? '' : 'hover:bg-magre-red/10'} flex items-center justify-center" title="Remover"><i data-lucide="trash-2" class="w-4 h-4"></i></button>`;
+function resumoParcelas(l) {
+  const total = r2(l.todas.reduce((s, x) => s + x.valor, 0));
+  return `Compra em ${fmtDate(l.t.data)} · ${l.todas.length}x · total ${money(total)}`;
+}
+const chevParc = (l) => `<button type="button" data-parc="${l.t.grupo}" class="${abertos.has(l.t.grupo) ? 'open' : ''} inline-flex items-center gap-1 text-[11px] font-semibold text-magre-orange2 hover:text-magre-orange" title="Ver todas as parcelas"><span class="chev"><i data-lucide="chevron-down" class="w-3.5 h-3.5"></i></span>${abertos.has(l.t.grupo) ? 'Ocultar parcelas' : 'Ver parcelas'}</button>`;
+
 function renderTx() {
   const list = filteredTx();
-  $('#txCount').textContent = list.length;
-  $('#txEmpty').classList.toggle('hidden', list.length > 0);
+  const linhas = linhasExtrato(list);
+  $('#txCount').textContent = linhas.length;
+  $('#txEmpty').classList.toggle('hidden', linhas.length > 0);
+  const hoje = iso(today);
 
-  $('#txTable').innerHTML = list.map(t => `
+  $('#txTable').innerHTML = linhas.map(l => {
+    const t = l.t;
+    let html = `
     <tr class="border-b border-white/[.04] hover:bg-white/[.02] transition fade-in">
       <td class="py-3.5 pr-4">
         <div class="flex items-center gap-3">
           <div class="w-9 h-9 rounded-xl bg-white/5 flex items-center justify-center shrink-0 ${txColor(t)}"><i data-lucide="${txIcon(t)}" class="w-4 h-4"></i></div>
-          <span class="font-medium">${txDesc(t)}</span>
+          <div class="min-w-0">
+            <span class="font-medium">${txDesc(t)}</span>
+            ${l.todas ? `<p class="text-[11px] text-magre-muted mt-0.5 flex flex-wrap items-center gap-x-2">${resumoParcelas(l)} ${chevParc(l)}</p>` : ''}
+          </div>
         </div>
       </td>
       <td class="py-3.5 pr-4 text-magre-muted">${escapeHtml(t.cat)}</td>
-      <td class="py-3.5 pr-4 text-magre-muted whitespace-nowrap">${fmtDate(t.data)}</td>
+      <td class="py-3.5 pr-4 text-magre-muted whitespace-nowrap">${fmtDate(dataEfetiva(t))}</td>
       <td class="py-3.5 pr-4 max-w-[18rem]">${originBadge(t)}</td>
       <td class="py-3.5 pr-4 text-right font-bold whitespace-nowrap ${txColor(t)}">${txAmount(t)}</td>
-      <td class="py-3.5 text-right"><div class="flex justify-end gap-0.5">
-        <button data-edit="${t.id}" class="w-8 h-8 rounded-lg text-magre-muted hover:text-magre-orange hover:bg-white/5 flex items-center justify-center" title="Editar"><i data-lucide="pencil" class="w-4 h-4"></i></button>
-        <button data-del="${t.id}" class="w-8 h-8 rounded-lg text-magre-muted hover:text-magre-red hover:bg-magre-red/10 flex items-center justify-center" title="Remover"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
-      </div></td>
+      <td class="py-3.5 text-right"><div class="flex justify-end gap-0.5">${btnAcoes(t)}</div></td>
+    </tr>`;
+    if (l.todas && abertos.has(t.grupo)) {
+      html += l.todas.map(x => `
+    <tr class="border-b border-white/[.03] bg-black/20 text-xs ${dataEfetiva(x) > hoje ? 'text-magre-muted' : ''}">
+      <td class="py-2 pr-4 pl-12">Parcela ${x.parc}/${x.parcN}${x.id === t.id ? ' <span class="text-magre-orange2 font-semibold">· atual</span>' : dataEfetiva(x) > hoje ? ' · futura' : ''}</td>
+      <td class="py-2 pr-4"></td>
+      <td class="py-2 pr-4 whitespace-nowrap">${fmtDate(dataEfetiva(x))}</td>
+      <td class="py-2 pr-4">${cardById(x.origem) ? `Fatura ${fmtMes(txFatura(x))}` : ''}</td>
+      <td class="py-2 pr-4 text-right whitespace-nowrap">${money(x.valor)}</td>
+      <td></td>
     </tr>`).join('');
+    }
+    return html;
+  }).join('');
 
-  $('#txList').innerHTML = list.map(t => `
-    <li class="rounded-2xl p-3.5 bg-black/20 border border-white/5 flex items-center gap-3 fade-in">
-      <div class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center shrink-0 ${txColor(t)}"><i data-lucide="${txIcon(t)}" class="w-4 h-4"></i></div>
-      <div class="min-w-0 flex-1">
-        <p class="text-sm font-semibold truncate">${txDesc(t)}</p>
-        <p class="text-[11px] text-magre-muted mb-1.5">${fmtDate(t.data)} · ${escapeHtml(t.cat)}</p>
-        ${originBadge(t)}
-      </div>
-      <div class="text-right shrink-0">
-        <p class="text-sm font-bold ${txColor(t)}">${txAmount(t)}</p>
-        <div class="mt-1.5 flex justify-end gap-1">
-          <button data-edit="${t.id}" class="w-8 h-8 rounded-lg text-magre-muted hover:text-magre-orange flex items-center justify-center" title="Editar"><i data-lucide="pencil" class="w-4 h-4"></i></button>
-          <button data-del="${t.id}" class="w-8 h-8 rounded-lg text-magre-muted hover:text-magre-red flex items-center justify-center" title="Remover"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+  $('#txList').innerHTML = linhas.map(l => {
+    const t = l.t;
+    const sub = l.todas && abertos.has(t.grupo) ? `
+      <ul class="mt-2.5 pt-2 border-t border-white/5 space-y-1 text-[11px]">${l.todas.map(x => `
+        <li class="flex justify-between gap-2 ${dataEfetiva(x) > hoje ? 'text-magre-muted' : ''}"><span>${x.parc}/${x.parcN} · ${fmtDate(dataEfetiva(x))}${cardById(x.origem) ? ' · fatura ' + fmtMes(txFatura(x)) : ''}${x.id === t.id ? ' <b class="text-magre-orange2">· atual</b>' : ''}</span><span class="whitespace-nowrap">${money(x.valor)}</span></li>`).join('')}
+      </ul>` : '';
+    return `
+    <li class="rounded-2xl p-3.5 bg-black/20 border border-white/5 fade-in">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center shrink-0 ${txColor(t)}"><i data-lucide="${txIcon(t)}" class="w-4 h-4"></i></div>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold truncate">${txDesc(t)}</p>
+          <p class="text-[11px] text-magre-muted mb-1.5">${fmtDate(dataEfetiva(t))} · ${escapeHtml(t.cat)}</p>
+          ${originBadge(t)}
+          ${l.todas ? `<p class="text-[11px] text-magre-muted mt-1.5">${resumoParcelas(l)}</p><div class="mt-1">${chevParc(l)}</div>` : ''}
         </div>
-      </div>
-    </li>`).join('');
+        <div class="text-right shrink-0">
+          <p class="text-sm font-bold ${txColor(t)}">${txAmount(t)}</p>
+          <div class="mt-1.5 flex justify-end gap-1">${btnAcoes(t, true)}</div>
+        </div>
+      </div>${sub}
+    </li>`;
+  }).join('');
 
   document.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => removeTx(b.dataset.del)));
   document.querySelectorAll('[data-edit]').forEach(b => b.addEventListener('click', () => openTxEdit(b.dataset.edit)));
+  document.querySelectorAll('[data-parc]').forEach(b => b.addEventListener('click', () => {
+    const g = b.dataset.parc;
+    abertos.has(g) ? abertos.delete(g) : abertos.add(g);
+    renderTx(); icons();
+  }));
 }
 
 /* ---------- Formulário de lançamento ---------- */
@@ -2032,7 +2095,7 @@ function repGastos() {
       out.push({ t, valor: t.valor, cat: t.cat || 'Sem categoria', data: parseD(t.data), meio: accName(t.origem), forma: t.forma || 'Outros', fixo: !!t.conta });
     } else if (t.tipo === 'cartao') {
       const c = cardById(t.origem);
-      const data = porFatura && c ? faturaDatas(c, txFatura(t)).vence : parseD(t.data);
+      const data = porFatura && c ? faturaDatas(c, txFatura(t)).vence : parseD(dataEfetiva(t));
       out.push({ t, valor: t.valor, cat: t.cat || 'Sem categoria', data, meio: c ? 'Cartão ' + c.banco : 'Cartão removido', forma: 'Crédito', fixo: !!t.conta });
     }
   }
@@ -2484,9 +2547,7 @@ function applyCollapse() {
     const btn = document.querySelector(`[data-collapse="${k}"]`);
     btn.classList.toggle('open', open);
     btn.setAttribute('aria-expanded', open);
-    const n = k === 'contas' ? state.bills.length + faturasAPagar().length : state.tx.length;
-    btn.querySelector('[data-collapse-label]').textContent = open ? 'Ocultar'
-      : k === 'contas' ? `Ver ${n} ${n === 1 ? 'conta' : 'contas'}` : `Ver ${n} ${n === 1 ? 'lançamento' : 'lançamentos'}`;
+    btn.querySelector('[data-collapse-label]').textContent = open ? 'Ocultar' : k === 'contas' ? 'Ver contas' : 'Ver lançamentos';
   });
 }
 function openSection(k, aberto = true) {
