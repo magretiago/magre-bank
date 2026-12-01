@@ -249,10 +249,6 @@
           </div>
           <p id="kpiDespesas" class="money mt-5 text-3xl font-extrabold text-magre-red tracking-tight">R$ 0,00</p>
           <p class="mt-2 text-xs text-magre-muted flex items-center gap-1"><i data-lucide="arrow-down-right" class="w-3.5 h-3.5 text-magre-red"></i><span id="kpiDespesasInfo">Contas + cartões</span></p>
-          <div class="mt-3 inline-flex p-0.5 rounded-full bg-white/5 border border-white/5" id="despView">
-            <button type="button" data-desp-view="compra" class="text-[10px] font-bold px-2.5 py-1 rounded-full transition" title="Soma o que você comprou neste mês">Por compra</button>
-            <button type="button" data-desp-view="fatura" class="text-[10px] font-bold px-2.5 py-1 rounded-full transition" title="Soma as faturas que vencem neste mês">Por fatura</button>
-          </div>
         </div>
         <div class="glass rounded-3xl p-6 fade-in">
           <div class="flex items-center justify-between">
@@ -429,12 +425,12 @@
       <section class="grid grid-cols-1 xl:grid-cols-5 gap-6">
         <div id="cartoes" class="scroll-mt-32 xl:col-span-3 panel rounded-3xl p-5 sm:p-7">
           <div class="flex flex-wrap items-center gap-3 justify-between">
-            <div>
+            <div class="min-w-0">
               <h2 class="text-lg font-bold flex items-center gap-2"><i data-lucide="credit-card" class="w-5 h-5 text-magre-orange"></i>Meus Cartões de Crédito</h2>
               <p class="text-xs text-magre-muted mt-1">Fatura aberta, fatura a pagar e limite. Clique em um cartão para ver as compras dele no extrato.</p>
-              <div class="mt-2 flex items-center gap-3 text-sm max-w-md">
-                <span class="whitespace-nowrap">Limite usado: <b id="cardsLimUsado" class="font-extrabold">R$ 0,00</b> <span class="text-xs text-magre-muted">de <span id="cardsLimTotal">R$ 0,00</span></span></span>
-                <div class="flex-1 h-1.5 rounded-full progress-track overflow-hidden min-w-[4rem]"><div id="cardsLimBar" class="progress-fill h-full rounded-full" style="width:0%"></div></div>
+              <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm max-w-md">
+                <span>Limite usado: <b id="cardsLimUsado" class="font-extrabold">R$ 0,00</b> <span class="text-xs text-magre-muted">de <span id="cardsLimTotal">R$ 0,00</span></span></span>
+                <div class="flex-1 h-1.5 rounded-full progress-track overflow-hidden min-w-[6rem]"><div id="cardsLimBar" class="progress-fill h-full rounded-full" style="width:0%"></div></div>
                 <span id="cardsLimPct" class="text-xs font-semibold text-magre-orange">0%</span>
               </div>
             </div>
@@ -547,7 +543,7 @@
         <div class="flex flex-wrap items-center gap-3 justify-between">
           <div>
             <h2 class="text-lg font-bold flex items-center gap-2"><i data-lucide="bar-chart-3" class="w-5 h-5 text-magre-orange"></i>Relatórios</h2>
-            <p class="text-xs text-magre-muted mt-1">Para onde foi o seu dinheiro. Clique em qualquer barra para ver os lançamentos.</p>
+            <p class="text-xs text-magre-muted mt-1">Para onde foi o seu dinheiro. Escolha uma categoria ou grupo em "Analisar" para ver só ele.</p>
           </div>
           <button type="button" data-open-groups class="text-xs font-bold px-4 py-2.5 rounded-xl border border-magre-orange/40 text-magre-orange hover:bg-magre-orange/10 transition flex items-center gap-2"><i data-lucide="layers" class="w-4 h-4"></i>Grupos de categorias</button>
         </div>
@@ -560,7 +556,7 @@
             <option value="6m">Últimos 6 meses</option>
             <option value="12m">Últimos 12 meses</option>
             <option value="ano">Este ano</option>
-            <option value="custom">Personalizado</option>
+            <option value="custom">Escolher datas</option>
           </select>
           <div id="repMonthNav" class="flex items-center gap-1 rounded-full bg-white/5 border border-white/5 p-0.5">
             <button type="button" id="repPrev" class="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center text-magre-muted" title="Mês anterior"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
@@ -572,33 +568,59 @@
             <span class="text-xs text-magre-muted">a</span>
             <input type="date" id="repFim" class="input input-sm w-auto" />
           </div>
-          <div class="inline-flex p-0.5 rounded-full bg-white/5 border border-white/5">
-            <button type="button" data-desp-view="compra" class="text-[11px] font-bold px-3 py-1.5 rounded-full transition" title="Cartão pela data da compra">Por compra</button>
-            <button type="button" data-desp-view="fatura" class="text-[11px] font-bold px-3 py-1.5 rounded-full transition" title="Cartão pelo vencimento da fatura">Por fatura</button>
+          <div class="relative" id="repFocoBox">
+            <button type="button" id="repFocoBtn" class="flex items-center gap-2 text-xs font-semibold pl-3.5 pr-3 py-2 rounded-full border border-white/15 hover:border-magre-orange/50 transition" aria-haspopup="listbox">
+              <span class="text-magre-muted">Analisar:</span> <span id="repFocoNome" class="text-magre-light">Tudo</span> <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-magre-orange"></i>
+            </button>
+            <div id="repFocoMenu" class="hidden absolute z-30 mt-2 left-0 w-[min(20rem,85vw)] panel rounded-2xl p-2 shadow-soft">
+              <div class="relative">
+                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-magre-muted pointer-events-none"><i data-lucide="search" class="w-4 h-4"></i></span>
+                <input id="repFocoQ" class="input py-2 text-sm pl-9" placeholder="Buscar categoria ou grupo" autocomplete="off" />
+              </div>
+              <div id="repFocoList" class="mt-2 max-h-72 overflow-y-auto" role="listbox"></div>
+            </div>
           </div>
         </div>
 
-        <div id="repTiles" class="mt-5 grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
-
-        <div class="mt-5 grid grid-cols-1 xl:grid-cols-2 gap-5">
-          <div class="rounded-2xl p-4 sm:p-5 bg-black/20 border border-white/5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h3 class="text-sm font-bold">Para onde foi o dinheiro</h3>
-              <div class="inline-flex p-0.5 rounded-full bg-white/5" id="repTabs">
-                <button type="button" data-rep-tab="grupos" class="text-[11px] font-bold px-3 py-1.5 rounded-full transition">Grupos</button>
-                <button type="button" data-rep-tab="cats" class="text-[11px] font-bold px-3 py-1.5 rounded-full transition">Categorias</button>
+        <!-- Modo Tudo -->
+        <div id="repTudo">
+          <div id="repTiles" class="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+          <div class="mt-5 grid grid-cols-1 xl:grid-cols-5 gap-5">
+            <div class="xl:col-span-2 rounded-2xl p-4 sm:p-5 bg-black/20 border border-white/5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-sm font-bold">Onde mais gastei</h3>
+                  <p class="text-[11px] text-magre-muted">Clique para analisar · seta = comparado ao período anterior</p>
+                </div>
+                <div class="inline-flex p-0.5 rounded-full bg-white/5">
+                  <button type="button" data-rep-tab="grupos" class="text-[11px] font-bold px-3 py-1.5 rounded-full transition">Grupos</button>
+                  <button type="button" data-rep-tab="cats" class="text-[11px] font-bold px-3 py-1.5 rounded-full transition">Categorias</button>
+                </div>
               </div>
+              <div id="repTop" class="mt-4 space-y-0.5"></div>
             </div>
-            <div id="repCatBars" class="mt-4 space-y-0.5"></div>
+            <div class="xl:col-span-3 rounded-2xl p-4 sm:p-5 bg-black/20 border border-white/5">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h3 class="text-sm font-bold">Evolução mês a mês</h3>
+                  <div class="mt-1.5 flex items-center gap-4 text-[11px] text-magre-muted">
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm" style="background:#14A38B"></span>Receitas</span>
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm" style="background:#E0484F"></span>Gastos</span>
+                  </div>
+                </div>
+                <button type="button" id="repTableBtn" class="text-[11px] font-bold px-3 py-1.5 rounded-full bg-white/5 text-magre-muted hover:text-magre-light flex items-center gap-1.5"><i data-lucide="table" class="w-3.5 h-3.5"></i><span>Ver tabela</span></button>
+              </div>
+              <div id="repEvo" class="mt-4 relative"></div>
+            </div>
           </div>
-
-          <div class="flex flex-col gap-5">
+          <button type="button" id="repDetBtn" class="mt-5 text-xs font-bold px-4 py-2.5 rounded-xl border border-white/10 text-magre-light hover:border-white/25 transition flex items-center gap-2"><span id="repDetLabel">Mais detalhes</span><span class="chev"><i data-lucide="chevron-down" class="w-4 h-4"></i></span></button>
+          <div id="repDet" class="hidden mt-4 grid grid-cols-1 xl:grid-cols-2 gap-5">
             <div class="rounded-2xl p-4 sm:p-5 bg-black/20 border border-white/5">
               <h3 class="text-sm font-bold">Fixos x variáveis</h3>
               <p class="text-[11px] text-magre-muted mt-0.5">Fixos são as contas recorrentes (Contas a Pagar); variáveis, o resto.</p>
               <div id="repFixos" class="mt-4"></div>
             </div>
-            <div class="rounded-2xl p-4 sm:p-5 bg-black/20 border border-white/5 flex-1">
+            <div class="rounded-2xl p-4 sm:p-5 bg-black/20 border border-white/5">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <h3 class="text-sm font-bold">Por onde saiu</h3>
                 <div class="inline-flex p-0.5 rounded-full bg-white/5">
@@ -611,20 +633,28 @@
           </div>
         </div>
 
-        <div id="repDrill" class="hidden mt-5 rounded-2xl p-4 sm:p-5 bg-black/20 border border-magre-orange/25"></div>
-
-        <div class="mt-5 rounded-2xl p-4 sm:p-5 bg-black/20 border border-white/5">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h3 class="text-sm font-bold">Evolução mês a mês</h3>
-              <div class="mt-1.5 flex items-center gap-4 text-[11px] text-magre-muted">
-                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm" style="background:#14A38B"></span>Receitas</span>
-                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm" style="background:#E0484F"></span>Gastos</span>
+        <!-- Modo Foco: uma categoria ou um grupo -->
+        <div id="repFoco" class="hidden">
+          <div id="repFocoHead" class="mt-5"></div>
+          <div id="repFocoTiles" class="mt-4 grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+          <div class="mt-5 grid grid-cols-1 xl:grid-cols-5 gap-5">
+            <div class="xl:col-span-3 rounded-2xl p-4 sm:p-5 bg-black/20 border border-white/5">
+              <h3 class="text-sm font-bold">Mês a mês</h3>
+              <div id="repFocoLegend" class="mt-1.5 flex items-center gap-4 text-[11px] text-magre-muted"></div>
+              <div id="repFocoChart" class="mt-4 relative"></div>
+            </div>
+            <div id="repFocoSide" class="xl:col-span-2 flex flex-col gap-5"></div>
+          </div>
+          <div class="mt-5 rounded-2xl p-4 sm:p-5 bg-black/20 border border-white/5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <h3 class="text-sm font-bold">Lançamentos <span id="repLancCount" class="text-xs font-medium text-magre-muted"></span></h3>
+              <div class="relative sm:w-72">
+                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-magre-muted pointer-events-none"><i data-lucide="search" class="w-4 h-4"></i></span>
+                <input id="repLancQ" class="input py-2 text-sm pl-9" placeholder="Buscar na descrição" autocomplete="off" />
               </div>
             </div>
-            <button type="button" id="repTableBtn" class="text-[11px] font-bold px-3 py-1.5 rounded-full bg-white/5 text-magre-muted hover:text-magre-light flex items-center gap-1.5"><i data-lucide="table" class="w-3.5 h-3.5"></i><span>Ver tabela</span></button>
+            <ul id="repLanc" class="mt-3 divide-y divide-white/5 max-h-[28rem] overflow-y-auto pr-1"></ul>
           </div>
-          <div id="repEvo" class="mt-4 relative"></div>
         </div>
       </section>
 
@@ -1037,11 +1067,8 @@ function renderKPIs() {
   const saldo = state.accounts.reduce((s, a) => s + accBalance(a.id), 0);
   const recMes = state.tx.filter(t => t.tipo === 'receita' && inMonth(t));
   const despConta = sum(state.tx.filter(t => t.tipo === 'despesa' && inMonth(t)));
-  const porFatura = state.viewDesp === 'fatura';
   const mesAtual = ym(today);
-  const despCartao = porFatura
-    ? r2(state.cards.flatMap(c => cardFaturas(c)).filter(f => ym(f.vence) === mesAtual).reduce((s, f) => s + f.total, 0))
-    : sum(state.tx.filter(t => t.tipo === 'cartao' && inMonth(t)));
+  const despCartao = r2(sum(state.tx.filter(t => t.tipo === 'cartao' && inMonth(t))));   // parcela conta no mês dela
   const n = state.accounts.length;
   const orc = resumoOrcamento(mesAtual), gastoMes = r2(despConta + despCartao);
 
@@ -1060,11 +1087,7 @@ function renderKPIs() {
   $('#kpiReceitas').textContent = money(sum(recMes));
   $('#kpiReceitasCount').textContent = `${recMes.length} ${recMes.length === 1 ? 'entrada' : 'entradas'} este mês`;
   $('#kpiDespesas').textContent = money(despConta + despCartao);
-  $('#kpiDespesasInfo').textContent = state.hidden ? 'Contas + cartões' : `Contas ${brl(despConta)} · ${porFatura ? 'Faturas do mês' : 'Compras no cartão'} ${brl(despCartao)}`;
-  document.querySelectorAll('[data-desp-view]').forEach(b => {
-    const on = (b.dataset.despView === 'fatura') === porFatura;
-    b.classList.toggle('grad-orange', on); b.classList.toggle('text-black', on); b.classList.toggle('text-magre-muted', !on);
-  });
+  $('#kpiDespesasInfo').textContent = state.hidden ? 'Contas + cartões' : `Contas ${brl(despConta)} · Cartões ${brl(despCartao)}`;
   // saldo total (Contas Bancárias) e limite total (Meus Cartões)
   $('#accTotal').textContent = money(saldo);
   $('#accTotal').classList.toggle('text-magre-red', saldo < 0);
@@ -2155,7 +2178,7 @@ function renderOrcamento() {
         <div>
           <p class="text-[10px] font-semibold uppercase tracking-wider text-magre-muted">Gasto no mês</p>
           <p class="mt-1 text-xl font-extrabold">${money(R.totalGasto)}</p>
-          <p class="text-[11px] text-magre-muted">${state.viewDesp === 'fatura' ? 'Cartão pela fatura' : 'Cartão pela compra'}</p>
+          <p class="text-[11px] text-magre-muted">Inclui o cartão (parcela no mês dela)</p>
         </div>
         <div>
           <p class="text-[10px] font-semibold uppercase tracking-wider text-magre-muted">${resto < 0 ? 'Acima do orçamento' : 'Ainda pode gastar'}</p>
@@ -2415,10 +2438,11 @@ function saveTxEdit(t, nParc) {
   $('#extrato').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-/* ---------- Relatórios ---------- */
-// Cores validadas para o fundo escuro (#242424): receitas x gastos e fixos x variáveis passam o teste de daltonismo
-const REP = { receita: '#14A38B', gasto: '#E0484F', fixo: '#E85F00', variavel: '#4A8DE0', barra: '#E85F00' };
-let rep = { preset: 'mes', month: ym(today), ini: '', fim: '', tab: 'grupos', meio: 'meio', drill: null, table: false, all: {} };
+/* ---------- Relatórios ----------
+   Base única: cada gasto conta no mês da compra, e cada parcela no mês dela (a fatura aparece só em Meus Cartões).
+   Cores validadas para o fundo escuro (#242424): receitas x gastos e fixos x variáveis passam o teste de daltonismo. */
+const REP = { receita: '#14A38B', gasto: '#E0484F', fixo: '#E85F00', variavel: '#4A8DE0', barra: '#E85F00', orc: '#9A9A9A' };
+let rep = { preset: 'mes', month: ym(today), ini: '', fim: '', tab: 'grupos', meio: 'meio', table: false, foco: 'all', topTodos: false, det: false, q: '' };
 
 const parseD = s => new Date(s + 'T00:00');
 const monthStart = c => dueDate(c, 1);
@@ -2453,62 +2477,28 @@ function repPeriodo() {
   return { ini: a, fim: b, label: `${fmtDate(iso(a))} a ${fmtDate(iso(b))}`, prevIni: pi, prevFim: pf, prevLabel: 'o período anterior', endC: ym(b), n: monthsBetween(ym(a), ym(b)) + 1 };
 }
 
-// Gastos = despesas + compras no cartão. Ficam de fora: transferências, pagamentos de fatura (a compra já conta) e aportes.
+// Gastos = despesas + compras no cartão (parcela no seu mês). Ficam de fora: transferências, pagamentos de fatura e aportes.
 function repGastos() {
-  const porFatura = state.viewDesp === 'fatura';
   const out = [];
   for (const t of state.tx) {
     if (t.tipo === 'despesa') {
       out.push({ t, valor: t.valor, cat: t.cat || 'Sem categoria', data: parseD(t.data), meio: accName(t.origem), forma: t.forma || 'Outros', fixo: !!t.conta });
     } else if (t.tipo === 'cartao') {
       const c = cardById(t.origem);
-      const data = porFatura && c ? faturaDatas(c, txFatura(t)).vence : parseD(dataEfetiva(t));
-      out.push({ t, valor: t.valor, cat: t.cat || 'Sem categoria', data, meio: c ? 'Cartão ' + c.banco : 'Cartão removido', forma: 'Crédito', fixo: !!t.conta });
+      out.push({ t, valor: t.valor, cat: t.cat || 'Sem categoria', data: parseD(dataEfetiva(t)), meio: c ? 'Cartão ' + c.banco : 'Cartão removido', forma: 'Crédito', fixo: !!t.conta });
     }
   }
   return out;
 }
 const noPeriodo = (d, a, b) => d >= a && d <= b;
 const somaTipo = (tipo, a, b) => r2(state.tx.filter(t => t.tipo === tipo && noPeriodo(parseD(t.data), a, b)).reduce((s, t) => s + t.valor, 0));
+const somaItens = arr => r2(arr.reduce((s, i) => s + i.valor, 0));
 const grupoDe = cat => { const g = state.groups.find(g => g.cats.includes(cat)); return g ? g.nome : 'Sem grupo'; };
+const grupoIdDe = cat => { const g = state.groups.find(g => g.cats.includes(cat)); return g ? g.id : null; };
 function agrupar(itens, chave) {
   const m = new Map();
   itens.forEach(i => { const k = chave(i); const x = m.get(k) || { key: k, valor: 0, n: 0 }; x.valor += i.valor; x.n++; m.set(k, x); });
   return [...m.values()].map(x => ({ ...x, valor: r2(x.valor) })).sort((a, b) => b.valor - a.valor);
-}
-const DRILL = {
-  grupo: (i, k) => grupoDe(i.cat) === k,
-  cat: (i, k) => i.cat === k,
-  meio: (i, k) => i.meio === k,
-  forma: (i, k) => i.forma === k,
-  fixo: (i, k) => (k === 'Fixos') === i.fixo
-};
-
-function barRows(rows, total, kind, opts = {}) {
-  if (!rows.length) return `<p class="text-xs text-magre-muted py-6 text-center">Nenhum gasto neste período.</p>`;
-  const max = rows[0].valor || 1;
-  const limite = opts.limit && !rep.all[kind] ? opts.limit : rows.length;
-  let html = rows.slice(0, limite).map(r => {
-    const ativo = rep.drill && rep.drill.kind === kind && rep.drill.key === r.key;
-    let sub = '';
-    if (kind === 'grupo' && ativo && opts.itens) {
-      const cats = agrupar(opts.itens.filter(i => grupoDe(i.cat) === r.key), i => i.cat);
-      sub = `<div class="pl-4 mb-1.5 border-l border-white/10 ml-2">${cats.map(c => `
-        <div class="grid grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[minmax(0,8rem)_1fr_auto] items-center gap-x-3 gap-y-1 py-1 px-2">
-          <span class="order-1 text-[11px] text-magre-muted truncate">${escapeHtml(c.key)}</span>
-          <span class="order-3 sm:order-2 col-span-2 sm:col-span-1 h-1.5 block"><span class="block h-full rounded-r opacity-70" style="width:${Math.max(1.5, c.valor / r.valor * 100)}%;background:${REP.barra}"></span></span>
-          <span class="order-2 sm:order-3 text-[11px] text-right whitespace-nowrap">${money(c.valor)}</span>
-        </div>`).join('')}</div>`;
-    }
-    return `
-      <button type="button" data-drill="${kind}" data-key="${escapeHtml(r.key)}" aria-pressed="${ativo}" class="w-full grid grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[minmax(0,9rem)_1fr_auto] items-center gap-x-3 gap-y-1.5 py-2 px-2 rounded-lg text-left transition ${ativo ? 'bg-white/[.07]' : 'hover:bg-white/[.04]'}">
-        <span class="order-1 text-xs font-medium truncate flex items-center gap-1.5">${kind === 'grupo' ? `<i data-lucide="${ativo ? 'chevron-down' : 'chevron-right'}" class="w-3.5 h-3.5 text-magre-muted shrink-0"></i>` : ''}<span class="truncate">${escapeHtml(r.key)}</span></span>
-        <span class="order-3 sm:order-2 col-span-2 sm:col-span-1 h-2.5 block"><span class="block h-full rounded-r" style="width:${Math.max(1.5, r.valor / max * 100)}%;background:${REP.barra}"></span></span>
-        <span class="order-2 sm:order-3 text-xs text-right whitespace-nowrap"><b class="font-semibold">${money(r.valor)}</b> <span class="text-magre-muted inline-block w-9">${pctTxt(r.valor, total)}</span></span>
-      </button>${sub}`;
-  }).join('');
-  if (rows.length > limite) html += `<button type="button" data-rep-all="${kind}" class="mt-1 text-[11px] font-semibold text-magre-orange px-2 py-1">Mostrar todas (${rows.length})</button>`;
-  return html;
 }
 
 function tile(titulo, valor, extra, icon) {
@@ -2526,94 +2516,175 @@ function delta(atual, anterior, subirEhBom, rotulo) {
   const bom = (p > 0) === subirEhBom;
   return `<span class="inline-flex items-center gap-0.5 font-semibold ${bom ? 'text-magre-green' : 'text-magre-red'}"><i data-lucide="${p > 0 ? 'arrow-up-right' : 'arrow-down-right'}" class="w-3 h-3"></i>${Math.abs(Math.round(p))}%</span> vs ${rotulo}`;
 }
+// seta curta de tendência de gasto (subir é ruim)
+function tendencia(atual, anterior) {
+  if (!anterior) return `<span class="text-[10px] text-magre-muted">novo</span>`;
+  const p = (atual - anterior) / anterior * 100;
+  if (Math.abs(p) < 5) return `<span class="text-[10px] text-magre-muted">≈</span>`;
+  return `<span class="inline-flex items-center text-[10px] font-semibold ${p > 0 ? 'text-magre-red' : 'text-magre-green'}"><i data-lucide="${p > 0 ? 'arrow-up-right' : 'arrow-down-right'}" class="w-3 h-3"></i>${Math.abs(Math.round(p))}%</span>`;
+}
+function barLinha(r, max, total, opts = {}) {
+  const tag = opts.foco ? 'button' : 'div';
+  return `
+    <${tag} ${opts.foco ? `type="button" data-foco="${escapeHtml(opts.foco)}"` : ''} class="w-full grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1.5 py-2 px-2 rounded-lg text-left transition ${opts.foco ? 'hover:bg-white/[.05] cursor-pointer' : ''}">
+      <span class="text-xs font-medium truncate">${escapeHtml(r.key)}</span>
+      <span class="text-xs text-right whitespace-nowrap flex items-center justify-end gap-2"><b class="font-semibold">${money(r.valor)}</b> <span class="text-magre-muted inline-block w-8 text-right">${pctTxt(r.valor, total)}</span>${opts.trend != null ? `<span class="inline-block w-12 text-right">${opts.trend}</span>` : ''}</span>
+      <span class="col-span-2 h-2 block rounded-full bg-white/[.04]"><span class="block h-full rounded-full" style="width:${Math.max(1.5, r.valor / (max || 1) * 100)}%;background:${REP.barra}"></span></span>
+    </${tag}>`;
+}
+const vazioRep = msg => `<p class="text-xs text-magre-muted py-6 text-center">${msg}</p>`;
 
 function renderReports() {
   if (!$('#relatorios')) return;
   const P = repPeriodo();
-  const todos = repGastos();
-  const itens = todos.filter(i => noPeriodo(i.data, P.ini, P.fim));
-  const total = r2(itens.reduce((s, i) => s + i.valor, 0));
-  const prevTotal = r2(todos.filter(i => noPeriodo(i.data, P.prevIni, P.prevFim)).reduce((s, i) => s + i.valor, 0));
-  const receitas = somaTipo('receita', P.ini, P.fim), prevRec = somaTipo('receita', P.prevIni, P.prevFim);
-  const guardado = somaTipo('aporte', P.ini, P.fim);
-  const sobra = r2(receitas - total);
-
-  // filtros
   $('#repPreset').value = rep.preset;
   $('#repMonthNav').classList.toggle('hidden', rep.preset !== 'mes');
   $('#repCustom').classList.toggle('hidden', rep.preset !== 'custom');
   $('#repMonthLabel').textContent = fmtMes(rep.month);
   if (rep.preset === 'custom') { $('#repIni').value = iso(P.ini); $('#repFim').value = iso(P.fim); }
-  const tabBtn = (sel, on) => document.querySelectorAll(sel).forEach(b => { const a = on(b); b.classList.toggle('grad-orange', a); b.classList.toggle('text-black', a); b.classList.toggle('text-magre-muted', !a); });
-  tabBtn('[data-rep-tab]', b => b.dataset.repTab === rep.tab);
-  tabBtn('[data-rep-meio]', b => b.dataset.repMeio === rep.meio);
 
-  // resumo
-  $('#repTiles').innerHTML =
-    tile('Gastos · ' + P.label, money(total), delta(total, prevTotal, false, P.prevLabel), 'trending-down') +
-    tile('Receitas', money(receitas), delta(receitas, prevRec, true, P.prevLabel), 'trending-up') +
-    tile('Sobrou', `<span class="${sobra < 0 ? 'text-magre-red' : ''}">${money(sobra)}</span>`, receitas ? `${sobra < 0 ? 'Gastou ' + pctTxt(-sobra, receitas) + ' a mais que recebeu' : pctTxt(sobra, receitas) + ' das receitas'}` : 'Sem receitas no período', 'piggy-bank') +
-    tile('Guardado em alvos', money(guardado), 'Aportes no período', 'target');
+  const foco = focoInfo(rep.foco);
+  if (!foco) rep.foco = 'all';
+  $('#repFocoNome').textContent = foco ? foco.nome : 'Tudo';
+  $('#repTudo').classList.toggle('hidden', !!foco);
+  $('#repFoco').classList.toggle('hidden', !foco);
 
-  // grupos / categorias
-  $('#repCatBars').innerHTML = rep.tab === 'grupos'
-    ? barRows(agrupar(itens, i => grupoDe(i.cat)), total, 'grupo', { itens }) + (state.groups.length ? '' : `<p class="text-[11px] text-magre-muted mt-3">Dica: crie grupos (botão "Grupos de categorias") para somar categorias como Casa ou Carro.</p>`)
-    : barRows(agrupar(itens, i => i.cat), total, 'cat', { limit: 10 });
-
-  // fixos x variáveis
-  const fixo = r2(itens.filter(i => i.fixo).reduce((s, i) => s + i.valor, 0)), variavel = r2(total - fixo);
-  const pf = total ? fixo / total * 100 : 0;
-  const leg = (cor, nome, v) => `
-    <button type="button" data-drill="fixo" data-key="${nome}" class="flex items-center justify-between gap-3 w-full py-1.5 px-2 rounded-lg hover:bg-white/[.04] ${rep.drill && rep.drill.kind === 'fixo' && rep.drill.key === nome ? 'bg-white/[.07]' : ''}">
-      <span class="flex items-center gap-2 text-xs"><span class="w-2.5 h-2.5 rounded-sm" style="background:${cor}"></span>${nome}</span>
-      <span class="text-xs"><b class="font-semibold">${money(v)}</b> <span class="text-magre-muted inline-block w-9 text-right">${pctTxt(v, total)}</span></span>
-    </button>`;
-  $('#repFixos').innerHTML = total ? `
-    <div class="flex h-3 gap-[2px]" role="img" aria-label="Fixos ${Math.round(pf)}%, variáveis ${Math.round(100 - pf)}%">
-      ${fixo ? `<span class="h-full ${variavel ? 'rounded-l' : 'rounded'}" style="width:${pf}%;background:${REP.fixo}"></span>` : ''}
-      ${variavel ? `<span class="h-full ${fixo ? 'rounded-r' : 'rounded'}" style="width:${100 - pf}%;background:${REP.variavel}"></span>` : ''}
-    </div>
-    <div class="mt-3 space-y-0.5">${leg(REP.fixo, 'Fixos', fixo)}${leg(REP.variavel, 'Variáveis', variavel)}</div>`
-    : `<p class="text-xs text-magre-muted py-4 text-center">Nenhum gasto neste período.</p>`;
-
-  // por onde saiu
-  $('#repMeioBars').innerHTML = rep.meio === 'meio'
-    ? barRows(agrupar(itens, i => i.meio), total, 'meio', { limit: 8 })
-    : barRows(agrupar(itens, i => i.forma), total, 'forma', { limit: 8 });
-
-  renderDrill(itens, P);
-  renderEvo(P, todos);
+  const todos = repGastos();
+  if (foco) renderFoco(P, todos, foco); else renderTudo(P, todos);
   icons();
 }
 
-function renderDrill(itens, P) {
-  const box = $('#repDrill');
-  if (!rep.drill) { box.classList.add('hidden'); box.innerHTML = ''; return; }
-  const { kind, key } = rep.drill;
-  const lista = itens.filter(i => DRILL[kind](i, key)).sort((a, b) => b.data - a.data);
-  const soma = r2(lista.reduce((s, i) => s + i.valor, 0));
-  const titulo = { grupo: 'Grupo', cat: 'Categoria', meio: '', forma: 'Forma', fixo: 'Gastos' }[kind];
-  box.classList.remove('hidden');
-  box.innerHTML = `
-    <div class="flex items-start justify-between gap-3">
-      <div>
-        <p class="text-[10px] font-semibold uppercase tracking-wider text-magre-muted">${titulo ? titulo + ' · ' : ''}${P.label}</p>
-        <p class="text-sm font-bold mt-0.5">${escapeHtml(key)} · ${money(soma)} <span class="text-xs font-medium text-magre-muted">em ${lista.length} ${lista.length === 1 ? 'lançamento' : 'lançamentos'}</span></p>
+function renderTudo(P, todos) {
+  const itens = todos.filter(i => noPeriodo(i.data, P.ini, P.fim));
+  const prevItens = todos.filter(i => noPeriodo(i.data, P.prevIni, P.prevFim));
+  const total = somaItens(itens), prevTotal = somaItens(prevItens);
+  const receitas = somaTipo('receita', P.ini, P.fim), prevRec = somaTipo('receita', P.prevIni, P.prevFim);
+  const guardado = somaTipo('aporte', P.ini, P.fim), sobra = r2(receitas - total);
+
+  $('#repTiles').innerHTML =
+    tile('Gastei · ' + P.label, money(total), delta(total, prevTotal, false, P.prevLabel), 'trending-down') +
+    tile('Recebi', money(receitas), delta(receitas, prevRec, true, P.prevLabel), 'trending-up') +
+    tile('Sobrou', `<span class="${sobra < 0 ? 'text-magre-red' : ''}">${money(sobra)}</span>`,
+      (receitas ? (sobra < 0 ? `Gastou ${pctTxt(-sobra, receitas)} a mais que recebeu` : `${pctTxt(sobra, receitas)} das receitas`) : 'Sem receitas no período') + (guardado ? ` · ${money(guardado)} guardado em alvos` : ''), 'piggy-bank');
+
+  document.querySelectorAll('[data-rep-tab]').forEach(b => { const a = b.dataset.repTab === rep.tab; b.classList.toggle('grad-orange', a); b.classList.toggle('text-black', a); b.classList.toggle('text-magre-muted', !a); });
+  const porGrupo = rep.tab === 'grupos';
+  const chave = porGrupo ? (i => grupoDe(i.cat)) : (i => i.cat);
+  const linhas = agrupar(itens, chave), prev = new Map(agrupar(prevItens, chave).map(r => [r.key, r.valor]));
+  const mostrar = rep.topTodos ? linhas : linhas.slice(0, 5);
+  const focoDe = r => porGrupo ? (r.key === 'Sem grupo' ? null : 'g:' + (state.groups.find(g => g.nome === r.key) || {}).id) : 'c:' + r.key;
+  $('#repTop').innerHTML = linhas.length
+    ? mostrar.map(r => barLinha(r, linhas[0].valor, total, { foco: focoDe(r), trend: tendencia(r.valor, prev.get(r.key) || 0) })).join('')
+      + (linhas.length > 5 ? `<button type="button" id="repTopMais" class="mt-1 text-[11px] font-semibold text-magre-orange px-2 py-1">${rep.topTodos ? 'Mostrar só os 5 maiores' : `Ver todos (${linhas.length})`}</button>` : '')
+      + (porGrupo && !state.groups.length ? `<p class="text-[11px] text-magre-muted mt-3">Dica: crie grupos (botão "Grupos de categorias") para somar categorias como Casa ou Carro.</p>` : '')
+    : vazioRep('Nenhum gasto neste período.');
+
+  renderEvo(P, todos);
+
+  // mais detalhes
+  $('#repDet').classList.toggle('hidden', !rep.det);
+  $('#repDetBtn').classList.toggle('open', rep.det);
+  $('#repDetLabel').textContent = rep.det ? 'Menos detalhes' : 'Mais detalhes';
+  if (rep.det) {
+    const fixo = somaItens(itens.filter(i => i.fixo)), variavel = r2(total - fixo), pf = total ? fixo / total * 100 : 0;
+    const leg = (cor, nome, v) => `<div class="flex items-center justify-between gap-3 py-1.5 px-2"><span class="flex items-center gap-2 text-xs"><span class="w-2.5 h-2.5 rounded-sm" style="background:${cor}"></span>${nome}</span><span class="text-xs"><b class="font-semibold">${money(v)}</b> <span class="text-magre-muted inline-block w-9 text-right">${pctTxt(v, total)}</span></span></div>`;
+    $('#repFixos').innerHTML = total ? `
+      <div class="flex h-3 gap-[2px]" role="img" aria-label="Fixos ${Math.round(pf)}%, variáveis ${Math.round(100 - pf)}%">
+        ${fixo ? `<span class="h-full ${variavel ? 'rounded-l' : 'rounded'}" style="width:${pf}%;background:${REP.fixo}"></span>` : ''}
+        ${variavel ? `<span class="h-full ${fixo ? 'rounded-r' : 'rounded'}" style="width:${100 - pf}%;background:${REP.variavel}"></span>` : ''}
       </div>
-      <button type="button" id="repDrillClose" class="w-8 h-8 rounded-lg hover:bg-white/5 flex items-center justify-center text-magre-muted" title="Fechar"><i data-lucide="x" class="w-4 h-4"></i></button>
-    </div>
-    <ul class="mt-3 divide-y divide-white/5 max-h-80 overflow-y-auto pr-1">
-      ${lista.slice(0, 150).map(i => `
-        <li class="py-2.5 flex items-center gap-3">
-          <span class="text-[11px] text-magre-muted w-11 shrink-0">${fmtDia(i.data)}</span>
-          <div class="min-w-0 flex-1">
-            <p class="text-xs font-medium truncate">${txDesc(i.t)}</p>
-            <p class="text-[11px] text-magre-muted truncate">${escapeHtml(i.cat)} · ${escapeHtml(i.meio)}${i.forma && i.forma !== 'Crédito' ? ' · ' + escapeHtml(i.forma) : ''}</p>
-          </div>
-          <span class="text-xs font-semibold whitespace-nowrap">${money(i.valor)}</span>
-        </li>`).join('') || '<li class="py-4 text-xs text-magre-muted text-center">Nada neste período.</li>'}
-    </ul>`;
-  $('#repDrillClose').addEventListener('click', () => { rep.drill = null; renderReports(); });
+      <div class="mt-3">${leg(REP.fixo, 'Fixos', fixo)}${leg(REP.variavel, 'Variáveis', variavel)}</div>` : vazioRep('Nenhum gasto neste período.');
+    document.querySelectorAll('[data-rep-meio]').forEach(b => { const a = b.dataset.repMeio === rep.meio; b.classList.toggle('grad-orange', a); b.classList.toggle('text-black', a); b.classList.toggle('text-magre-muted', !a); });
+    const ms = agrupar(itens, rep.meio === 'meio' ? (i => i.meio) : (i => i.forma));
+    $('#repMeioBars').innerHTML = ms.length ? ms.map(r => barLinha(r, ms[0].valor, total)).join('') : vazioRep('Nenhum gasto neste período.');
+  }
+}
+
+/* ---- Modo Foco ---- */
+function focoInfo(f) {
+  if (!f || f === 'all') return null;
+  if (f.startsWith('g:')) {
+    const g = groupById(f.slice(2));
+    return g ? { tipo: 'grupo', nome: g.nome, g, match: i => g.cats.includes(i.cat) } : null;
+  }
+  const nome = f.slice(2);
+  return { tipo: 'cat', nome, match: i => i.cat === nome };
+}
+// orçamento do item num mês (o do próprio item; para categoria sem orçamento próprio não soma o do grupo)
+function orcamentoDoItem(foco, C) {
+  const o = orcamentosDoMes(C).find(x => foco.tipo === 'grupo' ? (x.alvo === 'grupo' && x.ref === foco.g.id) : (x.alvo === 'cat' && x.ref === foco.nome));
+  return o ? o.valor : 0;
+}
+const limpaDesc = d => String(d).replace(/\s·\sref\.\s\d{2}\/\d{4}$/, '').trim();
+
+function renderFoco(P, todos, foco) {
+  const meus = todos.filter(foco.match);
+  const itens = meus.filter(i => noPeriodo(i.data, P.ini, P.fim));
+  const prev = somaItens(meus.filter(i => noPeriodo(i.data, P.prevIni, P.prevFim)));
+  const total = somaItens(itens);
+  const totalGeral = somaItens(todos.filter(i => noPeriodo(i.data, P.ini, P.fim)));
+  const nMeses = Math.max(1, monthsBetween(ym(P.ini), ym(P.fim)) + 1);
+  const mesesPer = Array.from({ length: Math.min(nMeses, 36) }, (_, k) => addMonths(ym(P.ini), k));
+  const orcado = r2(mesesPer.reduce((s, C) => s + orcamentoDoItem(foco, C), 0));
+
+  $('#repFocoHead').innerHTML = `
+    <div class="flex flex-wrap items-center gap-3 rounded-2xl px-4 py-3 bg-magre-orange/10 border border-magre-orange/25">
+      <div class="w-9 h-9 rounded-xl grad-orange flex items-center justify-center shrink-0"><i data-lucide="${foco.tipo === 'grupo' ? 'layers' : 'tag'}" class="w-4 h-4 text-black"></i></div>
+      <div class="min-w-0 flex-1">
+        <p class="text-[10px] font-semibold uppercase tracking-wider text-magre-muted">Analisando ${foco.tipo === 'grupo' ? 'o grupo' : 'a categoria'} · ${P.label}</p>
+        <p class="text-base font-bold truncate">${escapeHtml(foco.nome)}${foco.tipo === 'grupo' ? ` <span class="text-xs font-medium text-magre-muted">(${foco.g.cats.length} ${foco.g.cats.length === 1 ? 'categoria' : 'categorias'})</span>` : ''}</p>
+      </div>
+      <button type="button" data-foco="all" class="text-xs font-bold px-4 py-2 rounded-xl border border-white/15 hover:border-white/30 flex items-center gap-1.5"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>Ver tudo</button>
+    </div>`;
+
+  const pOrc = orcado ? total / orcado * 100 : 0, stO = statusOrc(pOrc);
+  $('#repFocoTiles').innerHTML =
+    tile('Total no período', money(total), delta(total, prev, false, P.prevLabel), 'wallet') +
+    tile('Média por mês', money(r2(total / nMeses)), `${nMeses} ${nMeses === 1 ? 'mês' : 'meses'} no período`, 'calendar') +
+    tile('Peso nos gastos', pctTxt(total, totalGeral), `de ${money(totalGeral)} gastos no período`, 'pie-chart') +
+    tile('Orçamento', orcado ? `<span style="color:${stO.cor}">${Math.round(pOrc)}%</span>` : '—',
+      orcado ? `${money(total)} de ${money(orcado)} · ${stO.label.toLowerCase()}` : `Sem orçamento · <a href="#orcamento" class="text-magre-orange font-semibold">criar</a>`, 'piggy-bank');
+
+  renderFocoChart(P, meus, foco);
+
+  // lado: por categoria (grupo) e "onde"
+  let lado = '';
+  if (foco.tipo === 'grupo') {
+    const cats = agrupar(itens, i => i.cat);
+    lado += `
+      <div class="rounded-2xl p-4 sm:p-5 bg-black/20 border border-white/5">
+        <h3 class="text-sm font-bold">Por categoria</h3>
+        <p class="text-[11px] text-magre-muted">Clique para analisar só a categoria</p>
+        <div class="mt-3 space-y-0.5">${cats.length ? cats.map(r => barLinha(r, cats[0].valor, total, { foco: 'c:' + r.key })).join('') : vazioRep('Nada neste período.')}</div>
+      </div>`;
+  }
+  const onde = agrupar(itens.map(i => ({ ...i, d: limpaDesc(i.t.desc) })), i => i.d.toLowerCase()).slice(0, 6);
+  const nomeOriginal = k => limpaDesc((itens.find(i => limpaDesc(i.t.desc).toLowerCase() === k) || {}).t.desc || k);
+  lado += `
+    <div class="rounded-2xl p-4 sm:p-5 bg-black/20 border border-white/5">
+      <h3 class="text-sm font-bold">Onde</h3>
+      <p class="text-[11px] text-magre-muted">Descrições que mais pesaram no período</p>
+      <ul class="mt-3 space-y-2">${onde.length ? onde.map(o => `
+        <li class="flex items-center justify-between gap-3 text-xs">
+          <span class="truncate">${escapeHtml(nomeOriginal(o.key))} <span class="text-magre-muted">· ${o.n}x</span></span>
+          <b class="font-semibold whitespace-nowrap">${money(o.valor)}</b>
+        </li>`).join('') : '<li class="text-xs text-magre-muted">Nada neste período.</li>'}</ul>
+    </div>`;
+  $('#repFocoSide').innerHTML = lado;
+
+  // lançamentos
+  const q = semAcento(rep.q.trim());
+  const lista = itens.filter(i => !q || semAcento(i.t.desc + ' ' + i.cat).includes(q)).sort((a, b) => b.data - a.data);
+  $('#repLancCount').textContent = `· ${lista.length} ${lista.length === 1 ? 'lançamento' : 'lançamentos'} · ${money(somaItens(lista))}`;
+  $('#repLanc').innerHTML = lista.slice(0, 200).map(i => `
+    <li class="py-2.5 flex items-center gap-3">
+      <span class="text-[11px] text-magre-muted w-11 shrink-0">${fmtDia(i.data)}</span>
+      <div class="min-w-0 flex-1">
+        <p class="text-xs font-medium truncate">${txDesc(i.t)}</p>
+        <p class="text-[11px] text-magre-muted truncate">${escapeHtml(i.cat)} · ${escapeHtml(i.meio)}${i.forma && i.forma !== 'Crédito' ? ' · ' + escapeHtml(i.forma) : ''}</p>
+      </div>
+      <span class="text-xs font-semibold whitespace-nowrap">${money(i.valor)}</span>
+    </li>`).join('') || `<li class="py-6 text-xs text-magre-muted text-center">${q ? 'Nada encontrado.' : 'Nada neste período.'}</li>`;
 }
 
 function niceMax(v) {
@@ -2626,54 +2697,18 @@ function colPath(x, y, w, h) {
   const r = Math.min(4, h, w / 2);
   return `M${x},${y + h}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h}Z`;
 }
-function renderEvo(P, todos) {
-  const N = Math.max(6, Math.min(12, P.n));
-  const meses = Array.from({ length: N }, (_, i) => addMonths(P.endC, i - (N - 1)));
-  const dados = meses.map(c => {
-    const a = monthStart(c), b = monthEnd(c);
-    return { c, rec: somaTipo('receita', a, b), gas: r2(todos.filter(i => noPeriodo(i.data, a, b)).reduce((s, i) => s + i.valor, 0)), dentro: monthEnd(c) >= P.ini && monthStart(c) <= P.fim };
-  });
-  const wrap = $('#repEvo');
-  $('#repTableBtn span').textContent = rep.table ? 'Ver gráfico' : 'Ver tabela';
-  if (rep.table) {
-    wrap.innerHTML = `
-      <div class="overflow-x-auto"><table class="w-full text-xs tabular-nums">
-        <thead><tr class="text-left text-[10px] uppercase tracking-wider text-magre-muted border-b border-white/5"><th class="py-2 pr-3 font-semibold">Mês</th><th class="py-2 pr-3 font-semibold text-right">Receitas</th><th class="py-2 pr-3 font-semibold text-right">Gastos</th><th class="py-2 font-semibold text-right">Sobrou</th></tr></thead>
-        <tbody>${dados.map(d => `<tr class="border-b border-white/[.04] ${d.dentro ? '' : 'text-magre-muted'}"><td class="py-2 pr-3">${fmtMes(d.c)}</td><td class="py-2 pr-3 text-right">${money(d.rec)}</td><td class="py-2 pr-3 text-right">${money(d.gas)}</td><td class="py-2 text-right ${d.rec - d.gas < 0 ? 'text-magre-red' : ''}">${money(r2(d.rec - d.gas))}</td></tr>`).join('')}</tbody>
-      </table></div>`;
-    return;
-  }
-  const W = Math.max(300, Math.round(wrap.clientWidth || 680)), H = W < 520 ? 200 : 240, L = 50, R = 6, T = 18, B = 26, pw = W - L - R, ph = H - T - B;
-  const max = niceMax(Math.max(...dados.map(d => Math.max(d.rec, d.gas))));
-  const y = v => T + ph - (v / max) * ph;
-  const bw = pw / N, cw = Math.min(22, bw * 0.32), gap = 2;
-  const ticks = [0, .25, .5, .75, 1].map(f => f * max);
-  const iMax = dados.reduce((m, d, i) => d.gas > dados[m].gas ? i : m, 0);
-  let svg = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" class="max-w-full h-auto block" role="img" aria-label="Receitas e gastos por mês">`;
-  ticks.forEach(v => { svg += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#2E2E2E" stroke-width="1"/><text x="${L - 8}" y="${y(v) + 3.5}" text-anchor="end" font-size="10" fill="#8A8A8A">${compact(v)}</text>`; });
-  dados.forEach((d, i) => {
-    const cx = L + bw * i + bw / 2;
-    svg += `<path d="${colPath(cx - cw - gap / 2, y(d.rec), cw, T + ph - y(d.rec))}" fill="${REP.receita}" opacity="${d.dentro ? 1 : .45}"/>`;
-    svg += `<path d="${colPath(cx + gap / 2, y(d.gas), cw, T + ph - y(d.gas))}" fill="${REP.gasto}" opacity="${d.dentro ? 1 : .45}"/>`;
-    svg += `<text x="${cx}" y="${H - 8}" text-anchor="middle" font-size="10" font-weight="${d.dentro ? 700 : 500}" fill="${d.dentro ? '#F5F5F5' : '#8A8A8A'}">${bw < 46 ? MESES[Number(d.c.slice(5)) - 1] : fmtMes(d.c)}</text>`;
-    if (i === iMax && d.gas > 0) {
-      const ultimo = i === N - 1, lx = ultimo ? cx + gap / 2 + cw : cx;
-      svg += `<text x="${lx}" y="${Math.min(y(d.gas), y(d.rec)) - 6}" text-anchor="${ultimo ? 'end' : 'middle'}" font-size="10" font-weight="600" fill="#C9C9C9">Gastos ${compact(d.gas)}</text>`;
-    }
-    svg += `<rect data-evo="${i}" x="${L + bw * i}" y="${T}" width="${bw}" height="${ph}" fill="transparent" tabindex="0" style="outline:none;cursor:default"/>`;
-  });
-  svg += `<line x1="${L}" x2="${W - R}" y1="${T + ph}" y2="${T + ph}" stroke="#3A3A3A" stroke-width="1"/></svg>`;
-  wrap.innerHTML = svg + `<div id="evoTip" class="hidden absolute pointer-events-none z-10 rounded-xl px-3 py-2.5 text-xs shadow-soft" style="background:#1C1C1C;border:1px solid #333"></div><div id="evoHover" class="hidden absolute pointer-events-none rounded-md" style="background:rgba(255,255,255,.04)"></div>`;
-
-  const tip = $('#evoTip'), hov = $('#evoHover'), svgEl = wrap.querySelector('svg');
+// tooltip comum dos gráficos: linhas [nome, valor, cor|null]
+function ligarTooltip(wrap, svgEl, W, L, T, bw, ph, linhasDe) {
+  const tip = wrap.querySelector('.chart-tip'), hov = wrap.querySelector('.chart-hover');
   const mostrar = i => {
-    const d = dados[i], box = svgEl.getBoundingClientRect(), k = box.width / W;
+    const box = svgEl.getBoundingClientRect(), k = box.width / W;
     tip.replaceChildren();
-    const t = document.createElement('p'); t.className = 'text-[10px] uppercase tracking-wider text-magre-muted mb-1.5'; t.textContent = fmtMes(d.c); tip.appendChild(t);
-    [['Receitas', d.rec, REP.receita], ['Gastos', d.gas, REP.gasto], ['Sobrou', r2(d.rec - d.gas), null]].forEach(([nome, v, cor]) => {
+    const [titulo, linhas] = linhasDe(i);
+    const t = document.createElement('p'); t.className = 'text-[10px] uppercase tracking-wider text-magre-muted mb-1.5'; t.textContent = titulo; tip.appendChild(t);
+    linhas.forEach(([nome, v, cor]) => {
       const row = document.createElement('div'); row.className = 'flex items-center gap-2 py-0.5';
       const key = document.createElement('span'); key.style.cssText = `width:10px;height:2px;border-radius:2px;background:${cor || 'transparent'}`;
-      const val = document.createElement('b'); val.className = 'font-semibold'; val.textContent = money(v);
+      const val = document.createElement('b'); val.className = 'font-semibold'; val.textContent = v == null ? '—' : money(v);
       const lab = document.createElement('span'); lab.className = 'text-magre-muted'; lab.textContent = nome;
       row.append(key, val, lab); tip.appendChild(row);
     });
@@ -2685,31 +2720,130 @@ function renderEvo(P, todos) {
     tip.style.left = Math.max(0, left) + 'px'; tip.style.top = (T * k) + 'px';
   };
   const esconder = () => { tip.classList.add('hidden'); hov.classList.add('hidden'); };
-  wrap.querySelectorAll('[data-evo]').forEach(r => {
-    r.addEventListener('pointerenter', () => mostrar(+r.dataset.evo));
-    r.addEventListener('focus', () => mostrar(+r.dataset.evo));
+  wrap.querySelectorAll('[data-col]').forEach(r => {
+    r.addEventListener('pointerenter', () => mostrar(+r.dataset.col));
+    r.addEventListener('focus', () => mostrar(+r.dataset.col));
     r.addEventListener('pointerleave', esconder);
     r.addEventListener('blur', esconder);
   });
 }
+const TIP_HTML = `<div class="chart-tip hidden absolute pointer-events-none z-10 rounded-xl px-3 py-2.5 text-xs shadow-soft" style="background:#1C1C1C;border:1px solid #333"></div><div class="chart-hover hidden absolute pointer-events-none rounded-md"></div>`;
 
-// eventos dos relatórios (delegados: os elementos são recriados a cada render)
-$('#relatorios').addEventListener('click', e => {
-  const d = e.target.closest('[data-drill]');
-  if (d) {
-    const same = rep.drill && rep.drill.kind === d.dataset.drill && rep.drill.key === d.dataset.key;
-    rep.drill = same ? null : { kind: d.dataset.drill, key: d.dataset.key };
-    renderReports();
-    if (rep.drill && d.dataset.drill !== 'grupo') $('#repDrill').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+function renderEvo(P, todos) {
+  const N = Math.max(6, Math.min(12, P.n));
+  const meses = Array.from({ length: N }, (_, i) => addMonths(P.endC, i - (N - 1)));
+  const dados = meses.map(c => {
+    const a = monthStart(c), b = monthEnd(c);
+    return { c, rec: somaTipo('receita', a, b), gas: somaItens(todos.filter(i => noPeriodo(i.data, a, b))), dentro: monthEnd(c) >= P.ini && monthStart(c) <= P.fim };
+  });
+  const wrap = $('#repEvo');
+  $('#repTableBtn span').textContent = rep.table ? 'Ver gráfico' : 'Ver tabela';
+  if (rep.table) {
+    wrap.innerHTML = `
+      <div class="overflow-x-auto"><table class="w-full text-xs tabular-nums">
+        <thead><tr class="text-left text-[10px] uppercase tracking-wider text-magre-muted border-b border-white/5"><th class="py-2 pr-3 font-semibold">Mês</th><th class="py-2 pr-3 font-semibold text-right">Receitas</th><th class="py-2 pr-3 font-semibold text-right">Gastos</th><th class="py-2 font-semibold text-right">Sobrou</th></tr></thead>
+        <tbody>${dados.map(d => `<tr class="border-b border-white/[.04] ${d.dentro ? '' : 'text-magre-muted'}"><td class="py-2 pr-3">${fmtMes(d.c)}</td><td class="py-2 pr-3 text-right">${money(d.rec)}</td><td class="py-2 pr-3 text-right">${money(d.gas)}</td><td class="py-2 text-right ${d.rec - d.gas < 0 ? 'text-magre-red' : ''}">${money(r2(d.rec - d.gas))}</td></tr>`).join('')}</tbody>
+      </table></div>`;
     return;
   }
-  const all = e.target.closest('[data-rep-all]');
-  if (all) { rep.all[all.dataset.repAll] = true; renderReports(); return; }
-  const tab = e.target.closest('[data-rep-tab]');
-  if (tab) { rep.tab = tab.dataset.repTab; rep.drill = null; renderReports(); return; }
-  const meio = e.target.closest('[data-rep-meio]');
-  if (meio) { rep.meio = meio.dataset.repMeio; if (rep.drill && (rep.drill.kind === 'meio' || rep.drill.kind === 'forma')) rep.drill = null; renderReports(); }
+  const W = Math.max(300, Math.round(wrap.clientWidth || 680)), H = W < 520 ? 200 : 230, L = 50, R = 6, T = 18, B = 26, pw = W - L - R, ph = H - T - B;
+  const max = niceMax(Math.max(...dados.map(d => Math.max(d.rec, d.gas))));
+  const y = v => T + ph - (v / max) * ph;
+  const bw = pw / N, cw = Math.min(22, bw * 0.32), gap = 2;
+  const iMax = dados.reduce((m, d, i) => d.gas > dados[m].gas ? i : m, 0);
+  let svg = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" class="max-w-full h-auto block" role="img" aria-label="Receitas e gastos por mês">`;
+  [0, .25, .5, .75, 1].map(f => f * max).forEach(v => { svg += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#2E2E2E" stroke-width="1"/><text x="${L - 8}" y="${y(v) + 3.5}" text-anchor="end" font-size="10" fill="#8A8A8A">${compact(v)}</text>`; });
+  dados.forEach((d, i) => {
+    const cx = L + bw * i + bw / 2;
+    svg += `<path d="${colPath(cx - cw - gap / 2, y(d.rec), cw, T + ph - y(d.rec))}" fill="${REP.receita}" opacity="${d.dentro ? 1 : .45}"/>`;
+    svg += `<path d="${colPath(cx + gap / 2, y(d.gas), cw, T + ph - y(d.gas))}" fill="${REP.gasto}" opacity="${d.dentro ? 1 : .45}"/>`;
+    svg += `<text x="${cx}" y="${H - 8}" text-anchor="middle" font-size="10" font-weight="${d.dentro ? 700 : 500}" fill="${d.dentro ? '#F5F5F5' : '#8A8A8A'}">${bw < 46 ? MESES[Number(d.c.slice(5)) - 1] : fmtMes(d.c)}</text>`;
+    if (i === iMax && d.gas > 0) {
+      const ultimo = i === N - 1, lx = ultimo ? cx + gap / 2 + cw : cx;
+      svg += `<text x="${lx}" y="${Math.min(y(d.gas), y(d.rec)) - 6}" text-anchor="${ultimo ? 'end' : 'middle'}" font-size="10" font-weight="600" fill="#C9C9C9">Gastos ${compact(d.gas)}</text>`;
+    }
+    svg += `<rect data-col="${i}" x="${L + bw * i}" y="${T}" width="${bw}" height="${ph}" fill="transparent" tabindex="0" style="outline:none"/>`;
+  });
+  svg += `<line x1="${L}" x2="${W - R}" y1="${T + ph}" y2="${T + ph}" stroke="#3A3A3A" stroke-width="1"/></svg>`;
+  wrap.innerHTML = svg + TIP_HTML;
+  ligarTooltip(wrap, wrap.querySelector('svg'), W, L, T, bw, ph, i => [fmtMes(dados[i].c), [['Receitas', dados[i].rec, REP.receita], ['Gastos', dados[i].gas, REP.gasto], ['Sobrou', r2(dados[i].rec - dados[i].gas), null]]]);
+}
+
+// gráfico do Foco: gasto do item por mês (barra laranja) e orçamento (traço cinza tracejado, quando houver)
+function renderFocoChart(P, meus, foco) {
+  const N = Math.max(6, Math.min(12, P.n));
+  const meses = Array.from({ length: N }, (_, i) => addMonths(P.endC, i - (N - 1)));
+  const dados = meses.map(c => ({ c, v: somaItens(meus.filter(i => noPeriodo(i.data, monthStart(c), monthEnd(c)))), orc: orcamentoDoItem(foco, c), dentro: monthEnd(c) >= P.ini && monthStart(c) <= P.fim }));
+  const temOrc = dados.some(d => d.orc > 0);
+  $('#repFocoLegend').innerHTML = `<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm" style="background:${REP.barra}"></span>Gasto</span>` +
+    (temOrc ? `<span class="flex items-center gap-1.5"><span class="w-4 border-t-2 border-dashed" style="border-color:${REP.orc}"></span>Orçamento</span>` : '');
+  const wrap = $('#repFocoChart');
+  const W = Math.max(300, Math.round(wrap.clientWidth || 680)), H = W < 520 ? 190 : 220, L = 50, R = 6, T = 18, B = 26, pw = W - L - R, ph = H - T - B;
+  const max = niceMax(Math.max(...dados.map(d => Math.max(d.v, d.orc))));
+  const y = v => T + ph - (v / max) * ph;
+  const bw = pw / N, cw = Math.min(28, bw * 0.5);
+  const iMax = dados.reduce((m, d, i) => d.v > dados[m].v ? i : m, 0);
+  let svg = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" class="max-w-full h-auto block" role="img" aria-label="Gasto por mês">`;
+  [0, .25, .5, .75, 1].map(f => f * max).forEach(v => { svg += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#2E2E2E" stroke-width="1"/><text x="${L - 8}" y="${y(v) + 3.5}" text-anchor="end" font-size="10" fill="#8A8A8A">${compact(v)}</text>`; });
+  dados.forEach((d, i) => {
+    const cx = L + bw * i + bw / 2;
+    svg += `<path d="${colPath(cx - cw / 2, y(d.v), cw, T + ph - y(d.v))}" fill="${REP.barra}" opacity="${d.dentro ? 1 : .45}"/>`;
+    if (d.orc > 0) svg += `<line x1="${cx - bw * 0.42}" x2="${cx + bw * 0.42}" y1="${y(d.orc)}" y2="${y(d.orc)}" stroke="${REP.orc}" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round"/>`;
+    svg += `<text x="${cx}" y="${H - 8}" text-anchor="middle" font-size="10" font-weight="${d.dentro ? 700 : 500}" fill="${d.dentro ? '#F5F5F5' : '#8A8A8A'}">${bw < 46 ? MESES[Number(d.c.slice(5)) - 1] : fmtMes(d.c)}</text>`;
+    if (i === iMax && d.v > 0) {
+      const ultimo = i === N - 1;
+      svg += `<text x="${ultimo ? cx + cw / 2 : cx}" y="${Math.min(y(d.v), d.orc ? y(d.orc) : Infinity) - 6}" text-anchor="${ultimo ? 'end' : 'middle'}" font-size="10" font-weight="600" fill="#C9C9C9">${compact(d.v)}</text>`;
+    }
+    svg += `<rect data-col="${i}" x="${L + bw * i}" y="${T}" width="${bw}" height="${ph}" fill="transparent" tabindex="0" style="outline:none"/>`;
+  });
+  svg += `<line x1="${L}" x2="${W - R}" y1="${T + ph}" y2="${T + ph}" stroke="#3A3A3A" stroke-width="1"/></svg>`;
+  wrap.innerHTML = svg + TIP_HTML;
+  ligarTooltip(wrap, wrap.querySelector('svg'), W, L, T, bw, ph, i => [fmtMes(dados[i].c), [['Gasto', dados[i].v, REP.barra], ...(temOrc ? [['Orçamento', dados[i].orc || null, REP.orc]] : [])]]);
+}
+
+/* ---- Analisar: lista com busca ---- */
+function renderFocoMenu() {
+  const q = semAcento($('#repFocoQ').value.trim());
+  const ok = t => !q || semAcento(t).includes(q);
+  const item = (v, nome, sub, icon) => `<button type="button" data-foco="${escapeHtml(v)}" role="option" aria-selected="${rep.foco === v}" class="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-left text-sm hover:bg-white/5 ${rep.foco === v ? 'text-magre-orange font-semibold' : ''}"><i data-lucide="${icon}" class="w-3.5 h-3.5 shrink-0 text-magre-muted"></i><span class="truncate flex-1">${escapeHtml(nome)}</span>${sub ? `<span class="text-[10px] text-magre-muted">${sub}</span>` : ''}</button>`;
+  const grupos = state.groups.filter(g => ok(g.nome));
+  const cats = allExpenseCats(state).filter(ok);
+  $('#repFocoList').innerHTML =
+    (ok('tudo todas') ? item('all', 'Tudo', 'todas as despesas', 'list') : '') +
+    (grupos.length ? `<p class="px-3 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-magre-muted">Grupos</p>` + grupos.map(g => item('g:' + g.id, g.nome, `${g.cats.length} cat.`, 'layers')).join('') : '') +
+    (cats.length ? `<p class="px-3 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-magre-muted">Categorias</p>` + cats.map(c => item('c:' + c, c, grupoIdDe(c) ? grupoDe(c) : '', 'tag')).join('') : '') ||
+    `<p class="px-3 py-4 text-xs text-magre-muted">Nada encontrado.</p>`;
+  icons();
+}
+function abrirFocoMenu(abrir) {
+  $('#repFocoMenu').classList.toggle('hidden', !abrir);
+  if (abrir) { $('#repFocoQ').value = ''; renderFocoMenu(); setTimeout(() => $('#repFocoQ').focus(), 20); }
+}
+$('#repFocoBtn').addEventListener('click', e => { e.stopPropagation(); abrirFocoMenu($('#repFocoMenu').classList.contains('hidden')); });
+$('#repFocoQ').addEventListener('input', renderFocoMenu);
+$('#repFocoQ').addEventListener('keydown', e => {
+  if (e.key === 'Enter') { e.preventDefault(); const b = $('#repFocoList [data-foco]'); if (b) b.click(); }
+  if (e.key === 'Escape') abrirFocoMenu(false);
 });
+document.addEventListener('click', e => { if (!e.target.closest('#repFocoBox')) $('#repFocoMenu').classList.add('hidden'); });
+
+// eventos (delegados: os elementos são recriados a cada render)
+$('#relatorios').addEventListener('click', e => {
+  const f = e.target.closest('[data-foco]');
+  if (f) {
+    rep.foco = f.dataset.foco || 'all'; rep.q = ''; $('#repLancQ').value = '';
+    abrirFocoMenu(false); renderReports();
+    $('#relatorios').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return;
+  }
+  if (e.target.closest('#repTopMais')) { rep.topTodos = !rep.topTodos; renderReports(); return; }
+  const tab = e.target.closest('[data-rep-tab]');
+  if (tab) { rep.tab = tab.dataset.repTab; rep.topTodos = false; renderReports(); return; }
+  const meio = e.target.closest('[data-rep-meio]');
+  if (meio) { rep.meio = meio.dataset.repMeio; renderReports(); return; }
+  if (e.target.closest('#repDetBtn')) { rep.det = !rep.det; renderReports(); }
+});
+$('#repLancQ').addEventListener('input', e => { rep.q = e.target.value; renderReports(); });
 $('#repPreset').addEventListener('change', e => {
   rep.preset = e.target.value;
   if (rep.preset === 'mes') rep.month = ym(today);
@@ -2724,7 +2858,7 @@ $('#repTableBtn').addEventListener('click', () => { rep.table = !rep.table; rend
 let repResize, repLargura = 0;
 window.addEventListener('resize', () => {
   clearTimeout(repResize);
-  repResize = setTimeout(() => { const w = $('#repEvo').clientWidth; if (w && Math.abs(w - repLargura) > 20) { repLargura = w; renderReports(); } }, 200);
+  repResize = setTimeout(() => { const w = $('#relatorios').clientWidth; if (w && Math.abs(w - repLargura) > 20) { repLargura = w; renderReports(); } }, 200);
 });
 
 /* ---------- Grupos de categorias ---------- */
@@ -2792,7 +2926,6 @@ $('#grpSave').addEventListener('click', () => {
   if (nomes.some(n => n.toLowerCase() === 'sem grupo')) { $('#grpMsg').textContent = '"Sem grupo" é um nome reservado.'; return; }
   state.groups = grpDraft.map(g => ({ ...g, nome: g.nome.trim() }));
   state.budgets = state.budgets.filter(o => o.alvo !== 'grupo' || state.groups.some(g => g.id === o.ref));
-  if (rep.drill && rep.drill.kind === 'grupo') rep.drill = null;
   closeModals();
   commit();
   toast('Grupos salvos');
@@ -2972,7 +3105,7 @@ $('#goalForm').addEventListener('submit', e => {
 });
 
 $('#toggleEye').addEventListener('click', () => { state.hidden = !state.hidden; save(); renderAll(); });
-document.querySelectorAll('[data-desp-view]').forEach(b => b.addEventListener('click', () => { state.viewDesp = b.dataset.despView; save(); renderKPIs(); renderReports(); renderOrcamento(); icons(); }));
+
 /* ---------- Dica Magre: modelos de orçamento ---------- */
 const DICAS = [
   { modelo: 'Regra 50-30-20', como: 'Destina 50% para gastos essenciais (moradia, mercado, contas), 30% para desejos pessoais e lazer e 20% para metas, reserva ou dívidas.', para: 'Quem busca equilíbrio sem precisar categorizar cada centavo.' },

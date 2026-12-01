@@ -54,16 +54,12 @@ Na primeira conexão, se a planilha estiver vazia, o site envia os dados atuais 
 
 ## Relatórios e grupos de categorias
 
-- A seção **Relatórios** mostra, para o período escolhido (um mês, últimos 3, 6 ou 12 meses, o ano ou datas personalizadas):
-  - **Resumo:** gastos, receitas, quanto sobrou e quanto foi guardado em alvos, com comparação ao período anterior.
-  - **Para onde foi o dinheiro:** ranking por **grupo** (com as categorias de cada um) ou por **categoria**.
-  - **Fixos x variáveis:** contas recorrentes contra gastos avulsos.
-  - **Por onde saiu:** por conta e cartão, ou por forma de pagamento.
-  - **Evolução mês a mês:** receitas e gastos dos últimos meses, também em tabela.
-- Clique em qualquer barra para ver os lançamentos que formam aquele valor.
-- O seletor **Por compra / Por fatura** vale também aqui.
-- Contam como gastos as despesas e as compras no cartão. Ficam de fora transferências entre suas contas, pagamentos de fatura (as compras já foram contadas) e aportes.
-- **Grupos de categorias:** botão "Grupos de categorias" nos Relatórios (ou o link na tela de Categorias). Cada categoria fica em um grupo só. Na primeira vez, o site sugere grupos (Casa, Alimentação, Transporte…) com as categorias que você já tem. Renomear uma categoria atualiza os grupos.
+- **Base única:** cada gasto conta no mês da compra, e cada parcela no mês dela. O valor das faturas aparece só em **Meus Cartões**.
+- **Filtros:** período (mês com setas, últimos 3, 6 ou 12 meses, ano ou datas) e **Analisar**, onde se escolhe "Tudo" ou uma categoria ou grupo específico, com busca.
+- **Modo Tudo:** Gastei · Recebi · Sobrou (com comparação ao período anterior), **Onde mais gastei** (grupos ou categorias, com seta de tendência; clique para analisar), evolução mês a mês e, em **Mais detalhes**, fixos × variáveis e por onde saiu.
+- **Modo Foco** (uma categoria ou grupo): total no período, média por mês, peso no total de gastos, uso do orçamento, gráfico mês a mês com a linha do orçamento, divisão por categoria (grupos), descrições que mais pesaram ("Onde") e lista de lançamentos com busca.
+- Ficam de fora dos gastos as transferências entre suas contas, os pagamentos de fatura e os aportes.
+- **Grupos de categorias:** botão "Grupos de categorias" nos Relatórios (ou o link na tela de Categorias). Cada categoria fica em um grupo só. Renomear uma categoria atualiza os grupos.
 
 ## Cobrança automática: assinaturas no cartão e débito automático
 
