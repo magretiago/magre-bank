@@ -135,15 +135,16 @@
     <nav class="mt-10 flex flex-col gap-1" id="sideNav">
       <p class="text-[10px] font-semibold tracking-[.2em] text-magre-muted/70 uppercase mb-2 px-4">Menu</p>
       <a href="#dashboard" class="nav-link active relative flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-magre-muted hover:text-magre-light hover:bg-white/5 transition"><i data-lucide="layout-dashboard" class="w-5 h-5"></i>Dashboard</a>
-      <a href="#bancos" class="nav-link relative flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-magre-muted hover:text-magre-light hover:bg-white/5 transition"><i data-lucide="landmark" class="w-5 h-5"></i>Contas Bancárias</a>
-      <a href="#cartoes" class="nav-link relative flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-magre-muted hover:text-magre-light hover:bg-white/5 transition"><i data-lucide="credit-card" class="w-5 h-5"></i>Meus Cartões</a>
-      <a href="#alvos" class="nav-link relative flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-magre-muted hover:text-magre-light hover:bg-white/5 transition"><i data-lucide="target" class="w-5 h-5"></i>Metas &amp; Alvos</a>
-      <a href="#contas" class="nav-link relative flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-magre-muted hover:text-magre-light hover:bg-white/5 transition"><i data-lucide="bell-ring" class="w-5 h-5"></i>Contas a Pagar<span data-bill-badge class="hidden ml-auto min-w-[1.4rem] h-[1.4rem] px-1.5 rounded-full bg-magre-red text-white text-[10px] font-bold items-center justify-center"></span></a>
       <a href="#lancamentos" class="nav-link relative flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-magre-muted hover:text-magre-light hover:bg-white/5 transition"><i data-lucide="zap" class="w-5 h-5"></i>Lançamento Rápido</a>
       <a href="#extrato" class="nav-link relative flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-magre-muted hover:text-magre-light hover:bg-white/5 transition"><i data-lucide="receipt-text" class="w-5 h-5"></i>Extrato Completo</a>
+      <a href="#contas" class="nav-link relative flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-magre-muted hover:text-magre-light hover:bg-white/5 transition"><i data-lucide="bell-ring" class="w-5 h-5"></i>Contas a Pagar<span data-bill-badge class="hidden ml-auto min-w-[1.4rem] h-[1.4rem] px-1.5 rounded-full bg-magre-red text-white text-[10px] font-bold items-center justify-center"></span></a>
+      <a href="#cartoes" class="nav-link relative flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-magre-muted hover:text-magre-light hover:bg-white/5 transition"><i data-lucide="credit-card" class="w-5 h-5"></i>Meus Cartões</a>
+      <a href="#alvos" class="nav-link relative flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-magre-muted hover:text-magre-light hover:bg-white/5 transition"><i data-lucide="target" class="w-5 h-5"></i>Metas &amp; Alvos</a>
+      <a href="#bancos" class="nav-link relative flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-magre-muted hover:text-magre-light hover:bg-white/5 transition"><i data-lucide="landmark" class="w-5 h-5"></i>Contas Bancárias</a>
+      <a href="#orcamento" class="nav-link relative flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-magre-muted hover:text-magre-light hover:bg-white/5 transition"><i data-lucide="piggy-bank" class="w-5 h-5"></i>Orçamento</a>
       <a href="#relatorios" class="nav-link relative flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-magre-muted hover:text-magre-light hover:bg-white/5 transition"><i data-lucide="bar-chart-3" class="w-5 h-5"></i>Relatórios</a>
       <button type="button" data-open-cats class="relative flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-magre-muted hover:text-magre-light hover:bg-white/5 transition text-left"><i data-lucide="tags" class="w-5 h-5"></i>Categorias</button>
-    </nav>
+</nav>
 
     <div class="mt-auto pt-6">
       <div class="glass rounded-2xl p-5">
@@ -174,14 +175,15 @@
       </div>
       <nav class="flex gap-2 overflow-x-auto scrollbar-none px-4 py-3" id="mobileNav">
         <a href="#dashboard" class="m-link shrink-0 flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-full grad-orange text-black"><i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i>Dashboard</a>
-        <a href="#bancos" class="m-link shrink-0 flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-full bg-white/5 text-magre-muted"><i data-lucide="landmark" class="w-3.5 h-3.5"></i>Bancos</a>
-        <a href="#cartoes" class="m-link shrink-0 flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-full bg-white/5 text-magre-muted"><i data-lucide="credit-card" class="w-3.5 h-3.5"></i>Cartões</a>
-        <a href="#alvos" class="m-link shrink-0 flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-full bg-white/5 text-magre-muted"><i data-lucide="target" class="w-3.5 h-3.5"></i>Metas</a>
-        <a href="#contas" class="m-link shrink-0 flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-full bg-white/5 text-magre-muted"><i data-lucide="bell-ring" class="w-3.5 h-3.5"></i>Contas<span data-bill-badge class="hidden min-w-[1.1rem] h-[1.1rem] px-1 rounded-full bg-magre-red text-white text-[9px] font-bold items-center justify-center"></span></a>
         <a href="#lancamentos" class="m-link shrink-0 flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-full bg-white/5 text-magre-muted"><i data-lucide="zap" class="w-3.5 h-3.5"></i>Lançar</a>
         <a href="#extrato" class="m-link shrink-0 flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-full bg-white/5 text-magre-muted"><i data-lucide="receipt-text" class="w-3.5 h-3.5"></i>Extrato</a>
+        <a href="#contas" class="m-link shrink-0 flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-full bg-white/5 text-magre-muted"><i data-lucide="bell-ring" class="w-3.5 h-3.5"></i>Contas<span data-bill-badge class="hidden min-w-[1.1rem] h-[1.1rem] px-1 rounded-full bg-magre-red text-white text-[9px] font-bold items-center justify-center"></span></a>
+        <a href="#cartoes" class="m-link shrink-0 flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-full bg-white/5 text-magre-muted"><i data-lucide="credit-card" class="w-3.5 h-3.5"></i>Cartões</a>
+        <a href="#alvos" class="m-link shrink-0 flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-full bg-white/5 text-magre-muted"><i data-lucide="target" class="w-3.5 h-3.5"></i>Metas</a>
+        <a href="#bancos" class="m-link shrink-0 flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-full bg-white/5 text-magre-muted"><i data-lucide="landmark" class="w-3.5 h-3.5"></i>Bancos</a>
+        <a href="#orcamento" class="m-link shrink-0 flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-full bg-white/5 text-magre-muted"><i data-lucide="piggy-bank" class="w-3.5 h-3.5"></i>Orçamento</a>
         <a href="#relatorios" class="m-link shrink-0 flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-full bg-white/5 text-magre-muted"><i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i>Relatórios</a>
-      </nav>
+</nav>
     </div>
 
     <main class="px-4 sm:px-6 lg:px-10 py-6 lg:py-10 max-w-[1400px] mx-auto space-y-8 lg:space-y-10">
@@ -216,14 +218,14 @@
         <div class="glass rounded-3xl p-6 relative overflow-hidden fade-in">
           <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-magre-orange/10 blur-2xl"></div>
           <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold tracking-wider uppercase text-magre-muted">Saldo Disponível</span>
+            <span class="text-xs font-semibold tracking-wider uppercase text-magre-muted">Orçamento do Mês</span>
             <div class="flex items-center gap-1">
               <button id="toggleEye" class="w-8 h-8 rounded-lg hover:bg-white/5 flex items-center justify-center text-magre-muted" title="Ocultar valores"><i data-lucide="eye" class="w-4 h-4"></i></button>
-              <div class="w-10 h-10 rounded-xl grad-orange flex items-center justify-center shadow-glow"><i data-lucide="wallet" class="w-5 h-5 text-black"></i></div>
+              <div class="w-10 h-10 rounded-xl grad-orange flex items-center justify-center shadow-glow"><i data-lucide="piggy-bank" class="w-5 h-5 text-black"></i></div>
             </div>
           </div>
-          <p id="kpiSaldo" class="money mt-5 text-3xl font-extrabold text-white tracking-tight">R$ 0,00</p>
-          <p class="mt-2 text-xs text-magre-muted" id="kpiSaldoInfo">Soma das suas contas</p>
+          <p id="kpiOrc" class="money mt-5 text-3xl font-extrabold text-white tracking-tight">R$ 0,00</p>
+          <p class="mt-2 text-xs text-magre-muted" id="kpiOrcInfo">—</p>
         </div>
         <div class="glass rounded-3xl p-6 fade-in">
           <div class="flex items-center justify-between">
@@ -247,128 +249,12 @@
         </div>
         <div class="glass rounded-3xl p-6 fade-in">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold tracking-wider uppercase text-magre-muted">Limite Total Utilizado</span>
+            <span class="text-xs font-semibold tracking-wider uppercase text-magre-muted">Orçamento Consumido</span>
             <div class="w-10 h-10 rounded-xl bg-magre-orange/10 border border-magre-orange/25 flex items-center justify-center"><i data-lucide="gauge" class="w-5 h-5 text-magre-orange"></i></div>
           </div>
-          <p id="kpiLimite" class="money mt-5 text-3xl font-extrabold tracking-tight">R$ 0,00</p>
-          <div class="mt-3 h-2 rounded-full progress-track overflow-hidden"><div id="kpiLimiteBar" class="progress-fill h-full rounded-full" style="width:0%"></div></div>
-          <p class="mt-2 text-xs text-magre-muted"><span id="kpiLimitePct" class="text-magre-orange font-semibold">0%</span> de <span id="kpiLimiteTotal" class="money">R$ 0</span> em <span id="kpiCardsCount">0</span> cartões</p>
-        </div>
-      </section>
-
-      <!-- ===================== CONTAS BANCÁRIAS ===================== -->
-      <section id="bancos" class="scroll-mt-32 panel rounded-3xl p-5 sm:p-7">
-        <div class="flex flex-wrap items-center gap-3 justify-between">
-          <div>
-            <h2 class="text-lg font-bold flex items-center gap-2"><i data-lucide="landmark" class="w-5 h-5 text-magre-orange"></i>Contas Bancárias</h2>
-            <p class="text-xs text-magre-muted mt-1">Por onde você recebe e paga. Clique em uma conta para ver só os lançamentos dela.</p>
-          </div>
-          <button id="accNewBtn" class="grad-orange text-black text-xs font-bold px-4 py-2.5 rounded-xl flex items-center gap-2 shadow-glow hover:brightness-110 transition"><i data-lucide="plus" class="w-4 h-4"></i>Nova conta</button>
-        </div>
-
-        <form id="accForm" class="hidden mt-5 grid grid-cols-2 lg:grid-cols-12 gap-3 p-4 rounded-2xl bg-black/20 border border-white/5 fade-in">
-          <input type="hidden" name="id" />
-          <div class="col-span-2 lg:col-span-4"><label class="label">Nome da conta</label><input class="input" name="nome" placeholder="Ex: Itaú Corrente, Carteira" required /></div>
-          <div class="col-span-2 sm:col-span-1 lg:col-span-3"><label class="label">Tipo</label><select class="input" name="tipo" id="accTipo"></select></div>
-          <div class="col-span-2 sm:col-span-1 lg:col-span-3"><label class="label">Saldo inicial (R$)</label><input class="input" name="saldoInicial" type="number" step="0.01" placeholder="0,00" /></div>
-          <div class="col-span-2 lg:col-span-2 flex items-end"><button id="accSubmit" class="w-full grad-orange text-black font-bold text-sm py-3 rounded-xl">Adicionar</button></div>
-          <p class="col-span-2 lg:col-span-12 text-[11px] text-magre-muted">O saldo inicial é quanto havia na conta antes do primeiro lançamento. O saldo atual é calculado automaticamente.</p>
-        </form>
-
-        <div id="accGrid" class="mt-6 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4"></div>
-      </section>
-
-      <!-- ===================== SEÇÃO 2 · CARTÕES & ALVOS ===================== -->
-      <section class="grid grid-cols-1 xl:grid-cols-5 gap-6">
-        <div id="cartoes" class="scroll-mt-32 xl:col-span-3 panel rounded-3xl p-5 sm:p-7">
-          <div class="flex flex-wrap items-center gap-3 justify-between">
-            <div>
-              <h2 class="text-lg font-bold flex items-center gap-2"><i data-lucide="credit-card" class="w-5 h-5 text-magre-orange"></i>Meus Cartões de Crédito</h2>
-              <p class="text-xs text-magre-muted mt-1">Fatura aberta, fatura a pagar e limite. Clique em um cartão para ver as compras dele no extrato.</p>
-            </div>
-            <button id="cardNewBtn" class="grad-orange text-black text-xs font-bold px-4 py-2.5 rounded-xl flex items-center gap-2 shadow-glow hover:brightness-110 transition"><i data-lucide="plus" class="w-4 h-4"></i>Novo cartão</button>
-          </div>
-
-          <form id="cardForm" class="hidden mt-5 grid grid-cols-2 md:grid-cols-12 gap-3 p-4 rounded-2xl bg-black/20 border border-white/5 fade-in">
-            <input type="hidden" name="id" />
-            <div class="col-span-2 md:col-span-4"><label class="label">Banco</label><input class="input" name="banco" placeholder="Ex: Inter" required /></div>
-            <div class="col-span-2 md:col-span-3"><label class="label">Limite (R$)</label><input class="input" name="limite" type="number" min="1" step="0.01" placeholder="5000" required /></div>
-            <div class="md:col-span-2"><label class="label">Fecha dia</label><input class="input" name="fech" type="number" min="1" max="31" placeholder="10" required /></div>
-            <div class="md:col-span-2"><label class="label">Vence dia</label><input class="input" name="venc" type="number" min="1" max="31" placeholder="20" required /></div>
-            <div class="col-span-2 md:col-span-1 flex items-end"><button id="cardSubmit" class="w-full grad-orange text-black font-bold text-sm py-3 rounded-xl">OK</button></div>
-            <p class="col-span-2 md:col-span-12 text-[11px] text-magre-muted">Compras até o dia do fechamento entram na fatura daquele mês; depois disso, na fatura seguinte. Os dois dias aparecem no app do banco ou na própria fatura.</p>
-          </form>
-
-          <div id="cardsGrid" class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
-          <div id="cardsEmpty" class="hidden py-10 text-center text-magre-muted text-sm"><i data-lucide="credit-card" class="w-8 h-8 mx-auto mb-3 opacity-60"></i>Nenhum cartão cadastrado.</div>
-        </div>
-
-        <div id="alvos" class="scroll-mt-32 xl:col-span-2 panel rounded-3xl p-5 sm:p-7">
-          <div class="flex flex-wrap items-center gap-3 justify-between">
-            <div>
-              <h2 class="text-lg font-bold flex items-center gap-2"><i data-lucide="target" class="w-5 h-5 text-magre-orange"></i>Alvos &amp; Investimentos</h2>
-              <p class="text-xs text-magre-muted mt-1">Alocação de capital e novos projetos.</p>
-            </div>
-            <button data-toggle="goalForm" class="text-xs font-bold px-4 py-2.5 rounded-xl border border-magre-orange/40 text-magre-orange hover:bg-magre-orange/10 transition flex items-center gap-2"><i data-lucide="plus" class="w-4 h-4"></i>Novo alvo</button>
-          </div>
-
-          <form id="goalForm" class="hidden mt-5 grid grid-cols-2 gap-3 p-4 rounded-2xl bg-black/20 border border-white/5 fade-in">
-            <div class="col-span-2"><label class="label">Nome do alvo</label><input class="input" name="nome" placeholder="Ex: Novo Projeto X" required /></div>
-            <div><label class="label">Valor alvo (R$)</label><input class="input" name="alvo" type="number" min="1" step="0.01" placeholder="20000" required /></div>
-            <div><label class="label">Já guardado</label><input class="input" name="guardado" type="number" min="0" step="0.01" placeholder="0" /></div>
-            <button class="col-span-2 grad-orange text-black font-bold text-sm py-3 rounded-xl">Criar alvo</button>
-          </form>
-
-          <div id="goalsList" class="mt-6 space-y-4"></div>
-          <div id="goalsEmpty" class="hidden py-10 text-center text-magre-muted text-sm"><i data-lucide="target" class="w-8 h-8 mx-auto mb-3 opacity-60"></i>Nenhum alvo criado.</div>
-        </div>
-      </section>
-
-      <!-- ===================== CONTAS A PAGAR ===================== -->
-      <section id="contas" class="scroll-mt-32 panel rounded-3xl p-5 sm:p-7">
-        <div class="flex flex-wrap items-center gap-3 justify-between">
-          <div>
-            <h2 class="text-lg font-bold flex items-center gap-2"><i data-lucide="bell-ring" class="w-5 h-5 text-magre-orange"></i>Contas a Pagar</h2>
-            <p class="text-xs text-magre-muted mt-1">Boletos, assinaturas, débitos automáticos e faturas. Tudo o que é pago vai direto para o extrato.</p>
-          </div>
-          <div class="flex items-center gap-2">
-            <button type="button" data-collapse="contas" class="text-xs font-bold px-4 py-2.5 rounded-xl border border-white/10 text-magre-light hover:border-white/25 transition flex items-center gap-2"><span data-collapse-label>Ver contas</span><span class="chev"><i data-lucide="chevron-down" class="w-4 h-4"></i></span></button>
-            <button id="billNewBtn" class="grad-orange text-black text-xs font-bold px-4 py-2.5 rounded-xl flex items-center gap-2 shadow-glow hover:brightness-110 transition"><i data-lucide="plus" class="w-4 h-4"></i>Nova conta</button>
-          </div>
-        </div>
-
-        <div id="recSummary" class="mt-5 grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
-
-        <form id="billForm" class="hidden mt-5 grid grid-cols-2 lg:grid-cols-12 gap-3 p-4 rounded-2xl bg-black/20 border border-white/5 fade-in">
-          <input type="hidden" name="id" />
-          <div class="col-span-2 lg:col-span-4"><label class="label">Conta</label><input class="input" name="nome" placeholder="Ex: Energia, Netflix, Aluguel" required /></div>
-          <div class="lg:col-span-2"><label class="label" id="billVencLabel">Dia do vencimento</label><input class="input" name="venc" type="number" min="1" max="31" placeholder="10" required /></div>
-          <div class="lg:col-span-2"><label class="label">Valor <span class="normal-case tracking-normal font-normal">(opcional)</span></label><input class="input" name="valor" type="number" min="0" step="0.01" placeholder="Variável" /></div>
-          <div class="col-span-2 lg:col-span-4">
-            <label class="label">Categoria <button type="button" data-open-cats="conta" class="gear-link" title="Gerenciar categorias"><i data-lucide="settings-2" class="w-3.5 h-3.5"></i></button></label>
-            <select class="input" name="cat" id="billCat"></select>
-          </div>
-          <div class="col-span-2 sm:col-span-1 lg:col-span-4"><label class="label">Como é cobrada</label>
-            <select class="input" name="cobranca" id="billCobranca">
-              <option value="manual">Pagamento manual (boleto, Pix)</option>
-              <option value="cartao">No cartão de crédito</option>
-              <option value="debito">Débito automático em conta</option>
-            </select>
-          </div>
-          <div class="col-span-2 sm:col-span-1 lg:col-span-4" id="billMeioWrap"><label class="label" id="billMeioLabel">Qual cartão?</label><select class="input" name="meio" id="billMeio"></select></div>
-          <div class="col-span-2 lg:col-span-4 flex items-end gap-2">
-            <button type="button" id="billCancel" class="hidden px-4 py-3 rounded-xl border border-white/10 text-magre-muted text-sm font-semibold">Cancelar</button>
-            <button id="billSubmit" class="flex-1 grad-orange text-black font-bold text-sm py-3 rounded-xl">Cadastrar</button>
-          </div>
-          <p id="billHint" class="col-span-2 lg:col-span-12 text-[11px] text-magre-muted"></p>
-          <label id="billPagaWrap" class="col-span-2 lg:col-span-12 flex items-center gap-2.5 text-xs text-magre-muted cursor-pointer select-none">
-            <input type="checkbox" name="pagaMes" class="w-4 h-4 accent-[#FF6A00]" /> <span id="billPagaLabel">A deste mês já está paga (o primeiro lembrete será no próximo mês)</span>
-          </label>
-        </form>
-
-        <div id="contasBody" class="hidden">
-          <div id="billsGrid" class="mt-6 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4"></div>
-          <div id="billsEmpty" class="hidden py-10 text-center text-magre-muted text-sm"><i data-lucide="calendar-check" class="w-8 h-8 mx-auto mb-3 opacity-60"></i>Nenhuma conta cadastrada ainda.</div>
+          <p id="kpiCons" class="mt-5 text-3xl font-extrabold tracking-tight">—</p>
+          <div class="mt-3 h-2 rounded-full progress-track overflow-hidden"><div id="kpiConsBar" class="h-full rounded-full" style="width:0%;transition:width .9s cubic-bezier(.22,1,.36,1)"></div></div>
+          <p class="mt-2 text-xs text-magre-muted" id="kpiConsInfo">—</p>
         </div>
       </section>
 
@@ -475,6 +361,178 @@
           <i data-lucide="inbox" class="w-8 h-8 mx-auto mb-3 opacity-60"></i>Nenhuma movimentação para este filtro.
         </div>
         </div>
+      </section>
+
+      <!-- ===================== CONTAS A PAGAR ===================== -->
+      <section id="contas" class="scroll-mt-32 panel rounded-3xl p-5 sm:p-7">
+        <div class="flex flex-wrap items-center gap-3 justify-between">
+          <div>
+            <h2 class="text-lg font-bold flex items-center gap-2"><i data-lucide="bell-ring" class="w-5 h-5 text-magre-orange"></i>Contas a Pagar</h2>
+            <p class="text-xs text-magre-muted mt-1">Boletos, assinaturas, débitos automáticos e faturas. Tudo o que é pago vai direto para o extrato.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" data-collapse="contas" class="text-xs font-bold px-4 py-2.5 rounded-xl border border-white/10 text-magre-light hover:border-white/25 transition flex items-center gap-2"><span data-collapse-label>Ver contas</span><span class="chev"><i data-lucide="chevron-down" class="w-4 h-4"></i></span></button>
+            <button id="billNewBtn" class="grad-orange text-black text-xs font-bold px-4 py-2.5 rounded-xl flex items-center gap-2 shadow-glow hover:brightness-110 transition"><i data-lucide="plus" class="w-4 h-4"></i>Nova conta</button>
+          </div>
+        </div>
+
+        <div id="recSummary" class="mt-5 grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+
+        <form id="billForm" class="hidden mt-5 grid grid-cols-2 lg:grid-cols-12 gap-3 p-4 rounded-2xl bg-black/20 border border-white/5 fade-in">
+          <input type="hidden" name="id" />
+          <div class="col-span-2 lg:col-span-4"><label class="label">Conta</label><input class="input" name="nome" placeholder="Ex: Energia, Netflix, Aluguel" required /></div>
+          <div class="lg:col-span-2"><label class="label" id="billVencLabel">Dia do vencimento</label><input class="input" name="venc" type="number" min="1" max="31" placeholder="10" required /></div>
+          <div class="lg:col-span-2"><label class="label">Valor <span class="normal-case tracking-normal font-normal">(opcional)</span></label><input class="input" name="valor" type="number" min="0" step="0.01" placeholder="Variável" /></div>
+          <div class="col-span-2 lg:col-span-4">
+            <label class="label">Categoria <button type="button" data-open-cats="despesa" class="gear-link" title="Gerenciar categorias"><i data-lucide="settings-2" class="w-3.5 h-3.5"></i></button></label>
+            <select class="input" name="cat" id="billCat"></select>
+          </div>
+          <div class="col-span-2 sm:col-span-1 lg:col-span-4"><label class="label">Como é cobrada</label>
+            <select class="input" name="cobranca" id="billCobranca">
+              <option value="manual">Pagamento manual (boleto, Pix)</option>
+              <option value="cartao">No cartão de crédito</option>
+              <option value="debito">Débito automático em conta</option>
+            </select>
+          </div>
+          <div class="col-span-2 sm:col-span-1 lg:col-span-4" id="billMeioWrap"><label class="label" id="billMeioLabel">Qual cartão?</label><select class="input" name="meio" id="billMeio"></select></div>
+          <div class="col-span-2 lg:col-span-4 flex items-end gap-2">
+            <button type="button" id="billCancel" class="hidden px-4 py-3 rounded-xl border border-white/10 text-magre-muted text-sm font-semibold">Cancelar</button>
+            <button id="billSubmit" class="flex-1 grad-orange text-black font-bold text-sm py-3 rounded-xl">Cadastrar</button>
+          </div>
+          <p id="billHint" class="col-span-2 lg:col-span-12 text-[11px] text-magre-muted"></p>
+          <label id="billPagaWrap" class="col-span-2 lg:col-span-12 flex items-center gap-2.5 text-xs text-magre-muted cursor-pointer select-none">
+            <input type="checkbox" name="pagaMes" class="w-4 h-4 accent-[#FF6A00]" /> <span id="billPagaLabel">A deste mês já está paga (o primeiro lembrete será no próximo mês)</span>
+          </label>
+        </form>
+
+        <div id="contasBody" class="hidden">
+          <div class="mt-5 flex flex-col sm:flex-row sm:items-center gap-3">
+            <div class="relative flex-1">
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-magre-muted pointer-events-none"><i data-lucide="search" class="w-4 h-4"></i></span>
+              <input id="billSearch" class="input py-2.5 text-sm pl-10" placeholder="Buscar por nome ou categoria" autocomplete="off" />
+            </div>
+            <p id="billFilterInfo" class="text-xs text-magre-muted"></p>
+          </div>
+          <div id="billsGrid" class="mt-5 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+          <div id="billsEmpty" class="hidden py-10 text-center text-magre-muted text-sm"><i data-lucide="calendar-check" class="w-8 h-8 mx-auto mb-3 opacity-60"></i><span id="billsEmptyText">Nenhuma conta cadastrada ainda.</span></div>
+        </div>
+      </section>
+
+      <!-- ===================== SEÇÃO 2 · CARTÕES & ALVOS ===================== -->
+      <section class="grid grid-cols-1 xl:grid-cols-5 gap-6">
+        <div id="cartoes" class="scroll-mt-32 xl:col-span-3 panel rounded-3xl p-5 sm:p-7">
+          <div class="flex flex-wrap items-center gap-3 justify-between">
+            <div>
+              <h2 class="text-lg font-bold flex items-center gap-2"><i data-lucide="credit-card" class="w-5 h-5 text-magre-orange"></i>Meus Cartões de Crédito</h2>
+              <p class="text-xs text-magre-muted mt-1">Fatura aberta, fatura a pagar e limite. Clique em um cartão para ver as compras dele no extrato.</p>
+              <div class="mt-2 flex items-center gap-3 text-sm max-w-md">
+                <span class="whitespace-nowrap">Limite usado: <b id="cardsLimUsado" class="font-extrabold">R$ 0,00</b> <span class="text-xs text-magre-muted">de <span id="cardsLimTotal">R$ 0,00</span></span></span>
+                <div class="flex-1 h-1.5 rounded-full progress-track overflow-hidden min-w-[4rem]"><div id="cardsLimBar" class="progress-fill h-full rounded-full" style="width:0%"></div></div>
+                <span id="cardsLimPct" class="text-xs font-semibold text-magre-orange">0%</span>
+              </div>
+            </div>
+            <button id="cardNewBtn" class="grad-orange text-black text-xs font-bold px-4 py-2.5 rounded-xl flex items-center gap-2 shadow-glow hover:brightness-110 transition"><i data-lucide="plus" class="w-4 h-4"></i>Novo cartão</button>
+          </div>
+
+          <form id="cardForm" class="hidden mt-5 grid grid-cols-2 md:grid-cols-12 gap-3 p-4 rounded-2xl bg-black/20 border border-white/5 fade-in">
+            <input type="hidden" name="id" />
+            <div class="col-span-2 md:col-span-4"><label class="label">Banco</label><input class="input" name="banco" placeholder="Ex: Inter" required /></div>
+            <div class="col-span-2 md:col-span-3"><label class="label">Limite (R$)</label><input class="input" name="limite" type="number" min="1" step="0.01" placeholder="5000" required /></div>
+            <div class="md:col-span-2"><label class="label">Fecha dia</label><input class="input" name="fech" type="number" min="1" max="31" placeholder="10" required /></div>
+            <div class="md:col-span-2"><label class="label">Vence dia</label><input class="input" name="venc" type="number" min="1" max="31" placeholder="20" required /></div>
+            <div class="col-span-2 md:col-span-1 flex items-end"><button id="cardSubmit" class="w-full grad-orange text-black font-bold text-sm py-3 rounded-xl">OK</button></div>
+            <p class="col-span-2 md:col-span-12 text-[11px] text-magre-muted">Compras até o dia do fechamento entram na fatura daquele mês; depois disso, na fatura seguinte. Os dois dias aparecem no app do banco ou na própria fatura.</p>
+          </form>
+
+          <div id="cardsGrid" class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+          <div id="cardsEmpty" class="hidden py-10 text-center text-magre-muted text-sm"><i data-lucide="credit-card" class="w-8 h-8 mx-auto mb-3 opacity-60"></i>Nenhum cartão cadastrado.</div>
+        </div>
+
+        <div id="alvos" class="scroll-mt-32 xl:col-span-2 panel rounded-3xl p-5 sm:p-7">
+          <div class="flex flex-wrap items-center gap-3 justify-between">
+            <div>
+              <h2 class="text-lg font-bold flex items-center gap-2"><i data-lucide="target" class="w-5 h-5 text-magre-orange"></i>Alvos &amp; Investimentos</h2>
+              <p class="text-xs text-magre-muted mt-1">Alocação de capital e novos projetos.</p>
+            </div>
+            <button data-toggle="goalForm" class="text-xs font-bold px-4 py-2.5 rounded-xl border border-magre-orange/40 text-magre-orange hover:bg-magre-orange/10 transition flex items-center gap-2"><i data-lucide="plus" class="w-4 h-4"></i>Novo alvo</button>
+          </div>
+
+          <form id="goalForm" class="hidden mt-5 grid grid-cols-2 gap-3 p-4 rounded-2xl bg-black/20 border border-white/5 fade-in">
+            <div class="col-span-2"><label class="label">Nome do alvo</label><input class="input" name="nome" placeholder="Ex: Novo Projeto X" required /></div>
+            <div><label class="label">Valor alvo (R$)</label><input class="input" name="alvo" type="number" min="1" step="0.01" placeholder="20000" required /></div>
+            <div><label class="label">Já guardado</label><input class="input" name="guardado" type="number" min="0" step="0.01" placeholder="0" /></div>
+            <button class="col-span-2 grad-orange text-black font-bold text-sm py-3 rounded-xl">Criar alvo</button>
+          </form>
+
+          <div id="goalsList" class="mt-6 space-y-4"></div>
+          <div id="goalsEmpty" class="hidden py-10 text-center text-magre-muted text-sm"><i data-lucide="target" class="w-8 h-8 mx-auto mb-3 opacity-60"></i>Nenhum alvo criado.</div>
+        </div>
+      </section>
+
+      <!-- ===================== CONTAS BANCÁRIAS ===================== -->
+      <section id="bancos" class="scroll-mt-32 panel rounded-3xl p-5 sm:p-7">
+        <div class="flex flex-wrap items-center gap-3 justify-between">
+          <div>
+            <h2 class="text-lg font-bold flex items-center gap-2"><i data-lucide="landmark" class="w-5 h-5 text-magre-orange"></i>Contas Bancárias</h2>
+            <p class="text-xs text-magre-muted mt-1">Por onde você recebe e paga. Clique em uma conta para ver só os lançamentos dela.</p>
+            <p class="text-sm mt-2">Saldo total: <b id="accTotal" class="font-extrabold">R$ 0,00</b> <span id="accTotalInfo" class="text-xs text-magre-muted"></span></p>
+          </div>
+          <button id="accNewBtn" class="grad-orange text-black text-xs font-bold px-4 py-2.5 rounded-xl flex items-center gap-2 shadow-glow hover:brightness-110 transition"><i data-lucide="plus" class="w-4 h-4"></i>Nova conta</button>
+        </div>
+
+        <form id="accForm" class="hidden mt-5 grid grid-cols-2 lg:grid-cols-12 gap-3 p-4 rounded-2xl bg-black/20 border border-white/5 fade-in">
+          <input type="hidden" name="id" />
+          <div class="col-span-2 lg:col-span-4"><label class="label">Nome da conta</label><input class="input" name="nome" placeholder="Ex: Itaú Corrente, Carteira" required /></div>
+          <div class="col-span-2 sm:col-span-1 lg:col-span-3"><label class="label">Tipo</label><select class="input" name="tipo" id="accTipo"></select></div>
+          <div class="col-span-2 sm:col-span-1 lg:col-span-3"><label class="label">Saldo inicial (R$)</label><input class="input" name="saldoInicial" type="number" step="0.01" placeholder="0,00" /></div>
+          <div class="col-span-2 lg:col-span-2 flex items-end"><button id="accSubmit" class="w-full grad-orange text-black font-bold text-sm py-3 rounded-xl">Adicionar</button></div>
+          <p class="col-span-2 lg:col-span-12 text-[11px] text-magre-muted">O saldo inicial é quanto havia na conta antes do primeiro lançamento. O saldo atual é calculado automaticamente.</p>
+        </form>
+
+        <div id="accGrid" class="mt-6 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4"></div>
+      </section>
+
+      <!-- ===================== ORÇAMENTO ===================== -->
+      <section id="orcamento" class="scroll-mt-32 panel rounded-3xl p-5 sm:p-7">
+        <div class="flex flex-wrap items-center gap-3 justify-between">
+          <div>
+            <h2 class="text-lg font-bold flex items-center gap-2"><i data-lucide="piggy-bank" class="w-5 h-5 text-magre-orange"></i>Orçamento do Mês</h2>
+            <p class="text-xs text-magre-muted mt-1">Quanto você quer gastar por categoria ou grupo, e quanto já gastou.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="flex items-center gap-1 rounded-full bg-white/5 border border-white/5 p-0.5">
+              <button type="button" id="orcPrev" class="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center text-magre-muted" title="Mês anterior"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+              <span id="orcLabel" class="text-xs font-bold min-w-[4.5rem] text-center">—</span>
+              <button type="button" id="orcNext" class="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center text-magre-muted" title="Próximo mês"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+            </div>
+            <button type="button" id="orcNewBtn" class="grad-orange text-black text-xs font-bold px-4 py-2.5 rounded-xl flex items-center gap-2 shadow-glow hover:brightness-110 transition"><i data-lucide="plus" class="w-4 h-4"></i>Novo orçamento</button>
+          </div>
+        </div>
+
+        <div id="orcResumo" class="mt-5"></div>
+
+        <form id="orcForm" class="hidden mt-5 grid grid-cols-2 lg:grid-cols-12 gap-3 p-4 rounded-2xl bg-black/20 border border-white/5 fade-in">
+          <input type="hidden" name="id" />
+          <div class="col-span-2 sm:col-span-1 lg:col-span-2"><label class="label" for="orcAlvo">Orçar por</label>
+            <select id="orcAlvo" name="alvo" class="input"><option value="cat">Categoria</option><option value="grupo">Grupo</option></select></div>
+          <div class="col-span-2 sm:col-span-1 lg:col-span-4"><label class="label" for="orcRef" id="orcRefLabel">Categoria</label><select id="orcRef" name="ref" class="input"></select></div>
+          <div class="col-span-2 lg:col-span-2"><label class="label" for="orcValor">Valor por mês (R$)</label><input id="orcValor" name="valor" type="number" min="0.01" step="0.01" class="input" placeholder="0,00" /></div>
+          <div class="col-span-2 sm:col-span-1 lg:col-span-4"><label class="label" for="orcModo">Vale para</label>
+            <select id="orcModo" name="modo" class="input">
+              <option value="mes" id="orcModoMes">Só este mês</option>
+              <option value="ate">Todo mês até…</option>
+              <option value="sempre">Todo mês, sem data final</option>
+            </select></div>
+          <div id="orcFimWrap" class="hidden col-span-2 sm:col-span-1 lg:col-span-4"><label class="label">Até</label>
+            <div class="flex gap-2"><select id="orcFimMes" class="input"></select><select id="orcFimAno" class="input"></select></div></div>
+          <p id="orcHint" class="col-span-2 lg:col-span-8 text-[11px] text-magre-muted self-center"></p>
+          <div class="col-span-2 lg:col-span-12 flex justify-end gap-2">
+            <button type="button" id="orcCancel" class="px-4 py-3 rounded-xl border border-white/10 text-magre-muted text-sm font-semibold">Cancelar</button>
+            <button id="orcSubmit" class="grad-orange text-black font-bold text-sm px-6 py-3 rounded-xl">Salvar orçamento</button>
+          </div>
+        </form>
+
+        <div id="orcLista" class="mt-5 space-y-3"></div>
       </section>
 
       <!-- ===================== RELATÓRIOS ===================== -->
@@ -702,7 +760,7 @@
    ========================================================= */
 const STORAGE_KEY = 'magrebank_demo_v1';
 const DIRTY_KEY = 'magrebank_pending_sync';
-const SCRIPT_VERSION_REQUIRED = 5;
+const SCRIPT_VERSION_REQUIRED = 6;
 const today = new Date();
 const iso = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 const daysAgo = n => { const d = new Date(today); d.setDate(d.getDate() - n); return iso(d); };
@@ -721,12 +779,12 @@ const BANK_TINTS = {
 
 const DEFAULT_CATS = {
   receita: ['Salário', 'Freelance', 'Rendimentos', 'Vendas', 'Reembolso', 'Outros'],
-  despesa: ['Moradia', 'Alimentação', 'Mercado', 'Transporte', 'Saúde', 'Educação', 'Lazer', 'Contas', 'Outros'],
-  cartao: ['Compras', 'Alimentação', 'Assinaturas', 'Viagem', 'Lazer', 'Tecnologia', 'Outros'],
-  aporte: ['Reserva', 'Ações', 'Renda Fixa', 'FIIs', 'Projeto', 'Outros'],
-  conta: ['Aluguel', 'Condomínio', 'Água', 'Energia', 'Gás', 'Internet', 'Telefone', 'Assinaturas', 'Educação', 'Saúde', 'Seguros', 'Impostos', 'Outros']
+  despesa: ['Moradia', 'Aluguel', 'Condomínio', 'Água', 'Energia', 'Gás', 'Internet', 'Telefone', 'Alimentação', 'Mercado', 'Transporte',
+    'Saúde', 'Educação', 'Lazer', 'Viagem', 'Compras', 'Assinaturas', 'Tecnologia', 'Seguros', 'Impostos', 'Contas', 'Outros']
 };
-const CAT_TABS = [['receita', 'Receitas'], ['despesa', 'Despesas'], ['cartao', 'Cartão'], ['aporte', 'Aportes'], ['conta', 'Contas a pagar']];
+// Uma lista de Despesas (usada em despesa, cartão e contas a pagar) e uma de Receitas
+const CAT_TABS = [['despesa', 'Despesas'], ['receita', 'Receitas']];
+const catList = tipo => state.categories[tipo === 'receita' ? 'receita' : 'despesa'] || [];
 const FORMAS = {
   receita: ['Pix', 'Transferência', 'Depósito', 'Dinheiro', 'Boleto', 'Outros'],
   despesa: ['Pix', 'Débito', 'Débito automático', 'Dinheiro', 'Boleto', 'Transferência', 'Outros'],
@@ -752,7 +810,7 @@ const DEFAULT_GROUPS = [
 ];
 // todas as categorias de gasto: despesas, cartão e contas a pagar (+ as usadas nos lançamentos)
 function allExpenseCats(s) {
-  const set = new Set([...(s.categories.despesa || []), ...(s.categories.cartao || []), ...(s.categories.conta || [])]);
+  const set = new Set(s.categories.despesa || []);
   s.tx.forEach(t => { if ((t.tipo === 'despesa' || t.tipo === 'cartao') && t.cat) set.add(t.cat); });
   return [...set].sort((a, b) => a.localeCompare(b, 'pt-BR'));
 }
@@ -830,21 +888,33 @@ function normalize(s) {
     if (t.tipo === 'aporte' && !isAcc(t.acc)) { t.acc = first; changed = true; }
   });
 
-  const noCats = !s.categories || Object.keys(DEFAULT_CATS).every(k => !(s.categories[k] || []).length);
-  if (noCats) {
+  const c = s.categories || {};
+  let migrouCats = false;
+  if (!(c.despesa || []).length && !(c.cartao || []).length && !(c.conta || []).length && !(c.receita || []).length) {
     s.categories = cloneCats(DEFAULT_CATS);
-    // na primeira migração, preserva categorias já usadas nos lançamentos
-    s.tx.forEach(t => { const k = t.tipo === 'transferencia' ? null : (t.conta ? 'conta' : t.tipo); if (k && t.cat && !s.categories[k].includes(t.cat)) s.categories[k].push(t.cat); });
-    s.bills.forEach(b => { if (b.cat && !s.categories.conta.includes(b.cat)) s.categories.conta.push(b.cat); });
+    changed = migrouCats = true;
+  } else if (c.cartao || c.conta || c.aporte) {
+    migrouCats = true;
+    // versão antiga: Despesas, Cartão e Contas a pagar viram uma lista só (sem repetir nomes); categorias de aporte saem
+    const unir = [...(c.despesa || []), ...(c.cartao || []), ...(c.conta || [])];
+    s.categories = { despesa: unir.filter((n, i) => unir.findIndex(m => m.toLowerCase() === n.toLowerCase()) === i), receita: c.receita || [] };
     changed = true;
-  } else {
-    Object.keys(DEFAULT_CATS).forEach(k => { if (!(s.categories[k] || []).length) { s.categories[k] = [...DEFAULT_CATS[k]]; changed = true; } });
+  }
+  if (!(s.categories.receita || []).length) { s.categories.receita = [...DEFAULT_CATS.receita]; changed = true; }
+  if (!(s.categories.despesa || []).length) { s.categories.despesa = [...DEFAULT_CATS.despesa]; changed = true; }
+  // na migração, nenhum lançamento perde a categoria: as usadas entram na lista
+  if (migrouCats) {
+    const add = (k, n) => { if (n && !s.categories[k].some(m => m.toLowerCase() === n.toLowerCase())) s.categories[k].push(n); };
+    s.tx.forEach(t => { if (t.tipo === 'receita') add('receita', t.cat); else if (t.tipo === 'despesa' || t.tipo === 'cartao') add('despesa', t.cat); });
+    s.bills.forEach(b => add('despesa', b.cat));
   }
   s.bills.forEach(b => { if (!b.cobranca) b.cobranca = 'manual'; });
   s.cards.forEach(c => {
     if (!c.fech) { const f = Number(c.venc) - 7; c.fech = Math.min(28, f < 1 ? f + 30 : f); c.fechEstimado = true; changed = true; }
   });
   if (!Array.isArray(s.groups)) { s.groups = defaultGroups(s); changed = true; }
+  if (!Array.isArray(s.budgets)) s.budgets = [];
+  if (!s.budgetTotals || typeof s.budgetTotals !== 'object') s.budgetTotals = {};
   delete s.saldoInicial;
   return changed;
 }
@@ -957,14 +1027,21 @@ function renderKPIs() {
   const despCartao = porFatura
     ? r2(state.cards.flatMap(c => cardFaturas(c)).filter(f => ym(f.vence) === mesAtual).reduce((s, f) => s + f.total, 0))
     : sum(state.tx.filter(t => t.tipo === 'cartao' && inMonth(t)));
-  const limTotal = state.cards.reduce((s, c) => s + c.limite, 0);
-  const limUsado = state.cards.reduce((s, c) => s + usedOf(c.id), 0);
-  const pct = limTotal ? Math.min(100, (limUsado / limTotal) * 100) : 0;
   const n = state.accounts.length;
+  const orc = resumoOrcamento(mesAtual), gastoMes = r2(despConta + despCartao);
 
-  $('#kpiSaldo').textContent = money(saldo);
-  $('#kpiSaldo').classList.toggle('text-magre-red', saldo < 0);
-  $('#kpiSaldoInfo').textContent = `Soma de ${n} ${n === 1 ? 'conta' : 'contas'}`;
+  // Orçamento do mês e consumido
+  $('#kpiOrc').textContent = orc.total ? money(orc.total) : 'R$ 0,00';
+  $('#kpiOrcInfo').innerHTML = orc.total
+    ? (orc.manual != null ? `Ajustado manualmente · soma ${money(orc.auto)}` : `Soma de ${orc.linhas.length} ${orc.linhas.length === 1 ? 'orçamento' : 'orçamentos'}`)
+    : `<a href="#orcamento" class="text-magre-orange font-semibold">Defina seu orçamento</a>`;
+  const st = statusOrc(orc.total ? gastoMes / orc.total * 100 : 0);
+  $('#kpiCons').textContent = orc.total ? Math.round(gastoMes / orc.total * 100) + '%' : '—';
+  $('#kpiCons').style.color = orc.total ? st.cor : '';
+  $('#kpiConsBar').style.background = st.cor;
+  requestAnimationFrame(() => $('#kpiConsBar').style.width = (orc.total ? Math.min(100, gastoMes / orc.total * 100) : 0) + '%');
+  $('#kpiConsInfo').innerHTML = !orc.total ? 'Sem orçamento para este mês'
+    : `${money(gastoMes)} de ${money(orc.total)} · ` + (gastoMes > orc.total ? `<span class="text-magre-red font-semibold">${money(r2(gastoMes - orc.total))} acima</span>` : `restam ${money(r2(orc.total - gastoMes))}`);
   $('#kpiReceitas').textContent = money(sum(recMes));
   $('#kpiReceitasCount').textContent = `${recMes.length} ${recMes.length === 1 ? 'entrada' : 'entradas'} este mês`;
   $('#kpiDespesas').textContent = money(despConta + despCartao);
@@ -973,11 +1050,67 @@ function renderKPIs() {
     const on = (b.dataset.despView === 'fatura') === porFatura;
     b.classList.toggle('grad-orange', on); b.classList.toggle('text-black', on); b.classList.toggle('text-magre-muted', !on);
   });
-  $('#kpiLimite').textContent = money(limUsado);
-  $('#kpiLimiteTotal').textContent = money(limTotal);
-  $('#kpiLimitePct').textContent = pct.toFixed(1).replace('.', ',') + '%';
-  $('#kpiCardsCount').textContent = state.cards.length;
-  requestAnimationFrame(() => $('#kpiLimiteBar').style.width = pct + '%');
+  // saldo total (Contas Bancárias) e limite total (Meus Cartões)
+  $('#accTotal').textContent = money(saldo);
+  $('#accTotal').classList.toggle('text-magre-red', saldo < 0);
+  $('#accTotalInfo').textContent = `em ${n} ${n === 1 ? 'conta' : 'contas'}`;
+  const limTotal = state.cards.reduce((s, c) => s + c.limite, 0);
+  const limUsado = state.cards.reduce((s, c) => s + usedOf(c.id), 0);
+  const pct = limTotal ? Math.min(100, (limUsado / limTotal) * 100) : 0;
+  $('#cardsLimUsado').textContent = money(limUsado);
+  $('#cardsLimTotal').textContent = money(limTotal);
+  $('#cardsLimPct').textContent = Math.round(pct) + '%';
+  requestAnimationFrame(() => $('#cardsLimBar').style.width = pct + '%');
+}
+
+/* ---------- Orçamento ----------
+   Cada orçamento: { id, alvo: 'cat' | 'grupo', ref: nome da categoria ou id do grupo, valor, ini: 'AAAA-MM', fim: 'AAAA-MM' ou '' (sem data final) }.
+   No mesmo mês, para o mesmo item, vale o mais específico (o de menor duração; empate: o mais recente).
+   O orçamento de um grupo já inclui as categorias dele. Total do mês = soma automática, ou o valor ajustado em budgetTotals[mês]. */
+const STATUS_ORC = [
+  { ate: 80, cor: '#3DDC97', icon: 'check-circle-2', label: 'Dentro do orçamento' },
+  { ate: 100, cor: '#FF8C00', icon: 'alert-circle', label: 'Atenção' },
+  { ate: Infinity, cor: '#FF5C5C', icon: 'alert-triangle', label: 'Acima do orçamento' }
+];
+const statusOrc = p => STATUS_ORC.find(x => p < x.ate || (x.ate === 100 && p <= 100)) || STATUS_ORC[2];
+const vigente = (o, C) => o.ini <= C && (o.fim || '9999-12') >= C;
+const duracao = o => o.fim ? monthsBetween(o.ini, o.fim) : 1e6;
+const groupById = id => state.groups.find(g => g.id === id);
+function orcamentosDoMes(C) {
+  const m = new Map();
+  (state.budgets || []).forEach((o, i) => {
+    if (!vigente(o, C) || (o.alvo === 'grupo' && !groupById(o.ref))) return;
+    const k = o.alvo + '|' + o.ref, cur = m.get(k);
+    if (!cur || duracao(o) < duracao(cur.o) || (duracao(o) === duracao(cur.o) && i > cur.i)) m.set(k, { o, i });
+  });
+  return [...m.values()].map(x => x.o);
+}
+function gastosDoMes(C) {
+  const a = monthStart(C), b = monthEnd(C), por = {};
+  repGastos().forEach(i => { if (noPeriodo(i.data, a, b)) por[i.cat] = r2((por[i.cat] || 0) + i.valor); });
+  return por;
+}
+function resumoOrcamento(C) {
+  const lista = orcamentosDoMes(C), gastos = gastosDoMes(C);
+  const orcGrupo = new Map(lista.filter(o => o.alvo === 'grupo').map(o => [o.ref, o]));
+  const orcCat = new Map(lista.filter(o => o.alvo === 'cat').map(o => [o.ref, o]));
+  const linhas = [];
+  orcGrupo.forEach((o, gid) => {
+    const g = groupById(gid);
+    const gasto = r2(g.cats.reduce((s, c) => s + (gastos[c] || 0), 0));
+    const filhos = g.cats.filter(c => gastos[c] || orcCat.has(c)).map(c => ({ nome: c, gasto: gastos[c] || 0, o: orcCat.get(c) || null }))
+      .sort((x, y) => y.gasto - x.gasto);
+    linhas.push({ o, nome: g.nome, tipo: 'grupo', gasto, filhos });
+  });
+  const dentroDeGrupo = c => { const g = state.groups.find(x => x.cats.includes(c)); return g && orcGrupo.has(g.id); };
+  orcCat.forEach((o, c) => { if (!dentroDeGrupo(c)) linhas.push({ o, nome: c, tipo: 'cat', gasto: gastos[c] || 0 }); });
+  linhas.sort((x, y) => (y.gasto / y.o.valor) - (x.gasto / x.o.valor));
+  const coberto = c => orcCat.has(c) || dentroDeGrupo(c);
+  const auto = r2(linhas.reduce((s, l) => s + l.o.valor, 0));
+  const totalGasto = r2(Object.values(gastos).reduce((s, v) => s + v, 0));
+  const outros = Object.entries(gastos).filter(([c]) => !coberto(c)).sort((a, b) => b[1] - a[1]);
+  const manual = state.budgetTotals && state.budgetTotals[C] != null ? Number(state.budgetTotals[C]) : null;
+  return { C, linhas, auto, manual, total: manual != null ? manual : auto, totalGasto, outros, outrosTotal: r2(outros.reduce((s, x) => s + x[1], 0)) };
 }
 
 /* ---------- Contas bancárias ---------- */
@@ -1199,7 +1332,7 @@ function renderGoals() {
 
   list.querySelectorAll('[data-quick]').forEach(b => b.addEventListener('click', () => {
     const g = goalById(b.dataset.quick), v = Number(b.dataset.v), acc = state.accounts[0];
-    addTx({ desc: 'Aporte rápido · ' + g.nome, valor: v, data: iso(today), tipo: 'aporte', cat: state.categories.aporte[0], origem: g.id, acc: acc.id });
+    addTx({ desc: 'Aporte rápido · ' + g.nome, valor: v, data: iso(today), tipo: 'aporte', cat: 'Aporte', origem: g.id, acc: acc.id });
     toast(`${brl(v)} de "${acc.nome}" aportados em "${g.nome}"`);
   }));
   animateBars(list);
@@ -1291,9 +1424,27 @@ function faturaComoConta(f) {
 }
 const nomeItem = i => i.b ? i.b.nome : `Fatura ${i.f.card.banco}`;
 
+let billFilter = 'all', billQuery = '';
+const semAcento = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+function filtrarContas(items) {
+  const q = semAcento(billQuery.trim());
+  return items.filter(({ b, f }) => {
+    if (billFilter !== 'all') { if (!b) return false; const m = billMeio(b); if ((m ? m.tipo : 'manual') !== billFilter) return false; }
+    if (!q) return true;
+    const texto = b ? `${b.nome} ${b.cat}` : `Fatura ${f.card.banco} cartão`;
+    return semAcento(texto).includes(q);
+  });
+}
 function renderBills() {
-  const items = [...state.bills.map(b => ({ b, s: billStatus(b) })), ...faturasAPagar().map(faturaComoConta)].sort((x, y) => x.s.due - y.s.due);
+  const todos = [...state.bills.map(b => ({ b, s: billStatus(b) })), ...faturasAPagar().map(faturaComoConta)].sort((x, y) => x.s.due - y.s.due);
+  const items = filtrarContas(todos);
+  const filtrando = billFilter !== 'all' || billQuery.trim();
   $('#billsEmpty').classList.toggle('hidden', items.length > 0);
+  $('#billsEmptyText').textContent = filtrando ? 'Nenhuma conta encontrada com este filtro.' : 'Nenhuma conta cadastrada ainda.';
+  const nomesFiltro = { cartao: 'assinaturas no cartão', debito: 'débito automático', manual: 'pagamento manual' };
+  $('#billFilterInfo').innerHTML = filtrando
+    ? `${items.length} de ${todos.length}${billFilter !== 'all' ? ' · ' + nomesFiltro[billFilter] : ''} · <button type="button" id="billFilterClear" class="text-magre-orange font-semibold">limpar</button>`
+    : `${todos.length} ${todos.length === 1 ? 'item' : 'itens'}`;
   $('#billsGrid').innerHTML = items.map(({ b, f, s }) => {
     if (f) return `
     <div class="rounded-2xl p-4 bg-black/20 border ${s.status === 'vencida' ? 'border-magre-red/40' : s.status === 'breve' ? 'border-magre-orange/40' : 'border-white/5'} transition fade-in flex flex-col">
@@ -1372,7 +1523,7 @@ function renderBills() {
     if (!confirm(`Excluir a conta "${b.nome}"? Os pagamentos já lançados continuam no extrato.`)) return;
     state.bills = state.bills.filter(x => x.id !== b.id); commit(); toast('Conta excluída');
   }));
-  renderBillAlert(items);
+  renderBillAlert(todos);
 }
 
 function renderBillAlert(items) {
@@ -1536,7 +1687,7 @@ function openBillForm(id) {
   f.nome.value = b ? b.nome : '';
   f.venc.value = b ? b.venc : '';
   f.valor.value = b && b.valor ? b.valor : '';
-  if (b && state.categories.conta.includes(b.cat)) f.cat.value = b.cat;
+  if (b && catList('despesa').includes(b.cat)) f.cat.value = b.cat;
   f.cobranca.value = b ? b.cobranca || 'manual' : 'manual';
   updateBillForm();
   if (b && b.meio && [...f.meio.options].some(o => o.value === b.meio)) f.meio.value = b.meio;
@@ -1571,6 +1722,15 @@ $('#billForm').addEventListener('submit', e => {
   commit(); toast(editado ? `Conta "${nome}" atualizada` : `Conta "${nome}" cadastrada`);
 });
 
+$('#recSummary').addEventListener('click', e => {
+  const t = e.target.closest('[data-bill-filter]'); if (!t) return;
+  billFilter = billFilter === t.dataset.billFilter ? 'all' : t.dataset.billFilter;
+  openSection('contas');
+  renderBills(); icons();
+});
+$('#billSearch').addEventListener('input', e => { billQuery = e.target.value; renderBills(); icons(); });
+$('#contasBody').addEventListener('click', e => { if (e.target.closest('#billFilterClear')) { billFilter = 'all'; billQuery = ''; $('#billSearch').value = ''; renderBills(); icons(); } });
+
 /* ---------- Resumo de recorrentes ---------- */
 function renderRecSummary() {
   const grupos = { cartao: [], debito: [], manual: [] };
@@ -1582,18 +1742,21 @@ function renderRecSummary() {
   };
   const g = { cartao: somar(grupos.cartao), debito: somar(grupos.debito), manual: somar(grupos.manual) };
   const tot = somar(state.bills);
-  const tile = (icon, cor, titulo, x, destaque) => `
-    <div class="rounded-2xl p-4 ${destaque ? 'bg-magre-orange/10 border border-magre-orange/25' : 'bg-black/20 border border-white/5'}">
+  const tile = (filtro, icon, cor, titulo, x) => {
+    const ativo = billFilter === filtro;
+    return `
+    <button type="button" data-bill-filter="${filtro}" aria-pressed="${ativo}" class="text-left rounded-2xl p-4 border transition ${ativo ? 'bg-magre-orange/10 border-magre-orange/50' : 'bg-black/20 border-white/5 hover:border-white/20'}">
       <p class="text-[10px] font-semibold uppercase tracking-wider text-magre-muted flex items-center gap-1.5"><i data-lucide="${icon}" class="w-3.5 h-3.5 ${cor}"></i>${titulo}</p>
       <p class="mt-2 text-lg font-extrabold">${x.estimado ? '<span class="text-magre-muted">~</span>' : ''}${money(x.total)}<span class="text-[11px] font-medium text-magre-muted">/mês</span></p>
       <p class="text-[11px] text-magre-muted">${x.n} ${x.n === 1 ? 'conta' : 'contas'}${x.semValor ? ` · ${x.semValor} sem valor ainda` : ''}</p>
-    </div>`;
+    </button>`;
+  };
   $('#recSummary').classList.toggle('hidden', !state.bills.length);
   $('#recSummary').innerHTML =
-    tile('repeat', 'text-magre-orange', 'Recorrentes por mês', tot, true) +
-    tile('credit-card', 'text-magre-orange', 'Assinaturas no cartão', g.cartao) +
-    tile('landmark', 'text-magre-blue', 'Débito automático', g.debito) +
-    tile('hand-coins', 'text-magre-muted', 'Pagamento manual', g.manual);
+    tile('all', 'repeat', 'text-magre-orange', 'Total de despesas recorrentes', tot) +
+    tile('cartao', 'credit-card', 'text-magre-orange', 'Assinaturas no cartão', g.cartao) +
+    tile('debito', 'landmark', 'text-magre-blue', 'Débito automático', g.debito) +
+    tile('manual', 'hand-coins', 'text-magre-muted', 'Pagamento manual', g.manual);
 }
 
 /* ---------- Extrato ---------- */
@@ -1804,16 +1967,16 @@ function updateFormDynamic() {
   const prevCat = $('#fCat').value, prevOrig = $('#fOrigem').value, prevExtra = $('#fExtra').value, prevForma = $('#fForma').value;
   const origem = $('#fOrigem'), extra = $('#fExtra');
 
-  show('#wrapCat', tipo !== 'transferencia');
+  show('#wrapCat', tipo !== 'transferencia' && tipo !== 'aporte');
   show('#wrapExtra', tipo === 'aporte' || tipo === 'transferencia');
   show('#wrapForma', tipo === 'receita' || tipo === 'despesa' || tipo === 'transferencia');
   show('#wrapParc', tipo === 'cartao');
 
   if (tipo !== 'transferencia') {
-    const cats = state.categories[tipo] || [];
+    const cats = catList(tipo);
     $('#fCat').innerHTML = PH + optList(cats);
     keepOrBlank($('#fCat'), prevCat);
-    $('#fCatGear').dataset.openCats = tipo;
+    $('#fCatGear').dataset.openCats = tipo === 'receita' ? 'receita' : 'despesa';
   }
 
   if (tipo === 'receita' || tipo === 'despesa') {
@@ -1918,7 +2081,7 @@ $('#txForm').addEventListener('submit', e => {
     if (!extra || extra === origem) return toast('Escolha contas diferentes de origem e destino', true);
     Object.assign(t, { cat: 'Transferência', destino: extra, forma: $('#fForma').value });
   } else {
-    t.cat = $('#fCat').value;
+    t.cat = tipo === 'aporte' ? 'Aporte' : $('#fCat').value;
     if (tipo === 'receita' || tipo === 'despesa') t.forma = $('#fForma').value;
     if (tipo === 'aporte') { if (!extra) return toast('Escolha de qual conta sai o aporte', true); t.acc = extra; }
     if (tipo === 'cartao') { const c = cardById(origem); if (valor > c.limite - usedOf(c.id) + editCardCredit(c.id) + 0.005) return toast(`Limite insuficiente no Cartão ${c.banco}`, true); }
@@ -1938,6 +2101,195 @@ $('#txForm').addEventListener('submit', e => {
   resetTxSelects();
   updatePreview();
 });
+
+/* ---------- Seção Orçamento ---------- */
+let orcMonth = ym(today), orcEditTotal = false;
+const vigenciaTxt = (o, C) => o.fim === o.ini ? `Só em ${fmtMes(o.ini)}` : o.fim ? `Todo mês até ${fmtMes(o.fim)}` : 'Todo mês' + (o.ini < C ? ` desde ${fmtMes(o.ini)}` : '');
+function barraOrc(gasto, valor, fina) {
+  const p = valor ? gasto / valor * 100 : 0, st = statusOrc(p);
+  return `<div class="${fina ? 'h-1.5' : 'h-2.5'} rounded-full progress-track overflow-hidden"><div class="h-full rounded-full" style="width:${Math.min(100, p)}%;background:${st.cor}"></div></div>`;
+}
+function pillOrc(gasto, valor) {
+  const p = valor ? gasto / valor * 100 : 0, st = statusOrc(p);
+  return `<span class="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full" style="color:${st.cor};background:${st.cor}1a"><i data-lucide="${st.icon}" class="w-3 h-3"></i>${Math.round(p)}% · ${st.label}</span>`;
+}
+function renderOrcamento() {
+  if (!$('#orcamento')) return;
+  const R = resumoOrcamento(orcMonth);
+  $('#orcLabel').textContent = fmtMes(orcMonth);
+  $('#orcModoMes').textContent = `Só em ${fmtMes(orcMonth)}`;
+  const p = R.total ? R.totalGasto / R.total * 100 : 0, st = statusOrc(p);
+  const resto = r2(R.total - R.totalGasto);
+
+  $('#orcResumo').innerHTML = `
+    <div class="rounded-2xl p-4 sm:p-5 bg-magre-orange/10 border border-magre-orange/25">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div>
+          <p class="text-[10px] font-semibold uppercase tracking-wider text-magre-muted">Orçamento de ${fmtMes(orcMonth)}</p>
+          ${orcEditTotal ? `
+            <div class="mt-1.5 flex items-center gap-1.5">
+              <input id="orcTotalInput" type="number" min="0" step="0.01" class="input py-2 text-sm" value="${R.total || ''}" placeholder="0,00" />
+              <button type="button" id="orcTotalOk" class="shrink-0 w-9 h-9 rounded-lg grad-orange text-black flex items-center justify-center" title="Salvar"><i data-lucide="check" class="w-4 h-4"></i></button>
+            </div>
+            <button type="button" id="orcTotalAuto" class="mt-1 text-[11px] text-magre-orange font-semibold">Usar a soma automática (${money(R.auto)})</button>`
+          : `
+            <p class="mt-1 text-xl font-extrabold flex items-center gap-2">${money(R.total)}
+              <button type="button" id="orcTotalEdit" class="w-7 h-7 rounded-lg text-magre-muted hover:text-magre-orange hover:bg-white/5 flex items-center justify-center" title="Ajustar total do mês"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button></p>
+            <p class="text-[11px] text-magre-muted">${R.manual != null ? `Ajustado manualmente · soma ${money(R.auto)}` : 'Soma automática dos orçamentos'}</p>`}
+        </div>
+        <div>
+          <p class="text-[10px] font-semibold uppercase tracking-wider text-magre-muted">Gasto no mês</p>
+          <p class="mt-1 text-xl font-extrabold">${money(R.totalGasto)}</p>
+          <p class="text-[11px] text-magre-muted">${state.viewDesp === 'fatura' ? 'Cartão pela fatura' : 'Cartão pela compra'}</p>
+        </div>
+        <div>
+          <p class="text-[10px] font-semibold uppercase tracking-wider text-magre-muted">${resto < 0 ? 'Acima do orçamento' : 'Ainda pode gastar'}</p>
+          <p class="mt-1 text-xl font-extrabold" style="color:${R.total ? (resto < 0 ? '#FF5C5C' : '#F5F5F5') : ''}">${R.total ? money(Math.abs(resto)) : '—'}</p>
+          <p class="text-[11px] text-magre-muted">${R.outrosTotal ? `${money(R.outrosTotal)} em categorias sem orçamento` : 'Todos os gastos têm orçamento'}</p>
+        </div>
+        <div class="self-center">
+          ${R.total ? `${pillOrc(R.totalGasto, R.total)}<div class="mt-2">${barraOrc(R.totalGasto, R.total)}</div>` : '<p class="text-xs text-magre-muted">Crie um orçamento para acompanhar.</p>'}
+        </div>
+      </div>
+    </div>`;
+
+  const linhaHTML = l => {
+    const o = l.o, rest = r2(o.valor - l.gasto);
+    const filhos = l.filhos && l.filhos.length ? `
+      <div class="mt-3 pl-3 border-l border-white/10 space-y-2">${l.filhos.map(f => `
+        <div>
+          <div class="flex items-center justify-between gap-2 text-[11px]">
+            <span class="text-magre-muted truncate">${escapeHtml(f.nome)}</span>
+            <span class="whitespace-nowrap">${money(f.gasto)}${f.o ? ` <span class="text-magre-muted">de ${money(f.o.valor)}</span>` : ''}</span>
+          </div>
+          ${f.o ? `<div class="mt-1 flex items-center gap-2"><div class="flex-1">${barraOrc(f.gasto, f.o.valor, true)}</div>
+            <button type="button" data-orc-edit="${f.o.id}" class="text-magre-muted hover:text-magre-orange" title="Editar"><i data-lucide="pencil" class="w-3 h-3"></i></button>
+            <button type="button" data-orc-del="${f.o.id}" class="text-magre-muted hover:text-magre-red" title="Excluir"><i data-lucide="trash-2" class="w-3 h-3"></i></button></div>` : ''}
+        </div>`).join('')}
+      </div>` : '';
+    return `
+    <div class="rounded-2xl p-4 bg-black/20 border border-white/5 fade-in">
+      <div class="flex items-start gap-3">
+        <div class="w-9 h-9 rounded-xl bg-magre-orange/10 text-magre-orange flex items-center justify-center shrink-0"><i data-lucide="${l.tipo === 'grupo' ? 'layers' : 'tag'}" class="w-4 h-4"></i></div>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold truncate">${escapeHtml(l.nome)} <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-white/5 text-magre-muted align-middle">${l.tipo === 'grupo' ? 'Grupo' : 'Categoria'}</span></p>
+          <p class="text-[11px] text-magre-muted">${vigenciaTxt(o, orcMonth)}</p>
+        </div>
+        <button type="button" data-orc-edit="${o.id}" class="w-7 h-7 rounded-lg text-magre-muted hover:text-magre-orange hover:bg-white/5 flex items-center justify-center shrink-0" title="Editar"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+        <button type="button" data-orc-del="${o.id}" class="w-7 h-7 rounded-lg text-magre-muted hover:text-magre-red hover:bg-magre-red/10 flex items-center justify-center shrink-0" title="Excluir"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+      </div>
+      <div class="mt-3 flex flex-wrap items-end justify-between gap-2">
+        <p class="text-sm"><b class="text-base font-extrabold">${money(l.gasto)}</b> <span class="text-magre-muted">de ${money(o.valor)}</span></p>
+        ${pillOrc(l.gasto, o.valor)}
+      </div>
+      <div class="mt-2">${barraOrc(l.gasto, o.valor)}</div>
+      <p class="mt-1.5 text-[11px] ${rest < 0 ? 'text-magre-red' : 'text-magre-muted'}">${rest < 0 ? `${money(-rest)} acima` : `Restam ${money(rest)}`}</p>
+      ${filhos}
+    </div>`;
+  };
+  const outros = R.outros.length ? `
+    <div class="rounded-2xl p-4 border border-dashed border-white/10">
+      <p class="text-sm font-semibold">Gastos sem orçamento · ${money(R.outrosTotal)}</p>
+      <p class="mt-1 text-[11px] text-magre-muted">${R.outros.slice(0, 8).map(([c, v]) => `${escapeHtml(c)} ${money(v)}`).join(' · ')}${R.outros.length > 8 ? ` · e mais ${R.outros.length - 8}` : ''}</p>
+    </div>` : '';
+  $('#orcLista').innerHTML = R.linhas.length
+    ? `<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">${R.linhas.map(linhaHTML).join('')}</div>${outros ? `<div class="mt-3">${outros}</div>` : ''}`
+    : `<div class="py-8 text-center text-sm text-magre-muted"><i data-lucide="piggy-bank" class="w-8 h-8 mx-auto mb-3 opacity-60"></i>Nenhum orçamento para ${fmtMes(orcMonth)}. Clique em <b>Novo orçamento</b>.</div>${outros}`;
+}
+
+// --- formulário ---
+const MESES_LONGOS = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+$('#orcFimMes').innerHTML = MESES_LONGOS.map((m, i) => `<option value="${String(i + 1).padStart(2, '0')}">${m}</option>`).join('');
+$('#orcFimAno').innerHTML = Array.from({ length: 8 }, (_, i) => today.getFullYear() + i).map(y => `<option>${y}</option>`).join('');
+function updateOrcForm(prevRef) {
+  const alvo = $('#orcAlvo').value, sel = $('#orcRef');
+  $('#orcRefLabel').textContent = alvo === 'grupo' ? 'Grupo' : 'Categoria';
+  sel.innerHTML = alvo === 'grupo'
+    ? (state.groups.length ? PH + state.groups.map(g => `<option value="${g.id}">${escapeHtml(g.nome)}</option>`).join('') : '<option value="">Crie grupos em Relatórios › Grupos de categorias</option>')
+    : PH + catList('despesa').map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+  keepOrBlank(sel, prevRef);
+  $('#orcFimWrap').classList.toggle('hidden', $('#orcModo').value !== 'ate');
+  const id = $('#orcForm').id.value, o = id && state.budgets.find(x => x.id === id);
+  $('#orcHint').textContent = o && o.ini < orcMonth
+    ? `As mudanças valem a partir de ${fmtMes(orcMonth)}. Os meses anteriores continuam como estavam.`
+    : `Começa em ${fmtMes(orcMonth)}.`;
+}
+function openOrcForm(id) {
+  const f = $('#orcForm'), o = id ? state.budgets.find(x => x.id === id) : null;
+  f.reset();
+  f.id.value = o ? o.id : '';
+  $('#orcAlvo').value = o ? o.alvo : 'cat';
+  $('#orcModo').value = !o ? 'mes' : o.fim === o.ini ? 'mes' : o.fim ? 'ate' : 'sempre';
+  const fim = o && o.fim && o.fim !== o.ini ? o.fim : addMonths(orcMonth, 11);
+  $('#orcFimMes').value = fim.slice(5); $('#orcFimAno').value = fim.slice(0, 4);
+  updateOrcForm(o ? o.ref : '');
+  $('#orcValor').value = o ? o.valor : '';
+  $('#orcSubmit').textContent = o ? 'Salvar alterações' : 'Salvar orçamento';
+  f.classList.remove('hidden');
+  f.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+$('#orcNewBtn').addEventListener('click', () => {
+  const f = $('#orcForm');
+  if (!f.classList.contains('hidden') && !f.id.value) { f.classList.add('hidden'); return; }
+  openOrcForm(null);
+});
+$('#orcCancel').addEventListener('click', () => $('#orcForm').classList.add('hidden'));
+$('#orcAlvo').addEventListener('change', () => updateOrcForm(''));
+$('#orcModo').addEventListener('change', () => updateOrcForm($('#orcRef').value));
+$('#orcRef').addEventListener('change', () => markEmpty($('#orcRef')));
+$('#orcForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const alvo = $('#orcAlvo').value, ref = $('#orcRef').value, valor = parseFloat($('#orcValor').value), modo = $('#orcModo').value;
+  if (!ref) { $('#orcRef').classList.add('erro'); return toast(`Escolha uma opção em: ${alvo === 'grupo' ? 'Grupo' : 'Categoria'}`, true); }
+  if (!valor || valor <= 0) return toast('Informe o valor do orçamento', true);
+  const ini = orcMonth;
+  const fim = modo === 'mes' ? ini : modo === 'sempre' ? '' : `${$('#orcFimAno').value}-${$('#orcFimMes').value}`;
+  if (fim && fim < ini) return toast(`O mês final precisa ser ${fmtMes(ini)} ou depois`, true);
+  const id = $('#orcForm').id.value, o = id && state.budgets.find(x => x.id === id);
+  if (o && o.ini < ini) {
+    // alteração a partir deste mês: o antigo termina no mês anterior e começa um novo
+    o.fim = addMonths(ini, -1);
+    state.budgets.push({ id: uid('o'), alvo, ref, valor, ini, fim });
+  } else if (o) {
+    Object.assign(o, { alvo, ref, valor, ini: o.ini, fim: modo === 'mes' ? o.ini : fim });
+  } else {
+    state.budgets.push({ id: uid('o'), alvo, ref, valor, ini, fim });
+  }
+  $('#orcForm').classList.add('hidden');
+  commit();
+  const nome = alvo === 'grupo' ? (groupById(ref) || {}).nome : ref;
+  toast(`Orçamento de ${nome} salvo · ${modo === 'mes' ? 'só em ' + fmtMes(ini) : modo === 'ate' ? 'até ' + fmtMes(fim) : 'todo mês'}`);
+});
+
+// --- ações da seção (delegadas) ---
+$('#orcamento').addEventListener('click', e => {
+  const ed = e.target.closest('[data-orc-edit]');
+  if (ed) return openOrcForm(ed.dataset.orcEdit);
+  const del = e.target.closest('[data-orc-del]');
+  if (del) {
+    const o = state.budgets.find(x => x.id === del.dataset.orcDel); if (!o) return;
+    const nome = o.alvo === 'grupo' ? (groupById(o.ref) || {}).nome : o.ref;
+    if (o.ini < orcMonth) {
+      if (!confirm(`Encerrar o orçamento de "${nome}" a partir de ${fmtMes(orcMonth)}?\n\nOs meses anteriores continuam com ele.`)) return;
+      o.fim = addMonths(orcMonth, -1);
+    } else {
+      if (!confirm(`Excluir o orçamento de "${nome}"?`)) return;
+      state.budgets = state.budgets.filter(x => x.id !== o.id);
+    }
+    commit(); toast('Orçamento removido');
+    return;
+  }
+  if (e.target.closest('#orcTotalEdit')) { orcEditTotal = true; renderOrcamento(); icons(); setTimeout(() => $('#orcTotalInput') && $('#orcTotalInput').focus(), 30); return; }
+  if (e.target.closest('#orcTotalOk')) {
+    const v = parseFloat($('#orcTotalInput').value);
+    if (!(v >= 0)) return toast('Informe um valor válido', true);
+    state.budgetTotals[orcMonth] = v; orcEditTotal = false; commit(); toast(`Orçamento de ${fmtMes(orcMonth)} ajustado para ${brl(v)}`); return;
+  }
+  if (e.target.closest('#orcTotalAuto')) { delete state.budgetTotals[orcMonth]; orcEditTotal = false; commit(); toast('Usando a soma automática'); }
+});
+$('#orcamento').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'orcTotalInput') { e.preventDefault(); $('#orcTotalOk').click(); } });
+$('#orcPrev').addEventListener('click', () => { orcMonth = addMonths(orcMonth, -1); orcEditTotal = false; $('#orcForm').classList.add('hidden'); renderOrcamento(); icons(); });
+$('#orcNext').addEventListener('click', () => { orcMonth = addMonths(orcMonth, 1); orcEditTotal = false; $('#orcForm').classList.add('hidden'); renderOrcamento(); icons(); });
 
 /* ---------- Edição de lançamentos ---------- */
 let editing = null;   // { ids: [...], orig: lançamento original, grupo }
@@ -1983,7 +2335,7 @@ function openTxEdit(id) {
     $('#fExtra').innerHTML = accOptions(base.origem);
     ensureOption($('#fExtra'), base.destino, 'Conta removida');
   } else if (base.tipo === 'aporte') ensureOption($('#fExtra'), base.acc, 'Conta removida');
-  if (base.tipo !== 'transferencia') ensureOption($('#fCat'), base.cat);
+  if (base.tipo !== 'transferencia' && base.tipo !== 'aporte') ensureOption($('#fCat'), base.cat);
   if (base.forma && FORMAS[base.tipo]) ensureOption($('#fForma'), base.forma);
   $('#fParc').value = String(base.parcN || 1);
   $('#fDesc').value = base.desc;
@@ -2424,6 +2776,7 @@ $('#grpSave').addEventListener('click', () => {
   if (dup) { $('#grpMsg').textContent = `Já existe um grupo chamado "${dup}".`; return; }
   if (nomes.some(n => n.toLowerCase() === 'sem grupo')) { $('#grpMsg').textContent = '"Sem grupo" é um nome reservado.'; return; }
   state.groups = grpDraft.map(g => ({ ...g, nome: g.nome.trim() }));
+  state.budgets = state.budgets.filter(o => o.alvo !== 'grupo' || state.groups.some(g => g.id === o.ref));
   if (rep.drill && rep.drill.kind === 'grupo') rep.drill = null;
   closeModals();
   commit();
@@ -2433,14 +2786,14 @@ document.querySelectorAll('[data-open-groups]').forEach(b => b.addEventListener(
 
 /* ---------- Categorias ---------- */
 let catDraft = null, catTab = 'despesa';
-const catUsage = (k, nome) => k === 'conta'
-  ? state.bills.filter(b => b.cat === nome).length + state.tx.filter(t => t.conta && t.cat === nome).length
-  : state.tx.filter(t => t.tipo === k && !t.conta && t.cat === nome).length;
+const catUsage = (k, nome) => k === 'receita'
+  ? state.tx.filter(t => t.tipo === 'receita' && t.cat === nome).length
+  : state.tx.filter(t => (t.tipo === 'despesa' || t.tipo === 'cartao') && t.cat === nome).length + state.bills.filter(b => b.cat === nome).length;
 
 function openCats(tab) {
   catDraft = {};
-  Object.keys(DEFAULT_CATS).forEach(k => catDraft[k] = state.categories[k].map(n => ({ orig: n, nome: n })));
-  catTab = CAT_TABS.some(([k]) => k === tab) ? tab : 'despesa';
+  CAT_TABS.forEach(([k]) => catDraft[k] = catList(k).map(n => ({ orig: n, nome: n })));
+  catTab = tab === 'receita' ? 'receita' : 'despesa';
   $('#catMsg').textContent = '';
   renderCatModal();
   openModal('catModal');
@@ -2485,12 +2838,13 @@ $('#catSave').addEventListener('click', () => {
       const novo = it.nome.trim();
       if (!it.orig || it.orig === novo) return;
       renomeadas++;
-      state.groups.forEach(g => { g.cats = [...new Set(g.cats.map(c => c === it.orig ? novo : c))]; });
-      if (k === 'conta') {
-        state.bills.forEach(b => { if (b.cat === it.orig) b.cat = novo; });
-        state.tx.forEach(t => { if (t.conta && t.cat === it.orig) t.cat = novo; });
+      if (k === 'receita') {
+        state.tx.forEach(t => { if (t.tipo === 'receita' && t.cat === it.orig) t.cat = novo; });
       } else {
-        state.tx.forEach(t => { if (t.tipo === k && !t.conta && t.cat === it.orig) t.cat = novo; });
+        state.groups.forEach(g => { g.cats = [...new Set(g.cats.map(c => c === it.orig ? novo : c))]; });
+        state.bills.forEach(b => { if (b.cat === it.orig) b.cat = novo; });
+        state.tx.forEach(t => { if ((t.tipo === 'despesa' || t.tipo === 'cartao') && t.cat === it.orig) t.cat = novo; });
+        (state.budgets || []).forEach(o => { if (o.alvo === 'cat' && o.ref === it.orig) o.ref = novo; });
       }
     });
     state.categories[k] = catDraft[k].map(it => it.nome.trim());
@@ -2565,9 +2919,9 @@ function setFilter(f) { if (f !== activeFilter) activeFatura = 'all'; activeFilt
 function commit() { const auto = autoLaunch(); save(); markDirty(true); renderAll(); schedulePush(); notifyAuto(auto, 3300); }
 
 function renderAll() {
-  renderKPIs(); renderAccounts(); renderCards(); renderGoals(); renderBills(); renderFilters(); renderTx(); renderReports(); applyCollapse();
+  renderKPIs(); renderAccounts(); renderCards(); renderGoals(); renderBills(); renderFilters(); renderTx(); renderReports(); renderOrcamento(); applyCollapse();
   const bc = $('#billCat').value;
-  $('#billCat').innerHTML = optList(state.categories.conta, state.categories.conta.includes(bc) ? bc : state.categories.conta[0]);
+  $('#billCat').innerHTML = optList(catList('despesa'), catList('despesa').includes(bc) ? bc : catList('despesa')[0]);
   updateBillForm();
   updateFormDynamic();
   $('#toggleEye').innerHTML = `<i data-lucide="${state.hidden ? 'eye-off' : 'eye'}" class="w-4 h-4"></i>`;
@@ -2603,7 +2957,7 @@ $('#goalForm').addEventListener('submit', e => {
 });
 
 $('#toggleEye').addEventListener('click', () => { state.hidden = !state.hidden; save(); renderAll(); });
-document.querySelectorAll('[data-desp-view]').forEach(b => b.addEventListener('click', () => { state.viewDesp = b.dataset.despView; save(); renderKPIs(); renderReports(); }));
+document.querySelectorAll('[data-desp-view]').forEach(b => b.addEventListener('click', () => { state.viewDesp = b.dataset.despView; save(); renderKPIs(); renderReports(); renderOrcamento(); icons(); }));
 $('#resetBtn').addEventListener('click', () => {
   if (connected() && !confirm('Isso vai substituir os dados da sua planilha pelos dados de exemplo. Continuar?')) return;
   state = seed(); activeFilter = 'all'; activeForma = 'all'; commit(); toast('Dados de exemplo restaurados');
@@ -2680,6 +3034,7 @@ async function api(action, data, c = cfg) {
 }
 const payload = () => ({
   accounts: state.accounts, categories: state.categories, groups: state.groups, cards: state.cards, goals: state.goals, bills: state.bills,
+  budgets: state.budgets, budgetTotals: state.budgetTotals,
   tx: state.tx.map(t => t.tipo === 'cartao' ? { ...t, fatura: txFatura(t) } : t),
   faturas: state.cards.flatMap(c => cardFaturas(c).filter(f => f.status !== 'vazia').map(f => ({
     cartaoId: c.id, banco: c.banco, ciclo: f.C, inicio: iso(f.inicio), fechamento: iso(f.fecha), vencimento: iso(f.vence), total: f.total, pago: f.pago
@@ -2693,7 +3048,7 @@ async function pushNow() {
 }
 
 // A planilha é a fonte principal: contas e categorias vêm dela (se não existirem, normalize() recria a partir dos dados)
-const fromSheet = data => ({ ...state, ...data, accounts: data.accounts, categories: data.categories, groups: data.groups, hidden: state.hidden, viewDesp: state.viewDesp });
+const fromSheet = data => ({ ...state, ...data, accounts: data.accounts, categories: data.categories, groups: data.groups, budgets: data.budgets, budgetTotals: data.budgetTotals, hidden: state.hidden, viewDesp: state.viewDesp, ui: state.ui });
 
 async function pullFromSheet(primeiraConexao = false) {
   if (!connected()) { setSync('local'); openSettings(); return; }
@@ -2787,7 +3142,7 @@ function toast(msg, err = false) {
 }
 
 /* ---------- Navegação ativa ---------- */
-const sections = ['dashboard', 'bancos', 'cartoes', 'alvos', 'contas', 'lancamentos', 'extrato', 'relatorios'];
+const sections = ['dashboard', 'lancamentos', 'extrato', 'contas', 'cartoes', 'alvos', 'bancos', 'orcamento', 'relatorios'];
 const navObserver = new IntersectionObserver(entries => {
   entries.forEach(en => {
     if (!en.isIntersecting) return;

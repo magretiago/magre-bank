@@ -12,7 +12,7 @@ Sem planilha conectada, tudo funciona em **modo local** (dados salvos no navegad
 2. Vá em **Extensões → Apps Script**.
 3. Apague o conteúdo do editor e cole o arquivo [`apps-script/Code.gs`](apps-script/Code.gs).
 4. Na linha `const CHAVE = '...'`, troque pela sua senha secreta.
-5. No topo do editor, escolha a função **`configurar`** e clique em **Executar**. Autorize o acesso quando pedir. As abas `Lancamentos`, `ContasBancarias`, `Cartoes`, `Faturas`, `Alvos`, `Contas`, `Categorias`, `Grupos` e `Config` serão criadas, e o lembrete diário por e-mail (8h) é ativado.
+5. No topo do editor, escolha a função **`configurar`** e clique em **Executar**. Autorize o acesso quando pedir. As abas `Lancamentos`, `ContasBancarias`, `Cartoes`, `Faturas`, `Alvos`, `Contas`, `Categorias`, `Grupos`, `Orcamentos` e `Config` serão criadas, e o lembrete diário por e-mail (8h) é ativado.
 6. Clique em **Implantar → Nova implantação**:
    - Tipo: **App da Web**
    - Executar como: **Eu**
@@ -42,6 +42,15 @@ Na primeira conexão, se a planilha estiver vazia, o site envia os dados atuais 
 - **Forma de pagamento:** receitas e despesas registram como o dinheiro entrou ou saiu (Pix, débito, dinheiro, boleto, transferência…). O extrato mostra, por exemplo, "Itaú · Pix", e dá para filtrar por conta e por forma.
 - **Transferência:** move dinheiro entre suas contas (um saque para a carteira, um Pix entre contas suas) sem contar como receita nem despesa.
 - **Categorias:** no menu **Categorias** (ou na engrenagem ao lado do campo Categoria) você cria, renomeia e remove categorias de cada tipo. Ao renomear, os lançamentos antigos são atualizados.
+
+## Orçamento do mês
+
+- Na seção **Orçamento**, defina quanto quer gastar por **categoria** ou por **grupo** de categorias. Cada orçamento pode valer **só para um mês**, **todo mês até uma data** ou **todo mês, sem data final**.
+- No mesmo mês, para o mesmo item, vale o orçamento mais específico (ex.: Mercado R$ 800 todo mês e R$ 1.000 só em dezembro → dezembro usa R$ 1.000).
+- O orçamento de um grupo já inclui as categorias dele (uma categoria orçada dentro de um grupo orçado aparece dentro dele, sem somar duas vezes).
+- O total do mês é a soma automática dos orçamentos; o lápis permite ajustar o total só daquele mês.
+- Editar ou excluir um orçamento que começou em mês anterior vale a partir do mês que você está vendo; os meses anteriores ficam como estavam.
+- No Dashboard, os cards **Orçamento do Mês** e **Orçamento Consumido** acompanham o mês atual (verde até 80%, laranja até 100%, vermelho acima).
 
 ## Relatórios e grupos de categorias
 

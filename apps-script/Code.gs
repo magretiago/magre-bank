@@ -1,6 +1,6 @@
 /**
  * MAGRE BANK · API do Google Planilhas + lembretes de contas por e-mail
- * Versão 5 · contas bancárias, transferências, categorias e grupos, faturas, parcelas e cobrança automática
+ * Versão 6 · contas bancárias, transferências, categorias e grupos, faturas, parcelas, cobrança automática e orçamentos
  * ------------------------------------------------------------
  * Cole este arquivo em: Planilha → Extensões → Apps Script.
  * 1. Troque a CHAVE abaixo por uma senha só sua.
@@ -18,7 +18,7 @@
 
 const CHAVE = 'troque-por-uma-senha-forte';
 const HORA_LEMBRETE = 8;
-const VERSAO = 5;
+const VERSAO = 6;
 
 // Colunas novas sempre entram no FINAL, para os dados antigos continuarem alinhados.
 const ABAS = {
@@ -30,6 +30,7 @@ const ABAS = {
   contas:      { nome: 'Contas',          cab: ['id', 'nome', 'dia_vencimento', 'valor', 'categoria', 'pago_ate', 'proximo_vencimento', 'situacao', 'cobranca', 'meio', 'meio_nome'] },
   categorias:  { nome: 'Categorias',      cab: ['tipo', 'nome'] },
   grupos:      { nome: 'Grupos',          cab: ['grupo_id', 'grupo', 'categoria'] },
+  orcamentos:  { nome: 'Orcamentos',      cab: ['id', 'alvo', 'referencia', 'nome', 'valor', 'inicio', 'fim'] },
   config:      { nome: 'Config',          cab: ['chave', 'valor'] }
 };
 
@@ -89,6 +90,7 @@ function aba(chave) {
     sh.setFrozenRows(1);
     if (chave === 'contas') sh.getRange('F:F').setNumberFormat('@');
     if (chave === 'faturas') sh.getRange('C:C').setNumberFormat('@');
+    if (chave === 'orcamentos') { sh.getRange('C:C').setNumberFormat('@'); sh.getRange('F:G').setNumberFormat('@'); }
   } else {
     // aba de uma versão anterior: acrescenta as colunas novas ao cabeçalho
     const atual = sh.getRange(1, 1, 1, def.cab.length).getValues()[0];
@@ -134,7 +136,16 @@ function lerTudo() {
     if (!g) { g = porId[id] = { id, nome: String(r.grupo), cats: [] }; groups.push(g); }
     if (r.categoria !== '') g.cats.push(String(r.categoria));
   });
+  // orçamentos: alvo 'cat' (referencia = categoria) ou 'grupo' (referencia = id do grupo);
+  // alvo 'total' guarda o ajuste manual do total de um mês (referencia = mês AAAA-MM)
+  const budgets = [], budgetTotals = {};
+  linhas('orcamentos').forEach(r => {
+    if (String(r.alvo) === 'total') { budgetTotals[dataTexto(r.referencia, 'yyyy-MM')] = Number(r.valor); return; }
+    budgets.push({ id: String(r.id), alvo: String(r.alvo), ref: String(r.referencia), valor: Number(r.valor),
+      ini: dataTexto(r.inicio, 'yyyy-MM'), fim: dataTexto(r.fim, 'yyyy-MM') });
+  });
   return {
+    budgets, budgetTotals,
     groups: String(cfg.gruposIniciados) === 'sim' ? groups : undefined,   // undefined → o site cria os grupos sugeridos
     saldoInicial: Number(cfg.saldoInicial) || 0,        // usado só na migração da versão 1
     diasAviso: Number(cfg.diasAviso) || 3,
@@ -229,6 +240,12 @@ function gravarTudo(d) {
     const rows = [];
     Object.keys(d.categories).forEach(k => (d.categories[k] || []).forEach(n => rows.push([k, n])));
     substituir('categorias', rows);
+  }
+  if (Array.isArray(d.budgets)) {
+    const nomeGrupo = Object.fromEntries((d.groups || []).map(g => [g.id, g.nome]));
+    const rows = d.budgets.map(o => [o.id, o.alvo, o.ref, o.alvo === 'grupo' ? (nomeGrupo[o.ref] || '') : o.ref, o.valor, o.ini, o.fim || '']);
+    Object.keys(d.budgetTotals || {}).forEach(m => rows.push(['total-' + m, 'total', m, 'Total do mês (ajuste manual)', d.budgetTotals[m], m, m]));
+    substituir('orcamentos', rows);
   }
   if (Array.isArray(d.groups)) {
     const rows = [];
