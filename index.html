@@ -86,6 +86,12 @@
     .input::placeholder { color: #6b6b6b; }
     select.input { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23FF8C00' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; padding-right: 2.5rem; }
     .input.w-auto { width: auto; }
+    .input.is-empty { color: #6b6b6b; }
+    select.input option, select.input optgroup { color: #F5F5F5; background: #1C1C1C; }
+    select.input optgroup { color: #9A9A9A; font-style: normal; }
+    .input.erro { border-color: #FF5C5C; box-shadow: 0 0 0 3px rgba(255,92,92,.18); }
+    .chev { transition: transform .25s; display: inline-flex; }
+    .open .chev { transform: rotate(180deg); }
     .input.pl-11 { padding-left: 2.75rem; }
     select.input-sm { padding: .55rem 2.2rem .55rem .9rem; font-size: .75rem; border-radius: 999px; font-weight: 600; background-position: right .8rem center; }
     input[type=date].input::-webkit-calendar-picker-indicator { filter: invert(.6) sepia(1) saturate(5) hue-rotate(-10deg); cursor: pointer; }
@@ -325,7 +331,10 @@
             <h2 class="text-lg font-bold flex items-center gap-2"><i data-lucide="bell-ring" class="w-5 h-5 text-magre-orange"></i>Contas a Pagar</h2>
             <p class="text-xs text-magre-muted mt-1">Boletos, assinaturas, débitos automáticos e faturas. Tudo o que é pago vai direto para o extrato.</p>
           </div>
-          <button id="billNewBtn" class="grad-orange text-black text-xs font-bold px-4 py-2.5 rounded-xl flex items-center gap-2 shadow-glow hover:brightness-110 transition"><i data-lucide="plus" class="w-4 h-4"></i>Nova conta</button>
+          <div class="flex items-center gap-2">
+            <button type="button" data-collapse="contas" class="text-xs font-bold px-4 py-2.5 rounded-xl border border-white/10 text-magre-light hover:border-white/25 transition flex items-center gap-2"><span data-collapse-label>Ver contas</span><span class="chev"><i data-lucide="chevron-down" class="w-4 h-4"></i></span></button>
+            <button id="billNewBtn" class="grad-orange text-black text-xs font-bold px-4 py-2.5 rounded-xl flex items-center gap-2 shadow-glow hover:brightness-110 transition"><i data-lucide="plus" class="w-4 h-4"></i>Nova conta</button>
+          </div>
         </div>
 
         <div id="recSummary" class="mt-5 grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
@@ -357,8 +366,10 @@
           </label>
         </form>
 
-        <div id="billsGrid" class="mt-6 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4"></div>
-        <div id="billsEmpty" class="hidden py-10 text-center text-magre-muted text-sm"><i data-lucide="calendar-check" class="w-8 h-8 mx-auto mb-3 opacity-60"></i>Nenhuma conta cadastrada ainda.</div>
+        <div id="contasBody" class="hidden">
+          <div id="billsGrid" class="mt-6 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+          <div id="billsEmpty" class="hidden py-10 text-center text-magre-muted text-sm"><i data-lucide="calendar-check" class="w-8 h-8 mx-auto mb-3 opacity-60"></i>Nenhuma conta cadastrada ainda.</div>
+        </div>
       </section>
 
       <!-- ===================== SEÇÃO 3 · FORMULÁRIO ===================== -->
@@ -418,18 +429,29 @@
 
       <!-- ===================== SEÇÃO 4 · EXTRATO ===================== -->
       <section id="extrato" class="scroll-mt-32 panel rounded-3xl p-5 sm:p-7">
-        <div class="flex flex-col gap-4">
-          <div class="flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <h2 class="text-lg font-bold flex items-center gap-2"><i data-lucide="receipt-text" class="w-5 h-5 text-magre-orange"></i>Últimas Movimentações</h2>
-              <p class="text-xs text-magre-muted mt-1"><span id="txCount">0</span> lançamentos · <span id="filterLabel">Todas as origens</span></p>
-            </div>
-            <div class="flex gap-2 flex-wrap">
-              <select id="faturaFilter" class="hidden input input-sm w-auto" title="Filtrar por fatura"></select>
-              <select id="formaFilter" class="input input-sm w-auto" title="Filtrar por forma de pagamento"></select>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="min-w-0">
+            <h2 class="text-lg font-bold flex items-center gap-2"><i data-lucide="receipt-text" class="w-5 h-5 text-magre-orange"></i>Últimas Movimentações</h2>
+            <p class="text-xs text-magre-muted mt-1"><span id="txCount">0</span> lançamentos · <span id="filterLabel">sem filtros</span></p>
+          </div>
+          <button type="button" data-collapse="extrato" class="text-xs font-bold px-4 py-2.5 rounded-xl border border-white/10 text-magre-light hover:border-white/25 transition flex items-center gap-2"><span data-collapse-label>Ver lançamentos</span><span class="chev"><i data-lucide="chevron-down" class="w-4 h-4"></i></span></button>
+        </div>
+
+        <div id="extratoBody" class="hidden">
+        <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
+          <div class="lg:col-span-4"><label class="label" for="origemFilter">Origem</label><select id="origemFilter" class="input py-2.5 text-sm"></select></div>
+          <div class="lg:col-span-4"><label class="label" for="catFilter">Categoria</label><select id="catFilter" class="input py-2.5 text-sm"></select></div>
+          <div class="lg:col-span-4"><label class="label" for="formaFilter">Forma</label><select id="formaFilter" class="input py-2.5 text-sm"></select></div>
+          <div class="sm:col-span-2 lg:col-span-6">
+            <label class="label" for="dIni">Período</label>
+            <div class="flex items-center gap-2">
+              <input type="date" id="dIni" class="input py-2.5 text-sm min-w-0" title="De" />
+              <span class="text-xs text-magre-muted">a</span>
+              <input type="date" id="dFim" class="input py-2.5 text-sm min-w-0" title="Até" />
             </div>
           </div>
-          <div class="flex gap-2 overflow-x-auto scrollbar-none pb-1" id="filters"></div>
+          <div id="faturaWrap" class="hidden sm:col-span-2 lg:col-span-6"><label class="label" for="faturaFilter">Fatura</label><select id="faturaFilter" class="input py-2.5 text-sm"></select></div>
+          <div id="txClearWrap" class="hidden sm:col-span-2 lg:col-span-12"><button type="button" id="txClearFilters" class="text-xs font-semibold text-magre-orange flex items-center gap-1.5"><i data-lucide="x" class="w-3.5 h-3.5"></i>Limpar filtros</button></div>
         </div>
 
         <div class="hidden md:block mt-6 overflow-x-auto">
@@ -451,6 +473,7 @@
 
         <div id="txEmpty" class="hidden py-12 text-center text-magre-muted text-sm">
           <i data-lucide="inbox" class="w-8 h-8 mx-auto mb-3 opacity-60"></i>Nenhuma movimentação para este filtro.
+        </div>
         </div>
       </section>
 
@@ -829,7 +852,7 @@ function normalize(s) {
 let state;
 try { state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || seed(); } catch (e) { state = seed(); }
 normalize(state);
-let activeFilter = 'all', activeForma = 'all', activeFatura = 'all';
+let activeFilter = 'all', activeForma = 'all', activeFatura = 'all', activeCat = 'all', dIni = '', dFim = '';
 
 const save = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} };
 const $ = s => document.querySelector(s);
@@ -1602,34 +1625,54 @@ function filteredTx() {
     if (activeFatura !== 'all') list = list.filter(t => (t.tipo === 'cartao' ? txFatura(t) : t.ref) === activeFatura);
   }
   if (activeForma !== 'all') list = list.filter(t => activeForma === 'Crédito' ? t.tipo === 'cartao' : t.forma === activeForma);
+  if (activeCat !== 'all') list = list.filter(t => t.cat === activeCat);
+  if (dIni) list = list.filter(t => t.data >= dIni);
+  if (dFim) list = list.filter(t => t.data <= dFim);
   return list;
 }
 
 function renderFilters() {
-  const opts = [
-    ...TYPE_FILTERS.map(([id, label]) => ({ id, label })),
-    ...state.accounts.map(a => ({ id: a.id, label: a.nome, icon: ACC_TYPES[a.tipo]?.icon })),
-    ...state.cards.map(c => ({ id: c.id, label: 'Cartão ' + c.banco, icon: 'credit-card' }))
-  ];
-  if (!opts.some(o => o.id === activeFilter)) activeFilter = 'all';
-  $('#filters').innerHTML = opts.map(o => `<button data-f="${o.id}" class="shrink-0 flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-full transition ${activeFilter === o.id ? 'grad-orange text-black' : 'bg-white/5 text-magre-muted hover:text-magre-light'}">${o.icon ? `<i data-lucide="${o.icon}" class="w-3.5 h-3.5"></i>` : ''}${escapeHtml(o.label)}</button>`).join('');
-  $('#filters').querySelectorAll('[data-f]').forEach(b => b.addEventListener('click', () => setFilter(b.dataset.f)));
+  const ids = [...TYPE_FILTERS.map(x => x[0]), ...state.accounts.map(a => a.id), ...state.cards.map(c => c.id)];
+  if (!ids.includes(activeFilter)) activeFilter = 'all';
+  const opt = (v, l, sel) => `<option value="${escapeHtml(v)}"${v === sel ? ' selected' : ''}>${escapeHtml(l)}</option>`;
+  const grupo = (label, html) => html ? `<optgroup label="${label}">${html}</optgroup>` : '';
+  $('#origemFilter').innerHTML = opt('all', 'Todas as origens', activeFilter)
+    + grupo('Tipo de lançamento', TYPE_FILTERS.filter(([k]) => k !== 'all').map(([k, l]) => opt(k, l, activeFilter)).join(''))
+    + grupo('Contas bancárias', state.accounts.map(a => opt(a.id, a.nome, activeFilter)).join(''))
+    + grupo('Cartões de crédito', state.cards.map(c => opt(c.id, 'Cartão ' + c.banco, activeFilter)).join(''));
+  const cats = [...new Set(state.tx.map(t => t.cat).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  if (activeCat !== 'all' && !cats.includes(activeCat)) activeCat = 'all';
+  $('#catFilter').innerHTML = opt('all', 'Todas as categorias', activeCat) + grupo('Categorias', cats.map(c => opt(c, c, activeCat)).join(''));
   const usadas = new Set(state.tx.map(t => t.tipo === 'cartao' ? 'Crédito' : t.forma).filter(Boolean));
-  const formas = [...ALL_FORMAS, 'Crédito'].filter(f => usadas.has(f) || f === activeForma);
-  $('#formaFilter').innerHTML = `<option value="all">Todas as formas</option>` + formas.map(f => `<option${f === activeForma ? ' selected' : ''}>${f}</option>`).join('');
+  const formas = ['Crédito', 'Pix', ...ALL_FORMAS].filter((f, i, arr) => arr.indexOf(f) === i && (usadas.has(f) || f === activeForma));
+  $('#formaFilter').innerHTML = opt('all', 'Todas as formas', activeForma) + grupo('Formas de pagamento', formas.map(f => opt(f, f, activeForma)).join(''));
+  $('#dIni').value = dIni; $('#dFim').value = dFim;
+
   const card = cardById(activeFilter);
-  $('#faturaFilter').classList.toggle('hidden', !card);
+  $('#faturaWrap').classList.toggle('hidden', !card);
   if (card) {
     const rot = { aberta: 'aberta', fechada: 'a pagar', atrasada: 'atrasada', paga: 'paga', futura: 'futura' };
-    const todas = cardFaturas(card).filter(x => x.status !== 'vazia');
     const ordem = { aberta: 0, atrasada: 1, fechada: 1, paga: 2, futura: 3 };
-    const fats = todas.sort((x, y) => ordem[x.status] - ordem[y.status] || (x.status === 'futura' ? x.C.localeCompare(y.C) : y.C.localeCompare(x.C)));
-    $('#faturaFilter').innerHTML = `<option value="all">Todas as faturas</option>` + fats.map(x => `<option value="${x.C}"${x.C === activeFatura ? ' selected' : ''}>Fatura ${fmtMes(x.C)} · ${rot[x.status]} · ${brl(x.total)}</option>`).join('');
+    const fats = cardFaturas(card).filter(x => x.status !== 'vazia').sort((x, y) => ordem[x.status] - ordem[y.status] || (x.status === 'futura' ? x.C.localeCompare(y.C) : y.C.localeCompare(x.C)));
+    $('#faturaFilter').innerHTML = opt('all', 'Todas as faturas', activeFatura) + fats.map(x => opt(x.C, `Fatura ${fmtMes(x.C)} · ${rot[x.status]} · ${brl(x.total)}`, activeFatura)).join('');
   }
-  const cur = opts.find(o => o.id === activeFilter);
-  $('#filterLabel').textContent = (activeFilter === 'all' ? 'Todas as origens' : 'Filtro: ' + cur.label) + (activeForma !== 'all' ? ` · ${activeForma}` : '');
+
+  const partes = [];
+  if (activeFilter !== 'all') partes.push($('#origemFilter').selectedOptions[0]?.textContent || '');
+  if (card && activeFatura !== 'all') partes.push('fatura ' + fmtMes(activeFatura));
+  if (activeCat !== 'all') partes.push(activeCat);
+  if (activeForma !== 'all') partes.push(activeForma);
+  if (dIni || dFim) partes.push(dIni && dFim ? `${fmtDate(dIni)} a ${fmtDate(dFim)}` : dIni ? `desde ${fmtDate(dIni)}` : `até ${fmtDate(dFim)}`);
+  $('#filterLabel').textContent = partes.length ? partes.join(' · ') : 'sem filtros';
+  $('#txClearWrap').classList.toggle('hidden', !partes.length);
 }
-$('#formaFilter').addEventListener('change', e => { activeForma = e.target.value; renderFilters(); renderTx(); icons(); });
+const refreshExtrato = () => { renderFilters(); renderTx(); icons(); };
+$('#formaFilter').addEventListener('change', e => { activeForma = e.target.value; refreshExtrato(); });
+$('#origemFilter').addEventListener('change', e => setFilter(e.target.value));
+$('#catFilter').addEventListener('change', e => { activeCat = e.target.value; refreshExtrato(); });
+$('#dIni').addEventListener('change', e => { dIni = e.target.value; if (dIni && dFim && dIni > dFim) dFim = dIni; refreshExtrato(); });
+$('#dFim').addEventListener('change', e => { dFim = e.target.value; if (dIni && dFim && dFim < dIni) dIni = dFim; refreshExtrato(); });
+$('#txClearFilters').addEventListener('click', () => { activeForma = 'all'; activeCat = 'all'; activeFatura = 'all'; dIni = ''; dFim = ''; setFilter('all'); });
 $('#faturaFilter').addEventListener('change', e => { activeFatura = e.target.value; renderFilters(); renderTx(); icons(); });
 
 function renderTx() {
@@ -1687,6 +1730,12 @@ function defaultForma(tipo, accId, destId) {
   return FORMAS[tipo] ? FORMAS[tipo][0] : '';
 }
 
+const PH = '<option value="" disabled>Escolha uma opção</option>';
+const TX_SELECTS = ['#fCat', '#fOrigem', '#fExtra', '#fForma'];
+function markEmpty(sel) { sel.classList.toggle('is-empty', !sel.value); if (sel.value) sel.classList.remove('erro'); }
+function keepOrBlank(sel, prev) { sel.value = prev && [...sel.options].some(o => o.value === prev && !o.disabled) ? prev : ''; markEmpty(sel); }
+function resetTxSelects() { TX_SELECTS.forEach(id => { $(id).value = ''; $(id).classList.remove('erro'); markEmpty($(id)); }); $('#fParc').value = '1'; }
+
 function updateFormDynamic() {
   const tipo = tipoAtual();
   const prevCat = $('#fCat').value, prevOrig = $('#fOrigem').value, prevExtra = $('#fExtra').value, prevForma = $('#fForma').value;
@@ -1699,36 +1748,38 @@ function updateFormDynamic() {
 
   if (tipo !== 'transferencia') {
     const cats = state.categories[tipo] || [];
-    $('#fCat').innerHTML = optList(cats, cats.includes(prevCat) ? prevCat : cats[0]);
+    $('#fCat').innerHTML = PH + optList(cats);
+    keepOrBlank($('#fCat'), prevCat);
     $('#fCatGear').dataset.openCats = tipo;
   }
 
   if (tipo === 'receita' || tipo === 'despesa') {
     $('#fOrigemLabel').textContent = tipo === 'receita' ? 'Recebido em' : 'Pago com';
-    origem.innerHTML = accOptions();
+    origem.innerHTML = PH + accOptions();
   } else if (tipo === 'cartao') {
     $('#fOrigemLabel').textContent = 'Qual cartão?';
-    origem.innerHTML = state.cards.map(c => `<option value="${c.id}">Cartão ${escapeHtml(c.banco)} · disp. ${brl(Math.max(0, c.limite - usedOf(c.id)))}</option>`).join('') || '<option value="">Cadastre um cartão</option>';
+    origem.innerHTML = state.cards.length ? PH + state.cards.map(c => `<option value="${c.id}">Cartão ${escapeHtml(c.banco)} · disp. ${brl(Math.max(0, c.limite - usedOf(c.id)))}</option>`).join('') : '<option value="">Cadastre um cartão primeiro</option>';
   } else if (tipo === 'aporte') {
     $('#fOrigemLabel').textContent = 'Qual alvo?';
-    origem.innerHTML = state.goals.map(g => `<option value="${g.id}">${escapeHtml(g.nome)}</option>`).join('') || '<option value="">Crie um alvo</option>';
+    origem.innerHTML = state.goals.length ? PH + state.goals.map(g => `<option value="${g.id}">${escapeHtml(g.nome)}</option>`).join('') : '<option value="">Crie um alvo primeiro</option>';
     $('#fExtraLabel').textContent = 'Sai de';
-    extra.innerHTML = accOptions();
+    extra.innerHTML = PH + accOptions();
   } else {
     $('#fOrigemLabel').textContent = 'De';
-    origem.innerHTML = accOptions();
+    origem.innerHTML = PH + accOptions();
   }
-  if ([...origem.options].some(o => o.value === prevOrig)) origem.value = prevOrig;
+  keepOrBlank(origem, prevOrig);
 
   if (tipo === 'transferencia') {
     $('#fExtraLabel').textContent = 'Para';
-    extra.innerHTML = accOptions(origem.value) || '<option value="">Cadastre outra conta</option>';
+    const outras = accOptions(origem.value);
+    extra.innerHTML = outras ? PH + outras : '<option value="">Cadastre outra conta</option>';
   }
-  if ([...extra.options].some(o => o.value === prevExtra)) extra.value = prevExtra;
+  keepOrBlank(extra, prevExtra);
 
   if (FORMAS[tipo]) {
-    $('#fForma').innerHTML = optList(FORMAS[tipo]);
-    $('#fForma').value = FORMAS[tipo].includes(prevForma) && $('#fForma').dataset.touched ? prevForma : defaultForma(tipo, origem.value, extra.value);
+    $('#fForma').innerHTML = PH + optList(FORMAS[tipo]);
+    keepOrBlank($('#fForma'), prevForma);
   }
   updatePreview();
 }
@@ -1755,7 +1806,7 @@ function updatePreview() {
     if (g && accById(x)) html = `<i data-lucide="target" class="w-4 h-4 text-magre-orange"></i>"${escapeHtml(g.nome)}" vai para <b class="text-magre-light">${Math.min(100, ((g.guardado - editGoalCredit(g.id) + v) / g.alvo) * 100).toFixed(1).replace('.', ',')}%</b> · saldo de ${escapeHtml(accName(x))}: ${after(x, -v)}`;
   } else if (tipo === 'transferencia') {
     if (accById(o) && accById(x)) html = `<i data-lucide="arrow-left-right" class="w-4 h-4 text-magre-blue"></i>${escapeHtml(accName(o))} fica com ${after(o, -v)} · ${escapeHtml(accName(x))} fica com ${after(x, v)}`;
-    else html = `<i data-lucide="info" class="w-4 h-4 text-magre-orange"></i>Cadastre pelo menos duas contas bancárias para transferir.`;
+    else if (state.accounts.length < 2) html = `<i data-lucide="info" class="w-4 h-4 text-magre-orange"></i>Cadastre pelo menos duas contas bancárias para transferir.`;
   } else if (accById(o)) {
     html = `<i data-lucide="${accIcon(o)}" class="w-4 h-4 text-magre-orange"></i>${tipo === 'receita' ? 'Entra em' : 'Sai de'} ${escapeHtml(accName(o))} · saldo após: ${after(o, tipo === 'receita' ? v : -v)}`;
   }
@@ -1763,22 +1814,19 @@ function updatePreview() {
   icons();
 }
 
-document.querySelectorAll('input[name=tipo]').forEach(r => r.addEventListener('change', () => { delete $('#fForma').dataset.touched; updateFormDynamic(); }));
+document.querySelectorAll('input[name=tipo]').forEach(r => r.addEventListener('change', () => { updateFormDynamic(); resetTxSelects(); updatePreview(); }));
 $('#fOrigem').addEventListener('change', () => {
-  const tipo = tipoAtual();
-  if (tipo === 'transferencia') {
-    const keep = $('#fExtra').value;
-    $('#fExtra').innerHTML = accOptions($('#fOrigem').value) || '<option value="">Cadastre outra conta</option>';
-    if ([...$('#fExtra').options].some(o => o.value === keep)) $('#fExtra').value = keep;
+  if (tipoAtual() === 'transferencia') {
+    const keep = $('#fExtra').value, outras = accOptions($('#fOrigem').value);
+    $('#fExtra').innerHTML = outras ? PH + outras : '<option value="">Cadastre outra conta</option>';
+    keepOrBlank($('#fExtra'), keep);
   }
-  if (FORMAS[tipo] && !$('#fForma').dataset.touched) $('#fForma').value = defaultForma(tipo, $('#fOrigem').value, $('#fExtra').value);
+  markEmpty($('#fOrigem'));
   updatePreview();
 });
-$('#fExtra').addEventListener('change', () => {
-  if (tipoAtual() === 'transferencia' && !$('#fForma').dataset.touched) $('#fForma').value = defaultForma('transferencia', $('#fOrigem').value, $('#fExtra').value);
-  updatePreview();
-});
-$('#fForma').addEventListener('change', () => { $('#fForma').dataset.touched = '1'; });
+$('#fExtra').addEventListener('change', () => { markEmpty($('#fExtra')); updatePreview(); });
+$('#fForma').addEventListener('change', () => markEmpty($('#fForma')));
+$('#fCat').addEventListener('change', () => markEmpty($('#fCat')));
 $('#fValor').addEventListener('input', updatePreview);
 $('#fData').addEventListener('change', updatePreview);
 $('#fParc').innerHTML = Array.from({ length: 24 }, (_, i) => `<option value="${i + 1}">${i === 0 ? 'À vista (1x)' : `${i + 1}x`}</option>`).join('');
@@ -1788,6 +1836,15 @@ $('#fData').value = iso(today);
 $('#txForm').addEventListener('submit', e => {
   e.preventDefault();
   const tipo = tipoAtual();
+  // nenhuma lista suspensa visível pode ficar em "Escolha uma opção"
+  const obrig = [['#wrapCat', '#fCat', 'Categoria'], ['#wrapOrigem', '#fOrigem', $('#fOrigemLabel').textContent],
+    ['#wrapExtra', '#fExtra', $('#fExtraLabel').textContent], ['#wrapForma', '#fForma', 'Forma de pagamento']];
+  const faltam = obrig.filter(([w, sel]) => !$(w).classList.contains('hidden') && !$(sel).value);
+  if (faltam.length) {
+    faltam.forEach(([, sel]) => $(sel).classList.add('erro'));
+    $(faltam[0][1]).focus();
+    return toast(`Escolha uma opção em: ${faltam.map(x => x[2]).join(', ')}`, true);
+  }
   const origem = $('#fOrigem').value, extra = $('#fExtra').value;
   const valor = parseFloat($('#fValor').value);
   if (!valor || valor <= 0) return toast('Informe um valor válido', true);
@@ -1814,7 +1871,8 @@ $('#txForm').addEventListener('submit', e => {
     transferencia: `Transferência ${accName(origem)} → ${accName(extra)}`
   };
   toast(`${labels[tipo]} · ${brl(valor)}`);
-  $('#fDesc').value = ''; $('#fValor').value = ''; $('#fData').value = iso(today); $('#fParc').value = '1';
+  $('#fDesc').value = ''; $('#fValor').value = ''; $('#fData').value = iso(today);
+  resetTxSelects();
   updatePreview();
 });
 
@@ -1835,6 +1893,7 @@ const editGoalCredit = id => editOld().filter(t => t.tipo === 'aporte' && t.orig
 function ensureOption(sel, value, label) {
   if (value && ![...sel.options].some(o => o.value === value)) sel.insertAdjacentHTML('beforeend', `<option value="${escapeHtml(value)}">${escapeHtml(label || value)}</option>`);
   sel.value = value;
+  markEmpty(sel);
 }
 function lockTypes(permitidos) {
   document.querySelectorAll('input[name=tipo]').forEach(r => {
@@ -1882,8 +1941,8 @@ function cancelTxEdit(silencioso) {
   $('#txEditBar').classList.add('hidden');
   $('#txSubmitText').textContent = 'Registrar lançamento';
   delete $('#fForma').dataset.touched;
-  $('#fDesc').value = ''; $('#fValor').value = ''; $('#fData').value = iso(today); $('#fParc').value = '1';
-  updateFormDynamic();
+  $('#fDesc').value = ''; $('#fValor').value = ''; $('#fData').value = iso(today);
+  updateFormDynamic(); resetTxSelects(); updatePreview();
   if (!silencioso) toast('Edição cancelada');
 }
 $('#txEditCancel').addEventListener('click', () => cancelTxEdit());
@@ -1918,9 +1977,11 @@ function saveTxEdit(t, nParc) {
   $('#txEditBar').classList.add('hidden');
   $('#txSubmitText').textContent = 'Registrar lançamento';
   delete $('#fForma').dataset.touched;
-  $('#fDesc').value = ''; $('#fValor').value = ''; $('#fData').value = iso(today); $('#fParc').value = '1';
+  $('#fDesc').value = ''; $('#fValor').value = ''; $('#fData').value = iso(today);
+  resetTxSelects();
   commit();
   toast(removidoPar ? 'Lançamento convertido em transferência e a outra ponta foi removida' : 'Lançamento atualizado');
+  openSection('extrato');
   $('#extrato').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
@@ -2413,12 +2474,37 @@ function removeTx(id) {
   commit();
   toast(msg);
 }
-function setFilter(f) { if (f !== activeFilter) activeFatura = 'all'; activeFilter = f; renderAccounts(); renderCards(); renderFilters(); renderTx(); icons(); }
+/* listas recolhíveis: começam fechadas; a escolha fica guardada neste navegador */
+const COLLAPSE = { contas: '#contasBody', extrato: '#extratoBody' };
+function applyCollapse() {
+  if (!state.ui) state.ui = {};
+  Object.entries(COLLAPSE).forEach(([k, body]) => {
+    const open = !!state.ui[k];
+    $(body).classList.toggle('hidden', !open);
+    const btn = document.querySelector(`[data-collapse="${k}"]`);
+    btn.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open);
+    const n = k === 'contas' ? state.bills.length + faturasAPagar().length : state.tx.length;
+    btn.querySelector('[data-collapse-label]').textContent = open ? 'Ocultar'
+      : k === 'contas' ? `Ver ${n} ${n === 1 ? 'conta' : 'contas'}` : `Ver ${n} ${n === 1 ? 'lançamento' : 'lançamentos'}`;
+  });
+}
+function openSection(k, aberto = true) {
+  if (!COLLAPSE[k]) return;
+  if (!state.ui) state.ui = {};
+  if (!!state.ui[k] === aberto) return;
+  state.ui[k] = aberto; save(); applyCollapse(); icons();
+}
+document.querySelectorAll('[data-collapse]').forEach(b => b.addEventListener('click', () => openSection(b.dataset.collapse, !(state.ui && state.ui[b.dataset.collapse]))));
+// links do menu, do sino e do alerta abrem a lista correspondente
+document.addEventListener('click', e => { const a = e.target.closest('a[href="#contas"], a[href="#extrato"]'); if (a) openSection(a.getAttribute('href').slice(1)); });
+
+function setFilter(f) { if (f !== activeFilter) activeFatura = 'all'; activeFilter = f; if (f !== 'all') openSection('extrato'); renderAccounts(); renderCards(); renderFilters(); renderTx(); icons(); }
 
 function commit() { const auto = autoLaunch(); save(); markDirty(true); renderAll(); schedulePush(); notifyAuto(auto, 3300); }
 
 function renderAll() {
-  renderKPIs(); renderAccounts(); renderCards(); renderGoals(); renderBills(); renderFilters(); renderTx(); renderReports();
+  renderKPIs(); renderAccounts(); renderCards(); renderGoals(); renderBills(); renderFilters(); renderTx(); renderReports(); applyCollapse();
   const bc = $('#billCat').value;
   $('#billCat').innerHTML = optList(state.categories.conta, state.categories.conta.includes(bc) ? bc : state.categories.conta[0]);
   updateBillForm();
