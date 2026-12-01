@@ -147,12 +147,19 @@
 </nav>
 
     <div class="mt-auto pt-6">
-      <div class="glass rounded-2xl p-5">
-        <div class="w-10 h-10 rounded-xl grad-orange flex items-center justify-center shadow-glow"><i data-lucide="sparkles" class="w-5 h-5 text-black"></i></div>
-        <p class="mt-4 text-sm font-semibold">Dica Magre</p>
-        <p class="text-xs text-magre-muted mt-1 leading-relaxed">Separe pelo menos 10% das receitas para seus alvos antes de gastar.</p>
-        <button id="resetBtn" class="mt-4 w-full text-xs font-semibold py-2.5 rounded-xl border border-white/10 hover:border-magre-orange hover:text-magre-orange transition flex items-center justify-center gap-2"><i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>Restaurar dados de exemplo</button>
-        <button data-wipe class="mt-2 w-full text-xs font-semibold py-2.5 rounded-xl border border-white/10 text-magre-muted hover:border-magre-red hover:text-magre-red transition flex items-center justify-center gap-2"><i data-lucide="eraser" class="w-3.5 h-3.5"></i>Começar do zero</button>
+      <div class="glass rounded-2xl p-5" id="dicaCard">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl grad-orange flex items-center justify-center shadow-glow shrink-0"><i data-lucide="sparkles" class="w-5 h-5 text-black"></i></div>
+          <div class="min-w-0">
+            <p class="text-sm font-semibold">Dica Magre</p>
+            <p class="text-[10px] uppercase tracking-wider text-magre-muted">Modelos de orçamento</p>
+          </div>
+        </div>
+        <div id="dicaBody" class="mt-4 min-h-[13rem] transition-opacity duration-300"></div>
+        <div class="mt-3 flex items-center justify-between">
+          <div id="dicaDots" class="flex gap-1.5"></div>
+          <button type="button" id="dicaNext" class="text-[11px] font-semibold text-magre-orange flex items-center gap-1" title="Próxima dica">Outra dica <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i></button>
+        </div>
       </div>
     </div>
   </aside>
@@ -732,7 +739,15 @@
       <div><label class="label" for="cfgUrl">URL do App da Web</label><input id="cfgUrl" class="input" type="url" placeholder="https://script.google.com/macros/s/.../exec" required /></div>
       <div><label class="label" for="cfgToken">Chave de acesso</label><input id="cfgToken" class="input" type="password" placeholder="A mesma CHAVE do Code.gs" required /></div>
       <p id="cfgMsg" class="text-xs min-h-[1rem]"></p>
-      <p class="text-[11px] text-magre-muted leading-relaxed">Planilha nova e vazia? Ela recebe os dados que estão na tela agora. Para começar limpo, antes clique em <button type="button" data-wipe class="text-magre-orange font-semibold underline underline-offset-2">Começar do zero</button>.</p>
+      <p class="text-[11px] text-magre-muted leading-relaxed">Planilha nova e vazia? Ela recebe os dados que estão na tela agora. Para começar limpo, antes use "Começar do zero", abaixo.</p>
+    </div>
+    <div class="mt-5 pt-5 border-t border-white/5">
+      <p class="label">Dados do site</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <button type="button" id="resetBtn" class="text-xs font-semibold py-2.5 rounded-xl border border-white/10 hover:border-magre-orange hover:text-magre-orange transition flex items-center justify-center gap-2"><i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>Restaurar dados de exemplo</button>
+        <button type="button" data-wipe class="text-xs font-semibold py-2.5 rounded-xl border border-white/10 text-magre-muted hover:border-magre-red hover:text-magre-red transition flex items-center justify-center gap-2"><i data-lucide="eraser" class="w-3.5 h-3.5"></i>Começar do zero</button>
+      </div>
+      <p class="mt-2 text-[11px] text-magre-muted">Com a planilha conectada, as duas opções também alteram a planilha (o site pede confirmação).</p>
     </div>
     <div class="mt-5 flex flex-col-reverse sm:flex-row gap-2.5 sm:justify-between">
       <button type="button" id="cfgDisconnect" class="text-xs font-semibold px-4 py-3 rounded-xl border border-white/10 text-magre-muted hover:text-magre-red hover:border-magre-red/40 transition">Desconectar</button>
@@ -2958,9 +2973,41 @@ $('#goalForm').addEventListener('submit', e => {
 
 $('#toggleEye').addEventListener('click', () => { state.hidden = !state.hidden; save(); renderAll(); });
 document.querySelectorAll('[data-desp-view]').forEach(b => b.addEventListener('click', () => { state.viewDesp = b.dataset.despView; save(); renderKPIs(); renderReports(); renderOrcamento(); icons(); }));
+/* ---------- Dica Magre: modelos de orçamento ---------- */
+const DICAS = [
+  { modelo: 'Regra 50-30-20', como: 'Destina 50% para gastos essenciais (moradia, mercado, contas), 30% para desejos pessoais e lazer e 20% para metas, reserva ou dívidas.', para: 'Quem busca equilíbrio sem precisar categorizar cada centavo.' },
+  { modelo: 'Orçamento Base Zero', como: 'Toda a renda do mês recebe um destino específico, até que Receitas − Saídas = R$ 0.', para: 'Quem precisa de controle rigoroso ou está saindo de dívidas.' },
+  { modelo: 'Previsto vs. Realizado', como: 'Compara o teto planejado no início do mês com o gasto real, destacando desvios e limites estourados.', para: 'Famílias com despesas variáveis que oscilam bastante.' }
+];
+let dicaAtual = Math.floor(Math.random() * DICAS.length), dicaTimer;
+function mostrarDica(i) {
+  dicaAtual = (i + DICAS.length) % DICAS.length;
+  const d = DICAS[dicaAtual], body = $('#dicaBody');
+  body.style.opacity = 0;
+  setTimeout(() => {
+    body.innerHTML = `
+      <p class="text-[10px] font-semibold uppercase tracking-wider text-magre-orange">Modelo</p>
+      <p class="text-sm font-bold mt-0.5">${d.modelo}</p>
+      <p class="text-[10px] font-semibold uppercase tracking-wider text-magre-muted mt-3">Como funciona</p>
+      <p class="text-xs text-magre-light/85 mt-0.5 leading-relaxed">${d.como}</p>
+      <p class="text-[10px] font-semibold uppercase tracking-wider text-magre-muted mt-3">Indicado para</p>
+      <p class="text-xs text-magre-light/85 mt-0.5 leading-relaxed">${d.para}</p>`;
+    body.style.opacity = 1;
+  }, 180);
+  $('#dicaDots').innerHTML = DICAS.map((_, k) => `<button type="button" data-dica="${k}" class="h-1.5 rounded-full transition-all ${k === dicaAtual ? 'w-5 bg-magre-orange' : 'w-1.5 bg-white/20 hover:bg-white/40'}" title="${DICAS[k].modelo}"></button>`).join('');
+}
+// troca sozinha a cada 15 s, para uma dica diferente sorteada; pausa com o mouse em cima
+function proximaDicaAleatoria() { let n; do { n = Math.floor(Math.random() * DICAS.length); } while (n === dicaAtual); mostrarDica(n); }
+const iniciarRodizio = () => { clearInterval(dicaTimer); dicaTimer = setInterval(proximaDicaAleatoria, 15000); };
+$('#dicaDots').addEventListener('click', e => { const b = e.target.closest('[data-dica]'); if (b) { mostrarDica(+b.dataset.dica); iniciarRodizio(); } });
+$('#dicaNext').addEventListener('click', () => { mostrarDica(dicaAtual + 1); iniciarRodizio(); });
+$('#dicaCard').addEventListener('mouseenter', () => clearInterval(dicaTimer));
+$('#dicaCard').addEventListener('mouseleave', iniciarRodizio);
+mostrarDica(dicaAtual); iniciarRodizio();
+
 $('#resetBtn').addEventListener('click', () => {
   if (connected() && !confirm('Isso vai substituir os dados da sua planilha pelos dados de exemplo. Continuar?')) return;
-  state = seed(); activeFilter = 'all'; activeForma = 'all'; commit(); toast('Dados de exemplo restaurados');
+  state = seed(); normalize(state); activeFilter = 'all'; activeForma = 'all'; closeModals(); commit(); toast('Dados de exemplo restaurados');
 });
 document.querySelectorAll('[data-wipe]').forEach(btn => btn.addEventListener('click', () => {
   const msg = connected()
@@ -2968,11 +3015,13 @@ document.querySelectorAll('[data-wipe]').forEach(btn => btn.addEventListener('cl
     : 'Apagar todos os dados de exemplo e começar com o site vazio?';
   if (!confirm(msg)) return;
   state = {
-    hidden: state.hidden, viewDesp: state.viewDesp, diasAviso: state.diasAviso, categories: state.categories,
+    hidden: state.hidden, viewDesp: state.viewDesp, diasAviso: state.diasAviso, categories: state.categories, groups: state.groups, ui: state.ui,
+    budgets: [], budgetTotals: {},
     accounts: [{ id: uid('a'), nome: 'Conta Principal', tipo: 'corrente', saldoInicial: 0 }],
     cards: [], goals: [], tx: [], bills: []
   };
   activeFilter = 'all'; activeForma = 'all';
+  closeModals();
   commit();
   toast('Tudo limpo. Renomeie a "Conta Principal" e cadastre suas contas.');
 }));
