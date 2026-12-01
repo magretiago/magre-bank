@@ -86,6 +86,7 @@
     .input::placeholder { color: #6b6b6b; }
     select.input { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23FF8C00' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; padding-right: 2.5rem; }
     .input.w-auto { width: auto; }
+    .input.pl-11 { padding-left: 2.75rem; }
     select.input-sm { padding: .55rem 2.2rem .55rem .9rem; font-size: .75rem; border-radius: 999px; font-weight: 600; background-position: right .8rem center; }
     input[type=date].input::-webkit-calendar-picker-indicator { filter: invert(.6) sepia(1) saturate(5) hue-rotate(-10deg); cursor: pointer; }
     .label { font-size: .7rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #9A9A9A; margin-bottom: .45rem; display: flex; align-items: center; gap: .4rem; }
@@ -369,6 +370,16 @@
         </div>
 
         <form id="txForm" class="relative mt-6 space-y-5">
+          <div id="txEditBar" class="hidden rounded-2xl px-4 py-3 bg-magre-orange/10 border border-magre-orange/30 flex flex-col sm:flex-row sm:items-center gap-3">
+            <div class="flex items-start gap-3 flex-1 min-w-0">
+              <div class="w-9 h-9 rounded-xl grad-orange flex items-center justify-center shrink-0"><i data-lucide="pencil" class="w-4 h-4 text-black"></i></div>
+              <div class="min-w-0">
+                <p class="text-sm font-bold text-magre-orange2">Editando lançamento</p>
+                <p id="txEditInfo" class="text-xs text-magre-muted truncate"></p>
+              </div>
+            </div>
+            <button type="button" id="txEditCancel" class="shrink-0 text-xs font-semibold px-4 py-2.5 rounded-xl border border-white/15 text-magre-light hover:border-white/30">Cancelar edição</button>
+          </div>
           <div>
             <span class="label">Tipo de lançamento</span>
             <div class="grid grid-cols-2 md:grid-cols-5 gap-2.5">
@@ -400,7 +411,7 @@
 
           <div class="flex flex-col md:flex-row md:items-center gap-4 justify-between pt-1">
             <div id="txPreview" class="text-xs text-magre-muted flex items-center gap-2 min-h-[1.5rem]"></div>
-            <button type="submit" class="grad-orange text-black font-bold text-sm px-8 py-3.5 rounded-xl shadow-glow hover:brightness-110 active:scale-[.98] transition flex items-center justify-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4"></i>Registrar lançamento</button>
+            <button type="submit" class="grad-orange text-black font-bold text-sm px-8 py-3.5 rounded-xl shadow-glow hover:brightness-110 active:scale-[.98] transition flex items-center justify-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4"></i><span id="txSubmitText">Registrar lançamento</span></button>
           </div>
         </form>
       </section>
@@ -1379,7 +1390,7 @@ function renderBillAlert(items) {
   $('#billAlertClose').addEventListener('click', () => { alertDismissed = true; box.className = 'hidden'; box.innerHTML = ''; });
 }
 
-let payMode = 'bill', payFatura = null;
+let payMode = 'bill', payFatura = null, payEditId = null;
 function payFormaDefault() {
   const a = accById($('#payOrigem').value);
   return a && a.tipo === 'carteira' ? 'Dinheiro' : 'Boleto';
@@ -1389,21 +1400,24 @@ function updatePayForma() {
   $('#payFormaWrap').classList.toggle('hidden', isCard);
   $('#payForma').value = payFormaDefault();
 }
-function openPayFatura(cardId, C) {
-  const card = cardById(cardId); if (!card) return;
+function openPayFatura(cardId, C, editId = null) {
+  const card = cardById(cardId);
+  if (!card) return toast('O cartão deste pagamento foi excluído. Use a lixeira para removê-lo.', true);
   const f = faturaInfo(card, C);
-  payMode = 'fatura'; payFatura = { cardId, C }; payingId = null;
-  $('#paySubmitText').textContent = 'Pagar e lançar no extrato';
+  const ed = editId ? state.tx.find(x => x.id === editId) : null;
+  payMode = 'fatura'; payFatura = { cardId, C }; payingId = null; payEditId = ed ? ed.id : null;
+  $('#paySubmitText').textContent = ed ? 'Salvar alterações' : 'Pagar e lançar no extrato';
   $('#payIcon').innerHTML = `<i data-lucide="credit-card" class="w-5 h-5 text-black"></i>`;
-  $('#payTitle').textContent = `Pagar fatura ${card.banco}`;
+  $('#payTitle').textContent = `${ed ? 'Editar pagamento da' : 'Pagar'} fatura ${card.banco}`;
   $('#paySub').textContent = `Fatura ${fmtMes(C)} · compras de ${fmtDia(f.inicio)} a ${fmtDia(f.fecha)} · vence ${f.vence.toLocaleDateString('pt-BR')}`;
-  $('#payValor').value = f.aberto || f.total || '';
-  $('#payData').value = iso(today);
+  $('#payValor').value = ed ? ed.valor : f.aberto || f.total || '';
+  $('#payData').value = ed ? ed.data : iso(today);
   $('#payOrigemLabel').textContent = 'Pago com (conta)';
   $('#payOrigem').innerHTML = accOptions();
   $('#payForma').innerHTML = optList(FORMAS.fatura);
   $('#payFormaWrap').classList.remove('hidden');
   $('#payForma').value = 'Boleto';
+  if (ed) { ensureOption($('#payOrigem'), ed.origem, 'Conta removida'); if (ed.forma) ensureOption($('#payForma'), ed.forma); }
   $('#payUpdateWrap').classList.add('hidden');
   openModal('payModal');
   setTimeout(() => $('#payValor').focus(), 50);
@@ -1411,7 +1425,7 @@ function openPayFatura(cardId, C) {
 function openPay(id) {
   const b = state.bills.find(x => x.id === id); if (!b) return;
   const s = billStatus(b);
-  payingId = id; payMode = 'bill'; payFatura = null;
+  payingId = id; payMode = 'bill'; payFatura = null; payEditId = null;
   $('#payOrigemLabel').textContent = s.meio ? (s.meio.tipo === 'cartao' ? 'Cobrado em' : 'Debitado de') : 'Pago com';
   $('#payUpdateWrap').classList.remove('hidden');
   $('#payIcon').innerHTML = `<i data-lucide="${BILL_ICONS[b.cat] || 'receipt'}" class="w-5 h-5 text-black"></i>`;
@@ -1440,6 +1454,15 @@ $('#payForm').addEventListener('submit', e => {
     const card = cardById(payFatura.cardId), C = payFatura.C;
     const valor = parseFloat($('#payValor').value), origem = $('#payOrigem').value;
     if (!valor || valor <= 0) return toast('Informe o valor pago', true);
+    if (payEditId) {
+      const ed = state.tx.find(x => x.id === payEditId);
+      if (ed) Object.assign(ed, { valor, data: $('#payData').value, origem, forma: $('#payForma').value });
+      payEditId = null;
+      closeModals(); commit();
+      const f2 = faturaInfo(card, C);
+      toast(f2.aberto > 0 ? `Pagamento atualizado · faltam ${brl(f2.aberto)} nesta fatura` : 'Pagamento atualizado');
+      return;
+    }
     addTx({ desc: `Pagamento fatura ${card.banco} ${fmtMes(C)}`, valor, data: $('#payData').value, tipo: 'fatura', cat: 'Fatura de cartão', origem, cartao: card.id, ref: C, forma: $('#payForma').value });
     const f = faturaInfo(card, C);
     closeModals();
@@ -1626,7 +1649,10 @@ function renderTx() {
       <td class="py-3.5 pr-4 text-magre-muted whitespace-nowrap">${fmtDate(t.data)}</td>
       <td class="py-3.5 pr-4 max-w-[18rem]">${originBadge(t)}</td>
       <td class="py-3.5 pr-4 text-right font-bold whitespace-nowrap ${txColor(t)}">${txAmount(t)}</td>
-      <td class="py-3.5 text-right"><button data-del="${t.id}" class="w-8 h-8 rounded-lg text-magre-muted hover:text-magre-red hover:bg-magre-red/10 flex items-center justify-center" title="Remover"><i data-lucide="trash-2" class="w-4 h-4"></i></button></td>
+      <td class="py-3.5 text-right"><div class="flex justify-end gap-0.5">
+        <button data-edit="${t.id}" class="w-8 h-8 rounded-lg text-magre-muted hover:text-magre-orange hover:bg-white/5 flex items-center justify-center" title="Editar"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+        <button data-del="${t.id}" class="w-8 h-8 rounded-lg text-magre-muted hover:text-magre-red hover:bg-magre-red/10 flex items-center justify-center" title="Remover"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+      </div></td>
     </tr>`).join('');
 
   $('#txList').innerHTML = list.map(t => `
@@ -1639,11 +1665,15 @@ function renderTx() {
       </div>
       <div class="text-right shrink-0">
         <p class="text-sm font-bold ${txColor(t)}">${txAmount(t)}</p>
-        <button data-del="${t.id}" class="mt-2 text-magre-muted hover:text-magre-red"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+        <div class="mt-1.5 flex justify-end gap-1">
+          <button data-edit="${t.id}" class="w-8 h-8 rounded-lg text-magre-muted hover:text-magre-orange flex items-center justify-center" title="Editar"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+          <button data-del="${t.id}" class="w-8 h-8 rounded-lg text-magre-muted hover:text-magre-red flex items-center justify-center" title="Remover"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+        </div>
       </div>
     </li>`).join('');
 
   document.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => removeTx(b.dataset.del)));
+  document.querySelectorAll('[data-edit]').forEach(b => b.addEventListener('click', () => openTxEdit(b.dataset.edit)));
 }
 
 /* ---------- Formulário de lançamento ---------- */
@@ -1708,13 +1738,13 @@ function updatePreview() {
   const v = parseFloat($('#fValor').value) || 0;
   const o = $('#fOrigem').value, x = $('#fExtra').value;
   const p = $('#txPreview');
-  const after = (id, delta) => { const r = accBalance(id) + delta; return `<b class="${r < 0 ? 'text-magre-red' : 'text-magre-light'}">${brl(r)}</b>`; };
+  const after = (id, delta) => { const r = accBalance(id) - editEffect(id) + delta; return `<b class="${r < 0 ? 'text-magre-red' : 'text-magre-light'}">${brl(r)}</b>`; };
   let html = '';
   if (tipo === 'cartao') {
     const c = cardById(o);
     if (c) {
       const n = Number($('#fParc').value) || 1, C0 = faturaBase(c, $('#fData').value || iso(today));
-      const r = c.limite - usedOf(c.id) - v;
+      const r = c.limite - usedOf(c.id) + editCardCredit(c.id) - v;
       const onde = n > 1
         ? `${n}x de <b class="text-magre-light">${brl(v / n)}</b> · faturas ${fmtMes(C0)} a ${fmtMes(addMonths(C0, n - 1))}`
         : `Cai na fatura de <b class="text-magre-light">${fmtMes(C0)}</b> · vence ${fmtDia(faturaDatas(c, C0).vence)}`;
@@ -1722,7 +1752,7 @@ function updatePreview() {
     }
   } else if (tipo === 'aporte') {
     const g = goalById(o);
-    if (g && accById(x)) html = `<i data-lucide="target" class="w-4 h-4 text-magre-orange"></i>"${escapeHtml(g.nome)}" vai para <b class="text-magre-light">${Math.min(100, ((g.guardado + v) / g.alvo) * 100).toFixed(1).replace('.', ',')}%</b> · saldo de ${escapeHtml(accName(x))}: ${after(x, -v)}`;
+    if (g && accById(x)) html = `<i data-lucide="target" class="w-4 h-4 text-magre-orange"></i>"${escapeHtml(g.nome)}" vai para <b class="text-magre-light">${Math.min(100, ((g.guardado - editGoalCredit(g.id) + v) / g.alvo) * 100).toFixed(1).replace('.', ',')}%</b> · saldo de ${escapeHtml(accName(x))}: ${after(x, -v)}`;
   } else if (tipo === 'transferencia') {
     if (accById(o) && accById(x)) html = `<i data-lucide="arrow-left-right" class="w-4 h-4 text-magre-blue"></i>${escapeHtml(accName(o))} fica com ${after(o, -v)} · ${escapeHtml(accName(x))} fica com ${after(x, v)}`;
     else html = `<i data-lucide="info" class="w-4 h-4 text-magre-orange"></i>Cadastre pelo menos duas contas bancárias para transferir.`;
@@ -1771,9 +1801,10 @@ $('#txForm').addEventListener('submit', e => {
     t.cat = $('#fCat').value;
     if (tipo === 'receita' || tipo === 'despesa') t.forma = $('#fForma').value;
     if (tipo === 'aporte') { if (!extra) return toast('Escolha de qual conta sai o aporte', true); t.acc = extra; }
-    if (tipo === 'cartao') { const c = cardById(origem); if (valor > c.limite - usedOf(c.id)) return toast(`Limite insuficiente no Cartão ${c.banco}`, true); }
+    if (tipo === 'cartao') { const c = cardById(origem); if (valor > c.limite - usedOf(c.id) + editCardCredit(c.id) + 0.005) return toast(`Limite insuficiente no Cartão ${c.banco}`, true); }
   }
   const nParc = tipo === 'cartao' ? Number($('#fParc').value) || 1 : 1;
+  if (editing) { saveTxEdit(t, nParc); return; }
   if (nParc > 1) { parcelar(t, nParc, uid('p')).forEach(x => state.tx.push(x)); commit(); }
   else addTx(t);
 
@@ -1786,6 +1817,112 @@ $('#txForm').addEventListener('submit', e => {
   $('#fDesc').value = ''; $('#fValor').value = ''; $('#fData').value = iso(today); $('#fParc').value = '1';
   updatePreview();
 });
+
+/* ---------- Edição de lançamentos ---------- */
+let editing = null;   // { ids: [...], orig: lançamento original, grupo }
+const editOld = () => editing ? state.tx.filter(x => editing.ids.includes(x.id)) : [];
+// efeito de um lançamento no saldo de uma conta (para a prévia não contar o lançamento em edição duas vezes)
+function txEffect(t, id) {
+  if (t.tipo === 'receita' && t.origem === id) return t.valor;
+  if ((t.tipo === 'despesa' || t.tipo === 'fatura') && t.origem === id) return -t.valor;
+  if (t.tipo === 'aporte' && t.acc === id) return -t.valor;
+  if (t.tipo === 'transferencia') return (t.destino === id ? t.valor : 0) - (t.origem === id ? t.valor : 0);
+  return 0;
+}
+const editEffect = id => editOld().reduce((s, t) => s + txEffect(t, id), 0);
+const editCardCredit = id => editOld().filter(t => t.tipo === 'cartao' && t.origem === id).reduce((s, t) => s + t.valor, 0);
+const editGoalCredit = id => editOld().filter(t => t.tipo === 'aporte' && t.origem === id).reduce((s, t) => s + t.valor, 0);
+function ensureOption(sel, value, label) {
+  if (value && ![...sel.options].some(o => o.value === value)) sel.insertAdjacentHTML('beforeend', `<option value="${escapeHtml(value)}">${escapeHtml(label || value)}</option>`);
+  sel.value = value;
+}
+function lockTypes(permitidos) {
+  document.querySelectorAll('input[name=tipo]').forEach(r => {
+    const ok = !permitidos || permitidos.includes(r.value);
+    r.disabled = !ok;
+    r.closest('label').classList.toggle('opacity-30', !ok);
+    r.closest('label').classList.toggle('pointer-events-none', !ok);
+  });
+}
+
+function openTxEdit(id) {
+  const t = state.tx.find(x => x.id === id); if (!t) return;
+  if (t.tipo === 'fatura') return openPayFatura(t.cartao, t.ref, t.id);
+  const grupo = t.grupo ? state.tx.filter(x => x.grupo === t.grupo).sort((a, b) => a.parc - b.parc) : [t];
+  const base = grupo[0];
+  editing = { ids: grupo.map(x => x.id), orig: { ...base }, grupo: t.grupo || null };
+  // pagamento de conta a pagar: continua ligado à conta, então só pode ser despesa ou cartão
+  lockTypes(base.conta ? ['despesa', 'cartao'] : null);
+  document.querySelector(`input[name=tipo][value=${base.tipo}]`).checked = true;
+  $('#fForma').dataset.touched = '1';
+  updateFormDynamic();
+  ensureOption($('#fOrigem'), base.origem, base.tipo === 'cartao' ? 'Cartão removido' : 'Conta removida');
+  if (base.tipo === 'transferencia') {
+    $('#fExtra').innerHTML = accOptions(base.origem);
+    ensureOption($('#fExtra'), base.destino, 'Conta removida');
+  } else if (base.tipo === 'aporte') ensureOption($('#fExtra'), base.acc, 'Conta removida');
+  if (base.tipo !== 'transferencia') ensureOption($('#fCat'), base.cat);
+  if (base.forma && FORMAS[base.tipo]) ensureOption($('#fForma'), base.forma);
+  $('#fParc').value = String(base.parcN || 1);
+  $('#fDesc').value = base.desc;
+  $('#fValor').value = r2(grupo.reduce((s, x) => s + x.valor, 0));
+  $('#fData').value = base.data;
+  $('#txEditInfo').textContent = `${base.desc} · ${fmtDate(base.data)}` + (grupo.length > 1 ? ` · compra em ${grupo.length}x (todas as parcelas)` : '') + (base.conta ? ' · pagamento de conta a pagar' : '');
+  $('#txEditBar').classList.remove('hidden');
+  $('#txSubmitText').textContent = 'Salvar alterações';
+  updatePreview();
+  $('#lancamentos').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  setTimeout(() => $('#fValor').focus({ preventScroll: true }), 400);
+}
+
+function cancelTxEdit(silencioso) {
+  if (!editing) return;
+  editing = null;
+  lockTypes(null);
+  $('#txEditBar').classList.add('hidden');
+  $('#txSubmitText').textContent = 'Registrar lançamento';
+  delete $('#fForma').dataset.touched;
+  $('#fDesc').value = ''; $('#fValor').value = ''; $('#fData').value = iso(today); $('#fParc').value = '1';
+  updateFormDynamic();
+  if (!silencioso) toast('Edição cancelada');
+}
+$('#txEditCancel').addEventListener('click', () => cancelTxEdit());
+
+function saveTxEdit(t, nParc) {
+  const old = editOld(), base = editing.orig;
+  if (!old.length) { cancelTxEdit(true); return toast('Este lançamento não existe mais', true); }
+  // desfaz o efeito dos aportes antigos nos alvos
+  old.forEach(o => { if (o.tipo === 'aporte') { const g = goalById(o.origem); if (g) g.guardado = Math.max(0, r2(g.guardado - o.valor)); } });
+  const link = base.conta ? { conta: base.conta, ref: base.ref } : {};
+  const pos = state.tx.indexOf(old[0]);
+  state.tx = state.tx.filter(x => !editing.ids.includes(x.id));
+  const novos = t.tipo === 'cartao' && nParc > 1
+    ? parcelar({ ...t, ...link }, nParc, editing.grupo || uid('p'))
+    : [{ ...t, ...link, id: editing.grupo ? uid('t') : base.id }];
+  state.tx.splice(Math.max(0, Math.min(pos, state.tx.length)), 0, ...novos);
+  novos.forEach(n => { if (n.tipo === 'aporte') { const g = goalById(n.origem); if (g) g.guardado = r2(g.guardado + n.valor); } });
+
+  // virou transferência: procura a "outra ponta" lançada como receita/despesa no mesmo dia e valor
+  let removidoPar = false;
+  if (t.tipo === 'transferencia' && base.tipo !== 'transferencia') {
+    const novoId = novos[0].id;
+    const par = state.tx.find(x => x.id !== novoId && !x.conta && x.data === t.data && Math.abs(x.valor - t.valor) < 0.005 &&
+      ((x.tipo === 'receita' && x.origem === t.destino) || (x.tipo === 'despesa' && x.origem === t.origem)));
+    if (par && confirm(`Encontrei ${par.tipo === 'receita' ? 'uma receita' : 'uma despesa'} de ${brl(par.valor)} em ${accName(par.origem)} no mesmo dia ("${par.desc}").\n\nEla era a outra ponta desta transferência? Se sim, ela será excluída para o valor não contar duas vezes.`)) {
+      state.tx = state.tx.filter(x => x.id !== par.id);
+      removidoPar = true;
+    }
+  }
+  editing = null;
+  lockTypes(null);
+  $('#txEditBar').classList.add('hidden');
+  $('#txSubmitText').textContent = 'Registrar lançamento';
+  delete $('#fForma').dataset.touched;
+  $('#fDesc').value = ''; $('#fValor').value = ''; $('#fData').value = iso(today); $('#fParc').value = '1';
+  commit();
+  toast(removidoPar ? 'Lançamento convertido em transferência e a outra ponta foi removida' : 'Lançamento atualizado');
+  $('#extrato').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
 
 /* ---------- Relatórios ---------- */
 // Cores validadas para o fundo escuro (#242424): receitas x gastos e fixos x variáveis passam o teste de daltonismo
@@ -2242,7 +2379,7 @@ document.querySelectorAll('[data-open-cats]').forEach(b => b.addEventListener('c
 
 /* ---------- Modais ---------- */
 function openModal(id) { $('#' + id).classList.remove('hidden'); icons(); }
-function closeModals() { document.querySelectorAll('.modal').forEach(m => m.classList.add('hidden')); payingId = null; }
+function closeModals() { document.querySelectorAll('.modal').forEach(m => m.classList.add('hidden')); payingId = null; payEditId = null; }
 document.querySelectorAll('[data-close-modal]').forEach(el => el.addEventListener('click', closeModals));
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModals(); });
 
@@ -2256,6 +2393,7 @@ function addTx(t) {
 function removeTx(id) {
   const t = state.tx.find(x => x.id === id);
   if (!t) return;
+  if (editing && (editing.ids.includes(id) || (t.grupo && t.grupo === editing.grupo))) cancelTxEdit(true);
   if (t.grupo) {
     const grupo = state.tx.filter(x => x.grupo === t.grupo);
     if (!confirm(`"${t.desc}" é uma compra parcelada. Excluir as ${grupo.length} parcelas?`)) return;
